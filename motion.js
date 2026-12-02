@@ -1,10 +1,11 @@
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const precisePointer = matchMedia("(hover: hover) and (pointer: fine)");
-const anatomy = document.querySelector(".holep-anatomy[data-stage]");
+const holepGuide = document.querySelector(".holep-guide");
+const anatomy = holepGuide?.querySelector(".holep-anatomy[data-stage]");
 if (anatomy) {
-  const controls = anatomy.querySelector(".holep-stage-controls");
+  const controls = holepGuide.querySelector(".holep-stage-controls");
   const steps = [...controls.querySelectorAll("button")];
-  const captions = [...anatomy.querySelectorAll("[data-holep-caption]")];
+  const captions = [...holepGuide.querySelectorAll("[data-holep-caption]")];
 
   function show(stage) {
     anatomy.dataset.stage = stage;
