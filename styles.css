@@ -1286,7 +1286,6 @@ html { scroll-padding-top: 5rem; }
 .holep-anatomy-viewport { display: grid; place-items: center; overflow: hidden; background: #101b12; }
 .holep-anatomy-scene { width: 100%; }
 .renal-viewer .holep-anatomy-viewport { background: radial-gradient(ellipse,#263729,#101b12 75%); }
-.renal-viewer .holep-anatomy-scene { width: min(100%,24rem); }
 .renal-location { position: absolute; inset: var(--y) auto auto var(--x); width: .7rem; height: .7rem; border: 1px solid #f0ffcb; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .38rem #d9f49e45,0 0 1.2rem #d9f49e; transform: translate(-50%,-50%); opacity: 0; transition: opacity .35s ease; }
 .renal-viewer[data-stage="kidney"] .point-kidney,
 .renal-viewer[data-stage="ureter"] .point-ureter,
