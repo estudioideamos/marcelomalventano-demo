@@ -1365,21 +1365,21 @@ html { scroll-padding-top: 5rem; }
   grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr);
   align-items: start;
   gap: clamp(1.35rem,4vw,3.5rem);
-  margin-block: 0 clamp(1.65rem,3.5vw,3rem);
+  margin-block: 0 clamp(.75rem,1.5vw,1.25rem);
   padding: clamp(1.25rem,3.4vw,3.25rem);
   scroll-margin-top: 6rem;
   color: var(--light);
   border: 1px solid #627657;
   background:
-    radial-gradient(ellipse at 0 100%,transparent 15%,#18251de8 76%),
-    repeating-radial-gradient(ellipse at 0 100%,#293e2d 0 15px,#526b4b 16px,#293e2d 17px 26px);
+    linear-gradient(90deg,transparent,#18251d 46%),
+    repeating-radial-gradient(ellipse at 0 100%,#223628 0 19px,#354d37 20px,#223628 21px 32px);
 }
 .holep-faq h2 { font-size: clamp(2.2rem,4vw,3.75rem); }
 .holep-faq h2 em { display: block; color: var(--lime); }
 .holep-faq-intro .text-link { display: inline-block; margin-top: 1.15rem; color: var(--lime); font-size: .91rem; }
-.holep-faq-list { display: grid; gap: .5rem; }
-.holep-faq details { border: 1px solid #a9ba9660; background: #18251dd9; }
-.holep-faq details[open] { border-color: #d9f49e; background: #eff2e6; color: var(--ink); }
+.holep-faq-list { border: 1px solid #a9ba9660; background: #18251d; }
+.holep-faq details + details { border-top: 1px solid #a9ba9660; }
+.holep-faq details[open] { background: #e8efdf; color: var(--ink); }
 .holep-faq summary { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding: .7rem clamp(.8rem,2vw,1.45rem); text-decoration: none; }
 .holep-faq summary:hover { background: #a4b79718; text-decoration: none; }
 .holep-faq summary:focus-visible { outline-offset: -4px; }
