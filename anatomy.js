@@ -2,7 +2,7 @@ const atlas = document.querySelector("[data-atlas]");
 
 if (atlas) {
   const controls = [...atlas.querySelectorAll("[aria-controls]")];
-  const points = atlas.querySelectorAll("[data-choose]");
+  const points = atlas.querySelectorAll(".atlas-point");
   const highlight = atlas.querySelector(".atlas-highlight");
   const flow = [...atlas.querySelectorAll(".atlas-flow path")];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,16 +30,16 @@ if (atlas) {
 
     const filling = activePanel === "vejiga";
     animations.push(highlight.animate([
-      { opacity: .42, transform: filling ? "scale(.93)" : "scale(1)" },
+      { opacity: .35, transform: filling ? "scale(.90)" : "scale(1)" },
       { opacity: 1, transform: "scale(1)" },
     ], { duration: filling ? 1300 : 640, easing: "ease-out" }));
 
     if (activePanel === "ureteres") {
       animations.push(...flow.map((path, index) => path.animate([
         { strokeDashoffset: 18, opacity: .25 },
-        { strokeDashoffset: -90, opacity: 1, offset: .88 },
-        { strokeDashoffset: -102, opacity: 0 },
-      ], { duration: 1950, delay: index * 130, easing: "linear" })));
+        { strokeDashoffset: -80, opacity: 1, offset: .85 },
+        { strokeDashoffset: -100, opacity: 0 },
+      ], { duration: 2300, delay: index * 190, easing: "linear" })));
     }
   });
 }
