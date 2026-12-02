@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=holep-interactivo">
+  <link rel="stylesheet" href="../styles.css?v=holep-guia-clara">
   <script src="../navigation.js" defer></script>
   <script src="../motion.js?v=holep-panel" defer></script>
 </head>
@@ -66,25 +66,15 @@
           <h2 id="holep-guide-title">¿Qué es la cirugía <em>HoLEP?</em></h2>
           <p>La enucleación prostática con láser de holmio (HoLEP) es una opción quirúrgica para tratar la hiperplasia prostática benigna (HPB), el agrandamiento benigno de la próstata.</p>
           <p><a class="text-link" href="https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts/chapter/disease-management">Consultar la guía europea de urología <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#external"></use></svg></a></p>
-          <div class="holep-sequence">
-            <div class="holep-stage-controls" role="group" aria-labelledby="holep-stage-help" hidden>
+        </div>
+        <figure class="holep-anatomy" data-stage="before">
+          <div class="holep-anatomy-heading"><h3>Cómo cambia el paso de la orina</h3>
+<div class="holep-stage-controls" role="group" aria-labelledby="holep-stage-help" hidden>
               <p id="holep-stage-help">Elegí una etapa para ver qué cambia en la ilustración.</p>
               <button type="button" data-holep-stage="before" aria-pressed="true">Antes</button>
               <button type="button" data-holep-stage="treatment" aria-pressed="false">Tratamiento</button>
               <button type="button" data-holep-stage="after" aria-pressed="false">Después</button>
-            </div>
-            <div class="holep-stage-copy" aria-live="polite">
-              <p data-holep-caption="before"><strong>Paso estrecho.</strong> El tejido prostático agrandado comprime la uretra y dificulta el paso de la orina.</p>
-              <p data-holep-caption="treatment" hidden><strong>Tejido que se retira.</strong> El área resaltada representa el tejido que el HoLEP retira para liberar la uretra.</p>
-              <p data-holep-caption="after" hidden><strong>Más espacio para el paso de la orina.</strong> La línea más ancha representa el conducto liberado.</p>
-            </div>
-          </div>
-          <div class="holep-appointment">
-            <p>En la consulta se evalúa si esta técnica está indicada para tu caso.</p>
-            <a class="text-link guide-appointment" href="../contacto/index.html#formulario">Pedí un turno <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
-          </div>
-        </div>
-        <figure class="holep-anatomy" data-stage="before">
+            </div></div>
           <div class="holep-anatomy-viewport">
             <div class="holep-anatomy-scene">
               <img src="../assets/holep-anatomia-3d.jpg" width="1200" height="800" loading="lazy" alt="Ilustración en corte frontal de la vejiga, la próstata y la uretra. La zona prostática alrededor de la uretra aparece en tonos dorados.">
@@ -98,8 +88,16 @@
               <span class="holep-landmark holep-landmark-urethra" aria-hidden="true">Uretra</span>
             </div>
           </div>
-          <figcaption>Ilustración anatómica de la vejiga, la próstata y la uretra.</figcaption>
+          <figcaption><div class="holep-stage-copy" aria-live="polite">
+              <p data-holep-caption="before"><strong>Paso estrecho.</strong> El tejido prostático agrandado comprime la uretra y dificulta el paso de la orina.</p>
+              <p data-holep-caption="treatment" hidden><strong>Tejido que se retira.</strong> El área resaltada representa el tejido que el HoLEP retira para liberar la uretra.</p>
+              <p data-holep-caption="after" hidden><strong>Más espacio para el paso de la orina.</strong> La línea más ancha representa el conducto liberado.</p>
+            </div></figcaption>
         </figure>
+          <div class="holep-appointment">
+            <p>En la consulta se evalúa si esta técnica está indicada para tu caso.</p>
+            <a class="text-link guide-appointment" href="../contacto/index.html#formulario">Pedí un turno <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
+          </div>
       </section>
       <section class="wrap treatment-highlights" aria-labelledby="treatment-highlights-title">
         <h2 id="treatment-highlights-title">HoLEP en pocas palabras</h2>
