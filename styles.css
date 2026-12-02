@@ -818,7 +818,7 @@ html { scroll-padding-top: 5rem; }
 
 .atlas {
   isolation: isolate;
-  background: radial-gradient(ellipse at 75% 43%, #405043 0%, #28372d 24%, #18231e 50%, #141b18 76%);
+  background: radial-gradient(ellipse at 76% 43%, #26372b 0%, #1c2922 24%, #151f1a 49%, #101814 76%);
 }
 .atlas-grid {
   width: min(100% - 3rem,73rem);
@@ -837,7 +837,23 @@ html { scroll-padding-top: 5rem; }
 }
 .atlas-controls button { min-width: 4.2rem; border-color: transparent; }
 .atlas-controls button[aria-pressed="true"] { box-shadow: inset 0 1px #f8ffd8b3, 0 2px 9px #0a130d60; }
-.atlas-studies { border-image: linear-gradient(90deg,#bdcdac65,transparent) 1; }
+.atlas-readout {
+  max-width: 47ch;
+  min-height: 0;
+  margin-block: .9rem 1.1rem;
+  padding: 0;
+  line-height: 1.65;
+}
+.atlas-readout strong { color: var(--light); }
+.atlas-studies {
+  max-width: 47ch;
+  padding: .15rem 0 .2rem .95rem;
+  border: 0;
+  border-inline-start: 1px solid #acc99191;
+}
+.atlas-studies h3 { font: 400 clamp(1.24rem,1.6vw,1.5rem)/1.15 var(--serif); }
+.atlas-studies p { line-height: 1.45; }
+.atlas .atlas-link { margin-top: 1rem; }
 .atlas-figure {
   isolation: auto;
   overflow: visible;
@@ -848,17 +864,17 @@ html { scroll-padding-top: 5rem; }
   position: absolute;
   z-index: -1;
   inset: -12% -17%;
-  background: radial-gradient(ellipse at center,#90aa6438,transparent 67%);
+  background: radial-gradient(ellipse at center,#829c5c1c,transparent 65%);
   pointer-events: none;
 }
 .atlas-figure::after { display: none; }
 .atlas-figure img, .atlas-highlight { mix-blend-mode: screen; }
 .atlas-figure img {
-  filter: brightness(.92) contrast(1.21) saturate(.92);
+  filter: brightness(.99) contrast(1.38) saturate(1.12);
   mask-image: radial-gradient(ellipse 64% 66% at 50% 48%, #000 63%, transparent 100%);
 }
-.atlas-highlight { filter: brightness(1.22) contrast(1.26) saturate(1.04); }
-.atlas[data-active="ureteres"] .atlas-highlight { filter: brightness(.92) contrast(1.23) saturate(.94); }
+.atlas-highlight { filter: brightness(1.19) contrast(1.36) saturate(1.13); }
+.atlas[data-active="ureteres"] .atlas-highlight { filter: brightness(.85) contrast(1.39) saturate(1.04); }
 .atlas-flow path {
   stroke: #ebff92;
   stroke-width: 1.8;
