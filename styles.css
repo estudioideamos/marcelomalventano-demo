@@ -1335,6 +1335,9 @@ html { scroll-padding-top: 5rem; }
 .guide-stage .treatment-highlight-icon { grid-area: icon; width: clamp(2.8rem,4.4vw,3.75rem); height: auto; aspect-ratio: 1; margin: 0; }
 .guide-stage .treatment-highlights h3 { grid-area: title; }
 .guide-stage .treatment-highlights p { grid-area: detail; margin: 0; }
+.inner-laser .guide-stage .treatment-highlights li { column-gap: clamp(.65rem,1.15vw,1rem); }
+.inner-laser .guide-stage .treatment-highlights h3 { font-size: clamp(1.15rem,1.85vw,1.62rem); }
+.inner-laser .guide-stage .treatment-highlight-icon { width: clamp(2.65rem,4vw,3.35rem); }
 @media (max-width: 36rem) {
   .guide-stage .treatment-highlights ul { grid-template-columns: minmax(0,1fr); }
   .guide-stage .treatment-highlights li:nth-child(n) { padding-inline: 0; border-inline-start: 0; }
@@ -1366,7 +1369,7 @@ html { scroll-padding-top: 5rem; }
   align-items: start;
   gap: clamp(1.35rem,4vw,3.5rem);
   margin-block: 0 clamp(.75rem,1.5vw,1.25rem);
-  padding: clamp(1.25rem,3.4vw,3.25rem);
+  padding: clamp(1.15rem,2.6vw,2.5rem);
   scroll-margin-top: 6rem;
   color: var(--light);
   border: 1px solid #627657;
@@ -1378,6 +1381,7 @@ html { scroll-padding-top: 5rem; }
 .holep-faq h2 em { display: block; color: var(--lime); }
 .holep-faq-intro .text-link { display: inline-block; margin-top: 1.15rem; color: var(--lime); font-size: .91rem; }
 .holep-faq-list { border: 1px solid #a9ba9660; background: #18251d; }
+.holep-faq details { margin: 0; padding: 0; border: 0; }
 .holep-faq details + details { border-top: 1px solid #a9ba9660; }
 .holep-faq details[open] { background: #e8efdf; color: var(--ink); }
 .holep-faq summary { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding: .7rem clamp(.8rem,2vw,1.45rem); text-decoration: none; }
@@ -1393,6 +1397,7 @@ html { scroll-padding-top: 5rem; }
   border-bottom: 1px solid #d9f49e38;
   background: linear-gradient(115deg,#283d2c,var(--dark));
 }
+.inner-laser .treatment-closing h2 { max-width: 25ch; }
 @media (max-width: 48rem) {
   .holep-faq { grid-template-columns: minmax(0,1fr); }
   .inner-laser .treatment-closing { padding-inline: 1rem; }
