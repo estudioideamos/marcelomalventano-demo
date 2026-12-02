@@ -1243,16 +1243,6 @@ html { scroll-padding-top: 5rem; }
 }
 .inner-reading h2 { font-size: clamp(2.15rem,4vw,4.3rem); text-wrap: balance; }
 .inner-reading p { max-width: 67ch; }
-.renal-guide {
-  display: grid;
-  grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr);
-  grid-template-areas: "heading options" "consult options";
-  align-items: start;
-  gap: clamp(1.6rem,2.5vw,2.25rem) clamp(2rem,6vw,5.5rem);
-  padding-block: clamp(2.6rem,5vw,4.5rem);
-  scroll-margin-top: 6rem;
-}
-.renal-guide-heading { grid-area: heading; }
 .inner-page .treatment-cover {
   position: relative;
   isolation: isolate;
@@ -1270,7 +1260,7 @@ html { scroll-padding-top: 5rem; }
 }
 .treatment-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 61% 49%; }
 .inner-laser .treatment-cover-photo img { object-position: 65% 58%; }
-#guia-holep { scroll-margin-top: 7rem; }
+#guia-holep, #guia-de-tratamiento { scroll-margin-top: 7rem; }
 #alta-y-recuperacion { scroll-margin-top: 6rem; }
 #alta-y-recuperacion:target { background: #d9e4d1; }
 .holep-guide {
@@ -1279,7 +1269,8 @@ html { scroll-padding-top: 5rem; }
   gap: clamp(1.4rem,2.5vw,2.25rem);
   padding-block: clamp(2rem,4vw,3.5rem);
 }
-.holep-explanation { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: .75rem clamp(1rem,4vw,4rem); align-items: start; }
+.holep-explanation { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: .75rem; align-items: start; }
+.holep-explanation > div { padding-inline: clamp(1rem,3vw,2.4rem); }
 .holep-explanation h2 { font-size: clamp(2.25rem,3.7vw,3.7rem); }
 .holep-explanation p { max-width: 59ch; margin-top: .9rem; }
 .holep-explanation p:first-child { margin-top: 0; }
@@ -1293,7 +1284,13 @@ html { scroll-padding-top: 5rem; }
   background: radial-gradient(ellipse at top right,#354c35,#18251d 76%);
 }
 .holep-anatomy-viewport { display: grid; place-items: center; overflow: hidden; background: #101b12; }
-.holep-anatomy-scene { width: min(100%,30rem); }
+.holep-anatomy-scene { width: 100%; }
+.renal-viewer .holep-anatomy-viewport { background: radial-gradient(ellipse,#263729,#101b12 75%); }
+.renal-viewer .holep-anatomy-scene { width: min(100%,24rem); }
+.renal-location { position: absolute; inset: var(--y) auto auto var(--x); width: .7rem; height: .7rem; border: 1px solid #f0ffcb; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .38rem #d9f49e45,0 0 1.2rem #d9f49e; transform: translate(-50%,-50%); opacity: 0; transition: opacity .35s ease; }
+.renal-viewer[data-stage="kidney"] .point-kidney,
+.renal-viewer[data-stage="ureter"] .point-ureter,
+.renal-viewer[data-stage="bladder"] .point-bladder { opacity: 1; }
 .holep-anatomy-heading h3 { margin-bottom: .6rem; font-size: clamp(1.5rem,2.4vw,2.15rem); }
 .holep-anatomy-scene { position: relative; transform-origin: 49% 67%; }
 .holep-landmark { position: absolute; display: flex; align-items: center; gap: .4em; font-size: clamp(.72rem,1.15vw,.95rem); color: #eff6de; }
@@ -1320,6 +1317,7 @@ html { scroll-padding-top: 5rem; }
 .holep-stage-copy strong { color: var(--lime); }
 @media (max-width: 48rem) {
   .holep-explanation, .holep-anatomy { grid-template-columns: minmax(0,1fr); }
+  .holep-explanation > div { padding-inline: 0; }
   .holep-anatomy figcaption { border-top: 1px solid #d9f49e40; }
   .holep-stage-copy { min-height: 0; }
 }
@@ -1328,24 +1326,6 @@ html { scroll-padding-top: 5rem; }
   .treatment-cover .inner-heading { max-width: 100%; }
   .treatment-cover-photo { position: relative; inset: auto; aspect-ratio: 16/10; mask-image: linear-gradient(180deg,transparent,#000 24%); }
 }
-.renal-guide-heading h2 { font-size: clamp(2.35rem,4.25vw,4rem); }
-.renal-guide-heading h2 em { display: block; }
-.renal-guide-heading p, .renal-guide-consult p { max-width: 59ch; margin-top: .9rem; }
-.renal-options {
-  grid-area: options;
-  padding: clamp(1.25rem,3vw,2.6rem);
-  color: var(--light);
-  background: radial-gradient(ellipse at top right,#3b5137,#18251d 76%);
-  border: 1px solid #708364;
-  box-shadow: inset 0 0 0 4px #ddefb90c, 0 .75rem 1.8rem #17231c1c;
-}
-.renal-options h3, .renal-guide-consult h3 { font-size: clamp(1.5rem,2.5vw,2.3rem); }
-.renal-options ul { margin: 1rem 0 0; padding: 0; list-style: none; }
-.renal-options li { display: flex; align-items: center; gap: 1rem; padding-block: .7rem; border-top: 1px solid #ddefb94a; }
-.renal-options li:last-child { padding-bottom: 0; }
-.renal-options svg { flex: none; width: 2.7rem; height: 2.7rem; padding: .16rem; border: 1px solid #ddefb94a; border-radius: .5rem; background: #ddefb90c; }
-.renal-guide-consult { grid-area: consult; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.renal-guide-consult .actions { flex-wrap: wrap; gap: .9rem 1.25rem; margin-top: 1.3rem; }
 .guide-stage .treatment-highlights { padding-top: clamp(1.5rem,3vw,2.65rem); border-top: 1px solid var(--line); }
 .guide-stage .treatment-highlights h2 { margin-bottom: 1.5rem; }
 .guide-stage .treatment-highlights ul { border: 0; border-block: 1px solid var(--line); background: transparent; }
@@ -1417,7 +1397,7 @@ html { scroll-padding-top: 5rem; }
 .holep-faq summary svg { box-sizing: content-box; padding: .4rem; border: 1px solid #a9ba9675; border-radius: 50%; color: var(--lime); transform: rotate(90deg); transition: transform .22s ease, background-color .22s ease; }
 .holep-faq details[open] summary svg { background: #405740; color: var(--light); transform: rotate(-90deg); }
 .holep-faq details p { max-width: 66ch; padding: 0 clamp(.8rem,2vw,1.45rem) 1rem; }
-.inner-laser .treatment-closing {
+:is(.inner-laser,.inner-renal) .treatment-closing {
   margin-bottom: 0;
   padding-inline: max(calc((100% - 82rem)/2),3.5rem);
   border-bottom: 1px solid #d9f49e38;
@@ -1426,10 +1406,9 @@ html { scroll-padding-top: 5rem; }
 .inner-laser .treatment-closing h2 { text-wrap: balance; }
 @media (max-width: 48rem) {
   .holep-faq { grid-template-columns: minmax(0,1fr); }
-  .inner-laser .treatment-closing { padding-inline: 1rem; }
+  :is(.inner-laser,.inner-renal) .treatment-closing { padding-inline: 1rem; }
 }
 @media (max-width: 48rem) {
-  .renal-guide { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "options" "consult"; }
 }
 .inner-reading .reading > a:not(.button) { display: block; width: fit-content; text-underline-offset: .23em; }
 .inner-reading .button { margin-block: 1rem .5rem; }

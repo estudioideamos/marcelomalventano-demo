@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=holep-esquema">
+  <link rel="stylesheet" href="../styles.css?v=visores-tratamientos">
   <script src="../navigation.js" defer></script>
-  <script src="../motion.js?v=cintas-ritmo" defer></script>
+  <script src="../motion.js?v=visores-tratamientos" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -61,26 +61,41 @@
       </button>
     </div>
     <div class="guide-stage">
-      <section class="wrap renal-guide" id="guia-de-tratamiento" aria-labelledby="renal-guide-title">
-        <header class="renal-guide-heading">
+      <section class="wrap holep-guide" id="guia-de-tratamiento" aria-labelledby="renal-guide-title">
+        <div class="holep-explanation">
           <h2 id="renal-guide-title">¿Cómo se tratan los <em>cálculos urinarios?</em></h2>
-          <p>Si te diagnosticaron una «piedra», estas son algunas de las opciones que se evalúan en la consulta.</p>
-        </header>
-        <div class="renal-options">
-          <h3>Opciones de tratamiento</h3>
-          <ul>
-            <li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#laser"></use></svg>Tratamiento con láser</li>
-            <li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#scope"></use></svg>Cirugía percutánea</li>
-            <li><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="#ddefb9" stroke-width="2" stroke-linecap="round"><path d="M10 19c7 0 7-5 14-5s7 5 14 5 7-5 14-5M10 32c7 0 7-5 14-5s7 5 14 5 7-5 14-5M10 45c7 0 7-5 14-5s7 5 14 5 7-5 14-5"/></svg>Litotricia con ondas de choque</li>
-          </ul>
-        </div>
-        <div class="renal-guide-consult">
-          <h3>Qué revisamos en consulta</h3>
-          <p>En la consulta revisamos tus estudios y tenemos en cuenta el tamaño, la cantidad, la ubicación y, si se conoce, la composición de los cálculos. Con esa información te explicamos si conviene hacer un seguimiento o iniciar un tratamiento.</p>
-          <div class="actions">
-            <a class="text-link guide-appointment" href="../contacto/index.html#formulario">Pedí un turno <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
-            <a class="text-link" href="../index.html#anatomia">Ver infografía de las vías urinarias <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
+          <div>
+            <p>Según el caso, las opciones incluyen tratamiento con láser, cirugía percutánea y litotricia con ondas de choque.</p>
+            <p>En la consulta revisamos el tamaño, la cantidad, la ubicación y, si se conoce, la composición de los cálculos para decidir si conviene hacer un seguimiento o iniciar un tratamiento.</p>
           </div>
+        </div>
+        <figure class="holep-anatomy renal-viewer" data-stage="kidney">
+          <div class="holep-anatomy-viewport">
+            <div class="holep-anatomy-scene">
+              <img src="../assets/vias-urinarias.jpg" width="1024" height="1024" loading="lazy" alt="Ilustración anatómica de los riñones, los uréteres y la vejiga">
+              <span class="renal-location point-kidney" aria-hidden="true"></span>
+              <span class="renal-location point-ureter" aria-hidden="true"></span>
+              <span class="renal-location point-bladder" aria-hidden="true"></span>
+            </div>
+          </div>
+          <figcaption class="holep-anatomy-heading">
+            <h3>¿Dónde puede estar un cálculo?</h3>
+            <div class="holep-stage-controls" role="group" aria-labelledby="holep-stage-help" hidden>
+              <p id="holep-stage-help">Elegí una ubicación para verla en la ilustración.</p>
+              <button type="button" data-holep-stage="kidney" aria-pressed="true">Riñón</button>
+              <button type="button" data-holep-stage="ureter" aria-pressed="false">Uréter</button>
+              <button type="button" data-holep-stage="bladder" aria-pressed="false">Vejiga</button>
+            </div>
+            <div class="holep-stage-copy" aria-live="polite">
+              <p data-holep-caption="kidney"><strong>Riñón.</strong> Si el informe dice «cálculo renal», se refiere a una piedra dentro del riñón.</p>
+              <p data-holep-caption="ureter" hidden><strong>Uréter.</strong> Es el conducto que lleva la orina del riñón a la vejiga. Un cálculo puede dificultar ese paso.</p>
+              <p data-holep-caption="bladder" hidden><strong>Vejiga.</strong> Es donde se almacena la orina. Un cálculo en esa ubicación se llama vesical.</p>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="holep-appointment">
+          <a class="text-link" href="../index.html#anatomia">Ver infografía de las vías urinarias <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
+          <a class="text-link guide-appointment" href="../contacto/index.html#formulario">Pedí un turno <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
         </div>
       </section>
       <section class="wrap treatment-highlights" aria-labelledby="treatment-highlights-title">
@@ -95,7 +110,26 @@
         </ul>
       </section>
     </div>
-    <aside class="wrap treatment-closing" aria-labelledby="treatment-closing-title">
+    <section class="wrap holep-faq" id="preguntas-litiasis" aria-labelledby="renal-faq-title">
+      <div class="holep-faq-intro">
+        <h2 id="renal-faq-title">Preguntas <em>frecuentes</em></h2>
+      </div>
+      <div class="holep-faq-list">
+        <details name="renal-faq" open>
+          <summary>¿Cómo se elige el tratamiento?<svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <p>En consulta se revisan el tamaño, la cantidad, la ubicación y, si se conoce, la composición de los cálculos para decidir entre seguimiento y tratamiento.</p>
+        </details>
+        <details name="renal-faq">
+          <summary>¿Qué estudios llevo a la consulta?<svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <p>Si ya tenés estudios o informes sobre el cálculo, llevalos a la consulta para que el médico pueda revisarlos.</p>
+        </details>
+        <details name="renal-faq">
+          <summary>¿Cuándo puedo volver a mis actividades?<svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <p>El tiempo para retomar tus actividades depende del procedimiento y del tipo de actividad. Podés conversarlo en la consulta.</p>
+        </details>
+      </div>
+    </section>
+    <aside class="treatment-closing" aria-labelledby="treatment-closing-title">
       <h2 id="treatment-closing-title">Coordiná una consulta</h2>
       <div class="actions">
         <a class="button light" href="../contacto/index.html#formulario">Pedí un turno</a>
