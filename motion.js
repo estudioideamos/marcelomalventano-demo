@@ -36,7 +36,9 @@ if (anatomy) {
   for (const step of steps) step.addEventListener("click", () => show(step.dataset.holepStage));
 }
 const holepNavigation = document.querySelector(".holep-marquee");
-const holepLinks = holepNavigation ? [...holepNavigation.querySelectorAll("a")] : [];
+const treatmentLinks = holepNavigation?.querySelector(".marquee-group").querySelectorAll("a");
+const treatmentFaqLink = treatmentLinks?.[2];
+const treatmentFaq = treatmentFaqLink ? document.querySelector(treatmentFaqLink.hash) : null;
 const holepRecovery = document.getElementById("alta-y-recuperacion");
 
 function openLinkedRecovery() {
@@ -92,12 +94,11 @@ function updateProgress() {
   progressFrame = requestAnimationFrame(() => {
     const distance = document.documentElement.scrollHeight - innerHeight;
     progress.style.setProperty("--progress", distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0);
-    if (holepLinks.length) {
-      const faq = document.getElementById("preguntas-holep");
-      const section = faq.getBoundingClientRect().top > innerHeight * .35
-        ? "#guia-holep"
-        : holepRecovery.open ? "#alta-y-recuperacion" : "#preguntas-holep";
-      for (const link of holepLinks) {
+    if (treatmentFaq) {
+      const section = treatmentFaq.getBoundingClientRect().top > innerHeight * .35
+        ? treatmentLinks[0].hash
+        : holepRecovery.open ? "#alta-y-recuperacion" : treatmentFaqLink.hash;
+      for (const link of holepNavigation.querySelectorAll(".marquee-group:not(.marquee-copy) a")) {
         if (link.hash === section) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       }
@@ -108,7 +109,7 @@ function updateProgress() {
 addEventListener("scroll", updateProgress, { passive: true });
 addEventListener("resize", updateProgress);
 addEventListener("load", updateProgress, { once: true });
-if (holepNavigation) document.getElementById("preguntas-holep").addEventListener("toggle", updateProgress, true);
+if (treatmentFaq) treatmentFaq.addEventListener("toggle", updateProgress, true);
 updateProgress();
 
 if ("IntersectionObserver" in window) {

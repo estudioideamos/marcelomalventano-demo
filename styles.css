@@ -1336,15 +1336,12 @@ html { scroll-padding-top: 5rem; }
   grid-template-areas: "icon title" "icon detail";
   align-content: start;
   align-items: start;
-  gap: .4rem clamp(.75rem,1.5vw,1.25rem);
+  gap: .4rem clamp(.65rem,1.15vw,1rem);
   padding: clamp(1.05rem,2vw,1.8rem);
 }
-.guide-stage .treatment-highlight-icon { grid-area: icon; width: clamp(2.8rem,4.4vw,3.75rem); height: auto; aspect-ratio: 1; margin: 0; }
-.guide-stage .treatment-highlights h3 { grid-area: title; }
+.guide-stage .treatment-highlight-icon { grid-area: icon; width: clamp(2.65rem,4vw,3.35rem); height: auto; aspect-ratio: 1; margin: 0; }
+.guide-stage .treatment-highlights h3 { grid-area: title; font-size: clamp(1.15rem,1.85vw,1.62rem); }
 .guide-stage .treatment-highlights p { grid-area: detail; margin: 0; }
-.inner-laser .guide-stage .treatment-highlights li { column-gap: clamp(.65rem,1.15vw,1rem); }
-.inner-laser .guide-stage .treatment-highlights h3 { font-size: clamp(1.15rem,1.85vw,1.62rem); }
-.inner-laser .guide-stage .treatment-highlight-icon { width: clamp(2.65rem,4vw,3.35rem); }
 @media (max-width: 36rem) {
   .guide-stage .treatment-highlights ul { grid-template-columns: minmax(0,1fr); }
   .guide-stage .treatment-highlights li:nth-child(n) { padding-inline: 0; border-inline-start: 0; }
@@ -1404,7 +1401,7 @@ html { scroll-padding-top: 5rem; }
   border-bottom: 1px solid #d9f49e38;
   background: linear-gradient(115deg,#283d2c,var(--dark));
 }
-.inner-laser .treatment-closing h2 { text-wrap: balance; }
+.treatment-closing h2 { text-wrap: balance; }
 @media (max-width: 48rem) {
   .holep-faq { grid-template-columns: minmax(0,1fr); }
   :is(.inner-laser,.inner-renal) .treatment-closing { padding-inline: 1rem; }
