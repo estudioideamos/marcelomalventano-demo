@@ -1482,51 +1482,55 @@ html { scroll-padding-top: 5rem; }
 .career-award-copy p { margin: .65rem 0 0; color: #d2decf; font-size: clamp(.82rem,1.2vw,.98rem); line-height: 1.45; }
 .career-award em { color: var(--lime); }
 .career-consult {
-  position: relative;
-  isolation: isolate;
-  padding-block: clamp(2.5rem,5vw,4.75rem);
-  background: linear-gradient(115deg,#edf0e6,#dce5d5 72%,#cfddc8);
+  padding-block: clamp(2.5rem,5vw,4.5rem);
+  background: linear-gradient(120deg,#f2f2e9,#e0e8d8);
 }
-.career-consult::before {
+.career-consult h2 {
+  font-size: clamp(2.75rem,5.8vw,6rem);
+  line-height: .94;
+}
+.career-consult h2::before {
   content: "";
-  position: absolute;
-  inset: 0 0 0 65%;
-  z-index: -1;
-  pointer-events: none;
-  background: repeating-radial-gradient(ellipse at 100% 0%,transparent 0 16px,#52664812 17px 18px);
-  mask-image: linear-gradient(225deg,#000,transparent 45%);
+  display: block;
+  width: 3.25rem;
+  height: 1px;
+  margin-bottom: clamp(1rem,2.5vw,2rem);
+  background: #526648;
 }
-.career-consult h2 { font-size: clamp(2.1rem,4vw,4rem); }
+.career-consult h2 em { display: block; }
 .career-consult > .wrap {
   display: grid;
-  grid-template-columns: minmax(0,25rem) minmax(0,1fr);
-  align-items: start;
-  gap: clamp(1.5rem,3vw,2.75rem);
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  align-items: center;
+  gap: clamp(1.5rem,4vw,3.75rem);
 }
 .career-consult-steps {
-  --step-gap: clamp(1.15rem,2.5vw,2rem);
   margin: 0;
-  padding: 0;
+  padding: .25rem clamp(1rem,3vw,2.5rem);
   list-style: none;
-}
-.career-consult-steps li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  inset: 1.675rem auto calc(0px - var(--step-gap) - 1.675rem) 1.675rem;
-  width: 1px;
-  background: #93a88b;
+  color: var(--light);
+  border: 1px solid #71866a;
+  background: radial-gradient(ellipse at top right,#31482f,#17251d 75%);
 }
 .career-consult-steps li {
-  position: relative;
   display: grid;
-  grid-template-columns: 3.35rem minmax(0,1fr);
-  column-gap: clamp(1rem,2.4vw,1.75rem);
-  align-content: start;
+  grid-template-columns: clamp(2.2rem,4vw,3.6rem) minmax(0,1fr);
+  column-gap: clamp(.8rem,2vw,1.6rem);
+  padding-block: clamp(1rem,2vw,1.55rem);
 }
-.career-consult-steps li + li { margin-top: var(--step-gap); }
-.career-consult-steps .treatment-highlight-icon { position: relative; grid-row: span 2; width: 3.35rem; height: 3.35rem; margin: 0; }
-.career-consult-steps h3 { margin-bottom: .45rem; font-size: clamp(1.4rem,2.15vw,2rem); }
-.career-consult-steps p { max-width: 37ch; margin: 0; }
+.career-consult-steps li + li { border-top: 1px solid #ddefb940; }
+.career-consult-steps .treatment-highlight-icon {
+  grid-row: span 2;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.career-consult-steps h3 { margin-bottom: .45rem; font-size: clamp(1.35rem,2.4vw,2.2rem); }
+.career-consult-steps p { max-width: 49ch; margin: 0; color: #d2decf; }
 @media (max-width: 48rem) {
   .career-editorial, .career-consult > .wrap { grid-template-columns: minmax(0,1fr); }
   .career-editorial article { margin: 0; padding: 1.15rem 0; }
