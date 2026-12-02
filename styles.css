@@ -133,7 +133,6 @@ nav a[aria-current="page"] { color: var(--lime); text-decoration: underline; }
 .next { display: inline-block; margin-top: 1.2rem; text-decoration-thickness: 1px; }
 .page-head { padding-block: clamp(2rem, 7vw, 6rem); background: var(--dark); color: var(--light); }
 .page-head .wrap { position: relative; border-top: 1px solid #5b6655; background-image: linear-gradient(122deg, transparent 72%, #d9f49e15 72.1%, transparent 72.3%), linear-gradient(122deg, transparent 81%, #d9f49e24 81.1%, transparent 81.3%); }
-.page-head .back { display: inline-block; margin: .8rem 0 2.4rem; text-decoration: underline; }
 .page-head .label, .page-head em { color: var(--lime); }
 .page-head h1 { max-width: 12.5ch; text-wrap: balance; }
 .page-head .lead { max-width: 42ch; margin-top: 1.25rem; color: #e2e5d8; }
@@ -148,7 +147,6 @@ nav a[aria-current="page"] { color: var(--lime); text-decoration: underline; }
 @media (max-width: 44rem) {
   .hero-grid, .detail-grid { grid-template-columns: 1fr; }
   .page-head h1 { font-size: clamp(2.8rem, 10vw, 4.8rem); }
-  .page-head .back { margin-bottom: 1.55rem; }
 }
 
 .hero .intro { animation: intro-in .75s cubic-bezier(.22,.75,.22,1) both; }
@@ -1205,11 +1203,6 @@ html { scroll-padding-top: 5rem; }
   text-wrap: initial;
 }
 .inner-heading h1 em { display: block; }
-.inner-page .inner-head .back {
-  margin: 0 0 clamp(1.15rem,3vw,2.5rem);
-  color: #dce5d5;
-  text-underline-offset: .3em;
-}
 .inner-page .inner-head .lead { margin-top: 1rem; }
 .inner-media {
   margin: 0;
@@ -1219,7 +1212,6 @@ html { scroll-padding-top: 5rem; }
 .inner-media img { display: block; width: 100%; aspect-ratio: 4/3; height: auto; object-fit: cover; }
 .inner-profile .inner-head .wrap { padding-block: clamp(1.8rem,3.4vw,3.1rem); }
 .inner-profile .inner-cover { grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: clamp(1rem,4vw,3rem); }
-.inner-profile .inner-head .back { color: #bdc9b7; font-size: .85rem; }
 .inner-profile .inner-media { width: min(100%,24rem); justify-self: center; padding: 0; border: 0; }
 .inner-profile .inner-media img {
   aspect-ratio: 1/1.05;
@@ -1261,6 +1253,8 @@ html { scroll-padding-top: 5rem; }
   scroll-margin-top: 6rem;
 }
 .renal-guide-heading { grid-area: heading; }
+.inner-renal .inner-media { padding: 0; border: 0; }
+.inner-renal .inner-media img { mask-image: linear-gradient(90deg,transparent,#000 22%,#000 96%,transparent); }
 .renal-guide-heading h2 { font-size: clamp(2.35rem,4.25vw,4rem); }
 .renal-guide-heading h2 em { display: block; }
 .renal-guide-heading p, .renal-guide-consult p { max-width: 59ch; margin-top: .9rem; }
@@ -1281,6 +1275,21 @@ html { scroll-padding-top: 5rem; }
 .renal-guide-consult .actions { flex-wrap: wrap; gap: .9rem 1.25rem; margin-top: 1.3rem; }
 .inner-renal .treatment-highlights { padding-top: clamp(1.5rem,3vw,2.65rem); border-top: 1px solid var(--line); }
 .inner-renal .treatment-highlights h2 { margin-bottom: 1.5rem; }
+.inner-renal .treatment-highlights ul { border: 0; border-block: 1px solid var(--line); background: transparent; }
+.inner-renal .treatment-highlights li { padding: clamp(1.2rem,2.25vw,2rem); }
+.renal-closing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.75rem,4vw,3.5rem);
+  padding: clamp(1.1rem,3vw,2.5rem);
+  color: var(--light);
+  background: linear-gradient(115deg,#18251d,#344831);
+}
+.renal-closing h2 { font-size: clamp(1.65rem,3.3vw,3rem); }
+.renal-closing .actions { flex-wrap: wrap; gap: .85rem 1.3rem; }
 @media (max-width: 48rem) {
   .renal-guide { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "options" "consult"; }
 }
@@ -1349,7 +1358,6 @@ html { scroll-padding-top: 5rem; }
 .inner-catalog .inner-head .wrap { padding-block: clamp(1.15rem,2.4vw,2.2rem); }
 .inner-catalog .inner-head h1 { font-size: clamp(2.5rem,4.6vw,4.5rem); }
 .inner-catalog .inner-head .lead { margin-top: .6rem; }
-.inner-catalog .inner-head .back { margin-bottom: .8rem; }
 .inner-catalog .inner-head .label { margin-bottom: .55rem; }
 .catalog-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.85rem,1.8vw,1.45rem); padding-block: clamp(1.2rem,2.5vw,2rem); }
 .catalog-card { display: grid; grid-template-rows: auto 1fr; min-width: 0; text-decoration: none; background: #faf9f1; border: 1px solid var(--line); transition: border-color .25s, box-shadow .25s; }
@@ -1369,7 +1377,6 @@ html { scroll-padding-top: 5rem; }
 }
 .inner-contact .inner-head .wrap { padding-block: clamp(1.7rem,3.2vw,3.2rem); }
 .inner-contact .inner-head h1 { max-width: none; }
-.inner-contact .inner-head .back { margin-bottom: .9rem; }
 .inner-contact .inquiry { padding-block: clamp(1.5rem,4vw,4rem); scroll-margin-top: 5rem; gap: clamp(1rem,3vw,2.75rem); }
 .contact-form-heading { padding-bottom: 1rem; border-bottom: 1px solid #c0d3af38; }
 .inner-contact .contact-form-heading h2 { font-size: clamp(2.1rem,3.5vw,3.75rem); }
