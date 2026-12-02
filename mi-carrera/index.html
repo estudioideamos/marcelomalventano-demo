@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=internas-editoriales">
+  <link rel="stylesheet" href="../styles.css?v=flechas-svg">
   <script src="../navigation.js" defer></script>
 </head>
 <body id="inicio">
@@ -22,7 +22,7 @@
       <nav class="main-navigation" id="main-navigation" aria-label="Principal">
         <div class="nav-treatments">
           <a href="../tratamientos/index.html">Tratamientos</a>
-          <button class="treatment-toggle" type="button" aria-expanded="false" aria-controls="treatment-links" aria-label="Opciones de tratamientos"><span aria-hidden="true"></span></button>
+          <button class="treatment-toggle" type="button" aria-expanded="false" aria-controls="treatment-links" aria-label="Opciones de tratamientos"><svg class="arrow-icon arrow-down" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></button>
           <div class="treatment-links" id="treatment-links">
             <a href="../prostata/index.html"><img src="../assets/cirugia-laser.jpg" width="72" height="52" alt=""><span>Cirugía láser de próstata<small>HoLEP</small></span></a>
             <a href="../litiasis-renal/index.html"><img src="../assets/litiasis-editorial.jpg" width="72" height="52" alt=""><span>Litiasis renal<small>Cálculos urinarios</small></span></a>
@@ -43,13 +43,33 @@
         <figure class="inner-media"><img src="../assets/retrato.jpg" width="453" height="609" alt="Dr. Marcelo Malventano"></figure>
       </div>
     </header>
-<section class="wrap section inner-reading"><div class="reading"><h2>Cirugía, docencia e investigación</h2><ul class="credentials">
-            <li><strong>Docencia e investigación</strong>Ayudante de cátedra y docente en la Facultad de Medicina de la UBA. Primer premio al mejor trabajo científico en las XXI Jornadas Nacionales para Médicos Residentes de Urología. Autor de publicaciones y participante como relator y panelista en encuentros científicos.</li>
-            <li><strong>Endourología</strong>Fue jefe de residentes de Urología y jefe de la Sección de Endourología del Complejo Médico Churruca Visca, donde formó a residentes en la práctica quirúrgica.</li>
-            <li><strong>Cirugía láser</strong>Formación internacional en HoLEP. Para cálculos urinarios utiliza técnicas flexibles con láser, sistemas de aspiración y cirugía percutánea.</li>
-          </ul>
+    <section class="wrap career-editorial" aria-labelledby="career-title">
+      <header class="career-heading">
+        <h2 id="career-title">Cirugía, docencia <em>e investigación</em></h2>
+      </header>
+      <article class="career-feature">
+        <h3>Docencia e investigación</h3>
+        <p>Ayudante de cátedra y docente en la Facultad de Medicina de la UBA. Autor de publicaciones y participante como relator y panelista en encuentros científicos.</p>
+        <p class="career-award"><strong>Primer premio al mejor trabajo científico</strong><span>XXI Jornadas Nacionales para Médicos Residentes de Urología</span></p>
+      </article>
+      <article class="career-specialty">
+        <h3>Endourología</h3>
+        <p>Fue jefe de residentes de Urología y jefe de la Sección de Endourología del Complejo Médico Churruca Visca, donde formó a residentes en la práctica quirúrgica.</p>
+      </article>
+      <article class="career-specialty">
+        <h3>Cirugía láser</h3>
+        <p>Formación internacional en HoLEP. Para cálculos urinarios utiliza técnicas flexibles con láser, sistemas de aspiración y cirugía percutánea.</p>
+      </article>
+    </section>
+    <section class="career-consult" aria-labelledby="career-consult-title">
+      <div class="wrap">
+        <h2 id="career-consult-title">Cómo es <em>la consulta</em></h2>
+        <div>
           <p>En consulta, el Dr. Malventano evalúa cómo afectan los síntomas tu vida cotidiana, explica las opciones y conversa con vos sobre la intervención y la recuperación cuando la cirugía está indicada.</p>
-          </div></section>
+          <a class="button" href="../contacto/index.html#formulario">Pedí un turno</a>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer">

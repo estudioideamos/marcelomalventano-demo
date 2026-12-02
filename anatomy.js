@@ -63,7 +63,7 @@ if (atlas) {
     ], { duration: filling ? 1300 : 640, easing: "ease-out" }));
 
     if (activePanel === "ureteres") {
-      replay.textContent = "Repetir recorrido";
+      replay.querySelector("span").textContent = "Repetir recorrido";
       animations.push(...flow.map((path, index) => path.animate([
         { strokeDashoffset: 24, opacity: 0 },
         { strokeDashoffset: 4, opacity: 1, offset: .16 },
