@@ -1353,6 +1353,38 @@ html { scroll-padding-top: 5rem; }
 }
 .treatment-closing h2 { font-size: clamp(1.65rem,3.3vw,3rem); }
 .treatment-closing .actions { flex-wrap: wrap; gap: .85rem 1.3rem; }
+.inner-laser .treatment-cover-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 57% 12%,#121c16a8,transparent 48%);
+}
+.holep-faq {
+  display: grid;
+  grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr);
+  gap: clamp(1.25rem,4vw,3.5rem);
+  padding-block: clamp(1.8rem,4vw,3.5rem);
+}
+.holep-faq h2 { font-size: clamp(2.2rem,4vw,3.75rem); }
+.holep-faq details { border-top: 1px solid var(--line); }
+.holep-faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.holep-faq summary { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding-block: .85rem; }
+.holep-faq summary::-webkit-details-marker { display: none; }
+.holep-faq summary svg { transform: rotate(90deg); }
+.holep-faq details[open] summary svg { transform: rotate(-90deg); }
+.holep-faq details p { max-width: 65ch; padding: 0 1.5rem .95rem 0; }
+.holep-faq-list > a { display: inline-block; margin-top: .85rem; font-size: .91rem; }
+.inner-laser .treatment-closing {
+  margin-bottom: 0;
+  padding-inline: max(calc((100% - 82rem)/2),3.5rem);
+  border-bottom: 1px solid #d9f49e38;
+  background: linear-gradient(115deg,#283d2c,var(--dark));
+}
+@media (max-width: 48rem) {
+  .holep-faq { grid-template-columns: minmax(0,1fr); }
+  .inner-laser .treatment-closing { padding-inline: 1rem; }
+}
 @media (max-width: 48rem) {
   .renal-guide { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "options" "consult"; }
 }
