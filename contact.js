@@ -3,7 +3,7 @@ const form = document.querySelector(".inquiry-form");
 if (form) {
   const field = (id) => document.getElementById(id).value.trim();
   const officeOptions = form.elements.namedItem("preferred-office");
-  const optionalDetails = form.querySelector("details");
+  const messageField = form.querySelector("#patient-message");
 
   if (officeOptions) {
     form.addEventListener("formdata", (event) => {
@@ -11,9 +11,11 @@ if (form) {
     });
   }
 
-  optionalDetails?.addEventListener("invalid", () => {
-    optionalDetails.open = true;
-  }, true);
+  if (messageField.required) {
+    messageField.addEventListener("input", () => {
+      messageField.setCustomValidity(messageField.value && !messageField.value.trim() ? "Escribí un mensaje." : "");
+    });
+  }
 
   form.addEventListener("submit", () => {
     const name = field("patient-name");

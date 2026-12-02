@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=turnos-editorial">
-  <script src="contact.js?v=turnos-editorial" defer></script>
+  <link rel="stylesheet" href="styles.css?v=turnos-editorial-visible">
+  <script src="contact.js?v=turnos-editorial-visible" defer></script>
   <script src="reviews.js" defer></script>
   <script src="anatomy.js?v=anatomia-conectada" defer></script>
   <script src="navigation.js" defer></script>
@@ -259,20 +259,15 @@
               <label class="home-office-none"><input type="radio" name="preferred-office" value="" checked><span>Sin preferencia</span></label>
             </div>
           </fieldset>
-          <details class="home-form-optional wide">
-            <summary>Agregar datos opcionales</summary>
-            <div class="home-form-extra">
-              <div class="form-field">
-                <label for="patient-email">Correo electrónico</label>
-                <input id="patient-email" type="email" autocomplete="email" maxlength="150">
-              </div>
-              <div class="form-field">
-                <label for="patient-message">Mensaje</label>
-                <textarea id="patient-message" rows="2" maxlength="500" aria-describedby="home-message-help"></textarea>
-                <small id="home-message-help">Reservá los detalles médicos para la consulta.</small>
-              </div>
-            </div>
-          </details>
+          <div class="form-field wide">
+            <label for="patient-email">Correo electrónico</label>
+            <input id="patient-email" type="email" autocomplete="email" maxlength="150" required>
+          </div>
+          <div class="form-field wide">
+            <label for="patient-message">Mensaje</label>
+            <textarea id="patient-message" rows="2" maxlength="500" aria-describedby="home-message-help" required></textarea>
+            <small id="home-message-help">Reservá los detalles médicos para la consulta.</small>
+          </div>
           <div class="form-submit wide">
             <button class="button light" type="submit">Continuar por WhatsApp <span aria-hidden="true">↗</span></button>
           </div>

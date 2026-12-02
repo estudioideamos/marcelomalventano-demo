@@ -402,10 +402,6 @@ footer { background: #e7e9db; }
 .home-office-options .home-office-none { grid-column: 1/-1; justify-self: start; }
 .home-office-none span { border: 0; color: #d0dbcb; min-height: 2rem; padding-inline: .3rem; }
 .home-office-none input:checked + span { text-decoration: underline; text-underline-offset: .25em; }
-.home-form-optional { padding: .65rem 0; border-block: 1px solid #c0d3af38; }
-.home-form-optional summary { cursor: pointer; color: var(--light); padding-block: .2rem; }
-.home-form-optional summary::marker { color: var(--lime); }
-.home-form-extra { display: grid; gap: .75rem; margin-top: .65rem; }
 .home-contact .form-field :is(input,select,textarea) {
   background-color: #131d17;
   border-color: #61705e;
