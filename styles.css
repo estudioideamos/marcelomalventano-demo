@@ -417,7 +417,7 @@ html { scroll-padding-top: 5rem; }
   border: 0;
 }
 .top .brand { justify-self: start; }
-.top .brand img { width: clamp(11rem,18vw,14.4rem); }
+.top .brand img { width: clamp(9.6rem,14.3vw,12rem); }
 .top .main-navigation {
   order: 0;
   width: auto;
