@@ -392,6 +392,7 @@ footer { background: #e7e9db; }
 }
 @media (min-width: 44.01rem) and (max-height: 790px) {
   .hero-grid { min-height: clamp(25.5rem,calc(100svh - 10.5rem),39rem); padding-block: clamp(1.6rem,3.4vh,2.7rem); }
+  .hero .intro { inset-block-start: 1rem; }
   .hero .intro h1 { font-size: clamp(3.7rem,7.3vw,6.6rem); }
   .hero .intro .lead { margin-block: 1.1rem 1.35rem; }
   .access a { padding-block: .85rem; }
