@@ -1,5 +1,24 @@
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const precisePointer = matchMedia("(hover: hover) and (pointer: fine)");
+let smoothScroll;
+
+function configureScroll() {
+  smoothScroll?.destroy();
+  smoothScroll = undefined;
+
+  if (!motionPreference.matches && typeof window.Lenis === "function") {
+    smoothScroll = new window.Lenis({
+      autoRaf: true,
+      lerp: .075,
+      wheelMultiplier: .8,
+      syncTouch: false,
+      prevent: (element) => element.matches(".review-track, .main-navigation"),
+    });
+  }
+}
+
+configureScroll();
+motionPreference.addEventListener("change", configureScroll);
 const holepGuide = document.querySelector(".holep-guide");
 const anatomy = holepGuide?.querySelector(".holep-anatomy[data-stage]");
 if (anatomy) {
