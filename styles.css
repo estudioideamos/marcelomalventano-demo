@@ -1286,16 +1286,21 @@ html { scroll-padding-top: 5rem; }
 .holep-appointment p { margin-top: 0; }
 .holep-appointment .guide-appointment { display: inline-block; margin-top: .75rem; }
 .holep-anatomy {
-  padding: clamp(.6rem,1.4vw,1rem);
+  overflow: hidden;
   border: 1px solid #708364;
   color: var(--light);
   background: radial-gradient(ellipse at top right,#354c35,#18251d 76%);
 }
-.holep-anatomy figcaption { padding: .65rem .45rem .25rem; border-top: 1px solid #d9f49e40; font-size: .88rem; }
-.holep-shortcuts { color: var(--light); background: #1c2a20; border-block: 1px solid #d9f49e42; }
-.holep-shortcuts .wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: .2rem clamp(.8rem,4vw,3rem); }
-.holep-shortcuts a { padding: .55rem .2rem .5rem; border-bottom: 2px solid transparent; font: 400 clamp(1.05rem,2vw,1.65rem)/1.4 var(--serif); text-decoration: none; }
-.holep-shortcuts a:is(:hover,[aria-current="location"]) { color: var(--lime); border-color: var(--lime); }
+.holep-anatomy-viewport { overflow: hidden; background: #101b12; }
+.holep-anatomy-scene { position: relative; transform-origin: 49% 67%; }
+.holep-landmark { position: absolute; display: flex; align-items: center; gap: .4em; font-size: clamp(.72rem,1.15vw,.95rem); color: #eff6de; }
+.holep-landmark::after { content: ""; width: clamp(.65rem,3vw,2.4rem); height: 1px; background: #c0d99c; }
+.holep-landmark-bladder { inset: 30% auto auto 10%; }
+.holep-landmark-prostate { inset: 67% auto auto 12%; }
+.holep-landmark-urethra { inset: 85% 15% auto auto; flex-direction: row-reverse; }
+.holep-anatomy figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1rem; padding: .8rem 1rem; border-top: 1px solid #d9f49e40; font-size: .88rem; }
+.holep-replay:not([hidden]) { padding: .52rem 0; color: var(--lime); font: inherit; text-decoration: underline; text-underline-offset: .25em; background: transparent; border: 0; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .holep-replay:not([hidden]) { display: none; } }
 @media (max-width: 48rem) {
   .holep-guide { grid-template-columns: minmax(0,1fr); }
 }
@@ -1664,4 +1669,19 @@ html { scroll-padding-top: 5rem; }
   .marquee-play, .marquee-paused .marquee-pause { display: none; }
   .marquee-paused .marquee-play { display: inline; }
   @keyframes marquee-scroll { to { transform: translateX(calc(-1 * var(--marquee-length,0px))); } }
+}
+
+.holep-marquee a { text-decoration: none; }
+.holep-marquee a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.holep-marquee a[aria-current="location"] { color: var(--lime); }
+@media (prefers-reduced-motion: no-preference) {
+  .holep-marquee .marquee-window:hover .marquee-track { animation-play-state: paused; }
+  .holep-marquee:has(.marquee-group:not(.marquee-copy) a:focus-visible) .marquee-track { animation: none; }
+  @media (max-width: 48rem) {
+    .holep-marquee.marquee-ready .marquee-window { margin: 0; mask-image: none; }
+    .holep-marquee.marquee-ready .marquee-track { width: auto; display: block; animation: none; }
+    .holep-marquee.marquee-ready .marquee-group { flex-wrap: wrap; gap: .35rem .85rem; padding-inline: .75rem; }
+    .holep-marquee.marquee-ready .marquee-group span { padding: 0; }
+    .holep-marquee.marquee-ready .marquee-group span::after, .holep-marquee.marquee-ready .marquee-copy, .holep-marquee .marquee-toggle:not([hidden]) { display: none; }
+  }
 }

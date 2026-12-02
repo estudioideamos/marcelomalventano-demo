@@ -1,6 +1,36 @@
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const precisePointer = matchMedia("(hover: hover) and (pointer: fine)");
-const holepNavigation = document.querySelector(".holep-shortcuts");
+const anatomyScene = document.querySelector(".holep-anatomy-scene");
+const replayAnatomy = document.querySelector(".holep-replay");
+
+if (anatomyScene && replayAnatomy && anatomyScene.animate) {
+  let anatomyAnimation;
+  function playAnatomy() {
+    if (motionPreference.matches) return;
+    anatomyAnimation?.cancel();
+    anatomyAnimation = anatomyScene.animate([
+      { transform: "scale(1)", filter: "brightness(1)", offset: 0 },
+      { transform: "scale(1.045)", filter: "brightness(1.14)", offset: .52 },
+      { transform: "scale(1)", filter: "brightness(1)", offset: 1 },
+    ], { duration: 4600, easing: "ease-in-out" });
+  }
+  replayAnatomy.hidden = false;
+  replayAnatomy.addEventListener("click", playAnatomy);
+  motionPreference.addEventListener("change", () => {
+    if (motionPreference.matches) anatomyAnimation?.cancel();
+  });
+  if ("IntersectionObserver" in window) {
+    const anatomyObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      anatomyObserver.disconnect();
+      const image = anatomyScene.querySelector("img");
+      if (image.complete) playAnatomy();
+      else image.addEventListener("load", playAnatomy, { once: true });
+    }, { threshold: .32 });
+    anatomyObserver.observe(anatomyScene);
+  }
+}
+const holepNavigation = document.querySelector(".holep-marquee");
 const holepLinks = holepNavigation ? [...holepNavigation.querySelectorAll("a")] : [];
 const holepRecovery = document.getElementById("alta-y-recuperacion");
 

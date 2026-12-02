@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=holep-esquema">
+  <link rel="stylesheet" href="../styles.css?v=holep-3d">
   <script src="../navigation.js" defer></script>
-  <script src="../motion.js?v=holep-esquema" defer></script>
+  <script src="../motion.js?v=holep-3d" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -49,13 +49,17 @@
       </div>
       <figure class="treatment-cover-photo"><img src="../assets/cirugia-laser.jpg" alt="" fetchpriority="high"></figure>
     </header>
-    <nav class="holep-shortcuts" aria-label="En esta página">
-      <div class="wrap">
-        <a href="#guia-holep" aria-current="location">La técnica</a>
-        <a href="#alta-y-recuperacion">Alta y recuperación</a>
-        <a href="#preguntas-holep">Preguntas frecuentes</a>
+    <div class="editorial-marquee holep-marquee">
+      <div class="marquee-window">
+        <div class="marquee-track">
+          <div class="marquee-group"><span><a href="#guia-holep">La técnica</a></span><span><a href="#alta-y-recuperacion">Alta y recuperación</a></span><span><a href="#preguntas-holep">Preguntas frecuentes</a></span></div>
+          <div class="marquee-group marquee-copy" aria-hidden="true"><span><a tabindex="-1" href="#guia-holep">La técnica</a></span><span><a tabindex="-1" href="#alta-y-recuperacion">Alta y recuperación</a></span><span><a tabindex="-1" href="#preguntas-holep">Preguntas frecuentes</a></span></div>
+        </div>
       </div>
-    </nav>
+      <button type="button" class="marquee-toggle" aria-label="Pausar cinta tipográfica" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="marquee-pause" d="M9 6v12m6-12v12"/><path class="marquee-play" d="m9 6 9 6-9 6z"/></svg>
+      </button>
+    </div>
     <div class="guide-stage">
       <section class="wrap holep-guide" id="guia-holep" aria-labelledby="holep-guide-title">
         <div class="holep-explanation">
@@ -68,8 +72,18 @@
           </div>
         </div>
         <figure class="holep-anatomy">
-          <img src="../assets/holep-anatomia.svg" width="520" height="300" alt="La próstata se ubica debajo de la vejiga y rodea la uretra. El tejido que se retira está resaltado en verde claro.">
-          <figcaption>Esquema ilustrativo. El HoLEP retira el tejido prostático que obstruye el paso de la orina por la uretra.</figcaption>
+          <div class="holep-anatomy-viewport">
+            <div class="holep-anatomy-scene">
+              <img src="../assets/holep-anatomia-3d.jpg" width="1200" height="800" loading="lazy" alt="Ilustración en corte frontal de la vejiga, la próstata y la uretra. La zona prostática alrededor de la uretra aparece en tonos dorados.">
+              <span class="holep-landmark holep-landmark-bladder" aria-hidden="true">Vejiga</span>
+              <span class="holep-landmark holep-landmark-prostate" aria-hidden="true">Próstata</span>
+              <span class="holep-landmark holep-landmark-urethra" aria-hidden="true">Uretra</span>
+            </div>
+          </div>
+          <figcaption>
+            <span>Ilustración anatómica. El HoLEP retira el tejido prostático que obstruye el paso de la orina por la uretra.</span>
+            <button class="holep-replay" type="button" hidden>Repetir animación</button>
+          </figcaption>
         </figure>
       </section>
       <section class="wrap treatment-highlights" aria-labelledby="treatment-highlights-title">
