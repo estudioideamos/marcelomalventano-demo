@@ -11,14 +11,18 @@ if (atlas) {
   observer.observe(atlas.querySelector("figure"));
 
   atlas.addEventListener("click", (event) => {
-    const control = event.target.closest("[aria-controls]");
-    if (!controls.includes(control)) return;
+    const trigger = event.target.closest("[aria-controls], [data-choose]");
+    if (!trigger) return;
 
-    atlas.dataset.active = control.getAttribute("aria-controls");
+    const activePanel = trigger.dataset.choose ?? trigger.getAttribute("aria-controls");
+    atlas.dataset.active = activePanel;
     for (const button of controls) {
-      const selected = button === control;
+      const selected = button.getAttribute("aria-controls") === activePanel;
       button.setAttribute("aria-pressed", String(selected));
       document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
+    }
+    for (const point of atlas.querySelectorAll("[data-choose]")) {
+      point.setAttribute("aria-pressed", String(point.dataset.choose === activePanel));
     }
   });
 }
