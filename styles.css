@@ -1296,7 +1296,17 @@ html { scroll-padding-top: 5rem; }
 .treatment-highlights li { border-inline-start: 1px solid var(--line); border-top: 1px solid var(--line); }
 .treatment-highlights li:nth-child(3n+1) { border-inline-start: 0; }
 .treatment-highlights li:nth-child(-n+3) { border-top: 0; }
-.treatment-highlight-icon { display: block; width: 2.75rem; height: 2.75rem; padding: .35rem; margin-bottom: .8rem; border: 1px solid #a0b299; border-radius: 50%; color: #354e37; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.treatment-highlight-icon {
+  display: block;
+  width: clamp(3.5rem,6vw,4.75rem);
+  height: clamp(3.5rem,6vw,4.75rem);
+  padding: .3rem;
+  margin-bottom: .85rem;
+  border: 1px solid #697e5e;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 75% 12%,#40573c,#18251d 76%);
+  box-shadow: inset 0 0 0 3px #ddefb910, 0 .4rem .85rem #17231c22;
+}
 .treatment-highlights h3 { font-size: clamp(1.2rem,2.1vw,1.8rem); }
 .treatment-highlights p { margin-top: .35rem; line-height: 1.45; }
 @media (max-width: 48rem) {
