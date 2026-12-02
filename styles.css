@@ -307,6 +307,11 @@ footer { background: #e7e9db; }
   letter-spacing: -.06em;
   text-decoration: none;
 }
+.profile-footer .footer {
+  row-gap: clamp(1.5rem,3vw,2.75rem);
+  padding-block: clamp(2rem,4vw,3.5rem) 1rem;
+}
+.profile-footer .footer-bottom { padding-top: .75rem; }
 .footer-name em, .site-footer .label { color: var(--lime); }
 .site-footer .footer-name:hover { text-decoration: none; }
 .site-footer .footer-name:hover em { color: #efffd1; }
@@ -1470,7 +1475,7 @@ html { scroll-padding-top: 5rem; }
   width: clamp(10rem,22vw,19rem);
   height: auto;
   transform: translateY(-50%) rotate(-12deg);
-  opacity: .13;
+  opacity: .075;
   pointer-events: none;
 }
 .career-award h3 { margin: 0; font-size: clamp(1.35rem,3.1vw,2.9rem); line-height: 1.05; text-wrap: balance; }
@@ -1494,9 +1499,9 @@ html { scroll-padding-top: 5rem; }
 .career-consult h2 { font-size: clamp(2.1rem,4vw,4rem); }
 .career-consult > .wrap {
   display: grid;
-  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  grid-template-columns: minmax(0,25rem) minmax(0,1fr);
   align-items: start;
-  gap: clamp(1.6rem,5vw,5rem);
+  gap: clamp(1.5rem,3vw,2.75rem);
 }
 .career-consult-steps {
   --step-gap: clamp(1.15rem,2.5vw,2rem);
@@ -1527,7 +1532,7 @@ html { scroll-padding-top: 5rem; }
   .career-editorial article { margin: 0; padding: 1.15rem 0; }
   .career-editorial article + article { border-inline-start: 0; border-top: 1px solid var(--line); padding-inline-start: 0; }
   .career-award { align-items: start; margin-bottom: .75rem; }
-  .career-award-watermark { opacity: .08; }
+  .career-award-watermark { opacity: .05; }
 }
 .inner-page .related { gap: .8rem 1.5rem; }
 .inner-page .related a { text-underline-offset: .23em; }
