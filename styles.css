@@ -1271,6 +1271,33 @@ html { scroll-padding-top: 5rem; }
 .treatment-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 61% 49%; }
 .inner-laser .treatment-cover-photo img { object-position: 65% 58%; }
 #guia-holep { scroll-margin-top: 6rem; }
+.holep-guide {
+  display: grid;
+  grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr);
+  align-items: start;
+  gap: clamp(1.85rem,6vw,5.5rem);
+  padding-block: clamp(2.6rem,5vw,4.5rem);
+}
+.holep-explanation h2 { font-size: clamp(2.35rem,4.25vw,4rem); }
+.holep-explanation p { max-width: 59ch; margin-top: .9rem; }
+.holep-appointment { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.holep-appointment p { margin-top: 0; }
+.holep-appointment .button { margin-top: 1rem; }
+.holep-reference {
+  padding: clamp(1.25rem,3vw,2.6rem);
+  border: 1px solid #708364;
+  color: var(--light);
+  background: radial-gradient(ellipse at top right,#3b5137,#18251d 76%);
+  box-shadow: inset 0 0 0 4px #ddefb90c, 0 .75rem 1.8rem #17231c1c;
+}
+.holep-reference h3 { font-size: clamp(1.5rem,2.5vw,2.3rem); }
+.holep-reference-icon { display: block; width: 3.5rem; height: 3.5rem; margin-bottom: .65rem; }
+.holep-reference p { margin-block: .65rem 1rem; }
+.holep-reference .text-link { color: var(--lime); }
+.inner-laser .treatment-highlights { padding-top: clamp(1.5rem,3vw,2.65rem); border-top: 1px solid var(--line); }
+@media (max-width: 48rem) {
+  .holep-guide { grid-template-columns: minmax(0,1fr); }
+}
 @media (max-width: 48rem) {
   .inner-page .treatment-cover .wrap { min-height: 0; padding-block: 2.25rem 1rem; }
   .treatment-cover .inner-heading { max-width: 100%; }
