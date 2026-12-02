@@ -5,4 +5,6 @@
   <symbol id="followup" viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="19" rx="2"/><path d="M10 5v6m12-6v6M5 14h22m-15 6 3 3 5-5"/></symbol>
   <symbol id="location" viewBox="0 0 32 32"><path d="M24 13c0 6-8 13-8 13s-8-7-8-13a8 8 0 1 1 16 0Z"/><circle cx="16" cy="13" r="2.5"/></symbol>
   <symbol id="waves" viewBox="0 0 32 32"><path d="M5 10c4 0 4-4 8-4s4 4 8 4 4-4 6-4M5 17c4 0 4-4 8-4s4 4 8 4 4-4 6-4M5 24c4 0 4-4 8-4s4 4 8 4 4-4 6-4"/></symbol>
+  <symbol id="recovery" viewBox="0 0 32 32"><path d="M4 17h6l3-7 5 12 3-5h7"/></symbol>
+  <symbol id="reference" viewBox="0 0 32 32"><path d="M5 27h22M8 27V13h16v14M5 13l11-7 11 7m-14 14v-6h6v6"/></symbol>
 </svg>

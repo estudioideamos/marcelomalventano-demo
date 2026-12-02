@@ -1291,14 +1291,17 @@ html { scroll-padding-top: 5rem; }
 .inner-page .related a { text-underline-offset: .23em; }
 .treatment-highlights { padding-bottom: clamp(1.75rem,4vw,3.5rem); }
 .treatment-highlights h2 { font-size: clamp(1.8rem,3.4vw,3.25rem); margin-bottom: 1.15rem; }
-.treatment-highlights ul { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); background: #e7ecdf; }
+.treatment-highlights ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); background: #e7ecdf; }
 .treatment-highlights li { padding: clamp(.85rem,2vw,1.65rem); }
-.treatment-highlights li + li { border-inline-start: 1px solid var(--line); }
+.treatment-highlights li { border-inline-start: 1px solid var(--line); border-top: 1px solid var(--line); }
+.treatment-highlights li:nth-child(3n+1) { border-inline-start: 0; }
+.treatment-highlights li:nth-child(-n+3) { border-top: 0; }
 .treatment-highlight-icon { display: block; width: 2.75rem; height: 2.75rem; padding: .35rem; margin-bottom: .8rem; border: 1px solid #a0b299; border-radius: 50%; color: #354e37; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .treatment-highlights h3 { font-size: clamp(1.2rem,2.1vw,1.8rem); }
 .treatment-highlights p { margin-top: .35rem; line-height: 1.45; }
 @media (max-width: 48rem) {
   .treatment-highlights ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .treatment-highlights li:nth-child(even) { border-inline-start: 1px solid var(--line); }
   .treatment-highlights li:nth-child(odd) { border-inline-start: 0; }
   .treatment-highlights li:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
