@@ -1431,10 +1431,42 @@ html { scroll-padding-top: 5rem; }
 .career-editorial h3 { margin-bottom: .75rem; font-size: clamp(1.65rem,2.55vw,2.45rem); }
 .career-editorial article .treatment-highlight-icon { width: 3.35rem; height: 3.35rem; }
 .career-editorial p { max-width: 54ch; }
-.career-award { grid-column: 1/-1; display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 1rem clamp(1rem,3vw,2.5rem); margin-top: .5rem; padding: clamp(1.1rem,3vw,2.6rem); color: var(--light); border: 1px solid #697d5e; background: repeating-radial-gradient(ellipse at 100% 100%,transparent 0 18px,#d9f49e0e 19px 20px), radial-gradient(ellipse at top left,#40563a,#18251e 72%); box-shadow: inset 0 0 0 4px #d9f49e15; }
-.career-award .career-award-icon { width: clamp(3.5rem,6vw,5rem); height: auto; aspect-ratio: 1; margin: 0; }
-.career-award h3 { max-width: 27ch; margin: 0; }
-.career-award-copy p { max-width: 64ch; margin: .65rem 0 0; color: #d2decf; }
+.career-award {
+  grid-column: 1/-1;
+  justify-self: start;
+  width: min(100%,47rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: clamp(.8rem,2.5vw,1.75rem);
+  margin-top: .5rem;
+  padding: clamp(1rem,2.5vw,1.8rem);
+  color: var(--light);
+  border: 1px solid #697d5e;
+  background: linear-gradient(115deg,#2f432e,#18251e 72%);
+}
+.career-award::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 55%;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(ellipse at 100% 100%,transparent 0 16px,#d9f49e22 17px 18px);
+  mask-image: linear-gradient(90deg,transparent,#000);
+}
+.career-award .career-award-icon {
+  width: clamp(3rem,6vw,4.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  border-color: #ddefb933;
+  box-shadow: inset 0 0 0 2px #ddefb909;
+}
+.career-award h3 { margin: 0; font-size: clamp(1.25rem,2.45vw,2.1rem); line-height: 1.05; }
+.career-award h3 span { display: block; margin-bottom: .15em; font-size: 1.2em; }
+.career-award-copy p { max-width: 52ch; margin: .65rem 0 0; color: #d2decf; font-size: .9rem; }
 .career-award em { color: var(--lime); }
 .career-consult {
   position: relative;
