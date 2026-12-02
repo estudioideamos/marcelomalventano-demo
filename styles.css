@@ -523,7 +523,11 @@ html { scroll-padding-top: 5rem; }
 .hero-grid { position: static; }
 .hero .portrait { inset: 0 0 0 30%; }
 
-#tratamientos.section { padding-block: clamp(2.15rem,4vw,3.6rem) clamp(2.8rem,5vw,4.6rem); }
+#tratamientos.section {
+  padding-block: clamp(2.15rem,4vw,3.6rem) clamp(2.8rem,5vw,4.6rem);
+  background-color: var(--paper);
+  background-image: url("assets/papel-mate.png"), linear-gradient(179deg, #f2f1e9 25%, #eff0e6 64%, #e6ebdd 100%);
+}
 #tratamientos h2 { font-size: clamp(2.9rem,5.7vw,6rem); }
 .treatments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.7rem,2vw,1.4rem); margin-top: clamp(1.15rem,2.5vw,2rem); border: 0; }
 .treatments .card {
@@ -534,7 +538,7 @@ html { scroll-padding-top: 5rem; }
   padding: 0;
   border: 0;
   border-block: 1px solid var(--line);
-  background: var(--paper);
+  background: transparent;
   --card-grade: saturate(.72) brightness(.97) contrast(1.03);
 }
 .treatments .card .card-media { grid-area: 1 / 1; position: relative; }
