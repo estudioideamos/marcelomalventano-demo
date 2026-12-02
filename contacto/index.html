@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=flechas-svg">
+  <link rel="stylesheet" href="../styles.css?v=atencion-editorial">
   <script src="../contact.js?v=turnos-editorial-visible" defer></script>
   <script src="../navigation.js" defer></script>
 </head>
@@ -41,17 +41,18 @@
     <header class="page-head inner-head">
       <div class="wrap">
         <a class="back" href="../index.html">Inicio</a>
-        <p class="label">CONTACTO</p>
         <h1>Pedí un <em>turno</em></h1>
         <p class="lead">Atención presencial en CABA y Castelar, y consultas por videollamada.</p>
       </div>
     </header>
-    <section class="wrap section inquiry" id="formulario" aria-labelledby="inquiry-title">
+    <section class="wrap section inquiry" id="formulario" aria-label="Solicitud de turno">
       <div class="inquiry-main">
-        <h2 id="inquiry-title">Escribinos</h2>
-        <p id="inquiry-help">Completá tus datos para pedir un turno o consultar por disponibilidad.</p>
-        <form class="inquiry-form" action="https://wa.me/5491161992477" method="get" aria-describedby="inquiry-help" hidden>
+        <form class="inquiry-form" action="https://wa.me/5491161992477" method="get" aria-labelledby="inquiry-title" aria-describedby="inquiry-help" hidden>
           <input type="hidden" name="text">
+          <div class="form-field wide contact-form-heading">
+            <h2 id="inquiry-title">Coordiná tu consulta</h2>
+            <p id="inquiry-help">Completá tus datos y revisá tu solicitud en WhatsApp antes de enviarla.</p>
+          </div>
           <div class="form-field">
             <label for="patient-name">Nombre y apellido</label>
             <input id="patient-name" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
@@ -84,20 +85,22 @@
             <small id="message-help">Reservá los detalles médicos para la consulta.</small>
           </div>
           <div class="form-submit wide">
-            <button class="button light" type="submit">Continuar a WhatsApp</button>
-            <p>Vas a poder revisar el mensaje antes de enviarlo.</p>
+            <button class="button light" type="submit">Continuar por WhatsApp <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#external"></use></svg></button>
           </div>
         </form>
         <noscript><a class="button" href="https://wa.me/5491161992477">Escribir por WhatsApp</a></noscript>
       </div>
-      <aside class="inquiry-aside" aria-labelledby="locations-title">
+      <aside class="inquiry-aside" id="consultorios" aria-labelledby="locations-title">
         <h3 id="locations-title">Consultorios</h3>
         <div class="locations">
-          <article id="caba"><h4>Ciudad de Buenos Aires</h4><p>Av. Callao 420, piso 12 A</p><a class="text-link" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR">Ver ficha y reseñas en Google Maps</a></article>
-          <article id="castelar"><h4>Zona Oeste</h4><p>Castelar</p></article>
+          <article id="caba"><h4>CABA</h4><p>Av. Callao 420, piso 12 A</p><a class="text-link" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR">Cómo llegar <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#external"></use></svg></a></article>
+          <article id="castelar"><h4>Castelar</h4><p>Zona Oeste</p></article>
         </div>
-        <a class="text-link" href="tel:+5491161992477">+54 9 11 6199-2477</a>
-        <a class="text-link" href="mailto:info@marcelomalventano.com.ar">info@marcelomalventano.com.ar</a>
+        <div class="home-contact-links">
+          <a href="tel:+5491161992477"><span>Teléfono</span><strong>+54 9 11 6199-2477</strong></a>
+          <a href="https://wa.me/5491161992477"><span>WhatsApp</span><strong>Abrir chat</strong></a>
+          <a href="mailto:info@marcelomalventano.com.ar"><span>Correo</span><strong>info@marcelomalventano.com.ar</strong></a>
+        </div>
       </aside>
     </section>
   </main>
