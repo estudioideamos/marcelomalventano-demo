@@ -1362,23 +1362,31 @@ html { scroll-padding-top: 5rem; }
 }
 .holep-faq {
   display: grid;
-  grid-template-columns: minmax(0,.63fr) minmax(0,1.37fr);
+  grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr);
   align-items: start;
-  gap: clamp(1.1rem,3.25vw,2.75rem);
-  padding-block: clamp(1.65rem,3.25vw,2.85rem);
+  gap: clamp(1.35rem,4vw,3.5rem);
+  margin-block: 0 clamp(1.65rem,3.5vw,3rem);
+  padding: clamp(1.25rem,3.4vw,3.25rem);
+  scroll-margin-top: 6rem;
+  color: var(--light);
+  border: 1px solid #627657;
+  background:
+    radial-gradient(ellipse at 0 100%,transparent 15%,#18251de8 76%),
+    repeating-radial-gradient(ellipse at 0 100%,#293e2d 0 15px,#526b4b 16px,#293e2d 17px 26px);
 }
 .holep-faq h2 { font-size: clamp(2.2rem,4vw,3.75rem); }
-.holep-faq-intro .text-link { display: inline-block; margin-top: .8rem; color: #3d543e; font-size: .91rem; }
-.holep-faq-list { display: grid; gap: .45rem; }
-.holep-faq details { border: 1px solid var(--line); border-inline-start: 2px solid #a8b69e; background: #faf9f1; }
-.holep-faq details[open] { border-inline-start-color: #526648; background: #e8ede0; }
-.holep-faq summary { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding: .65rem clamp(.8rem,1.8vw,1.4rem); }
-.holep-faq summary:hover { background: #5266480c; text-decoration: none; }
+.holep-faq h2 em { display: block; color: var(--lime); }
+.holep-faq-intro .text-link { display: inline-block; margin-top: 1.15rem; color: var(--lime); font-size: .91rem; }
+.holep-faq-list { display: grid; gap: .5rem; }
+.holep-faq details { border: 1px solid #a9ba9660; background: #18251dd9; }
+.holep-faq details[open] { border-color: #d9f49e; background: #eff2e6; color: var(--ink); }
+.holep-faq summary { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding: .7rem clamp(.8rem,2vw,1.45rem); text-decoration: none; }
+.holep-faq summary:hover { background: #a4b79718; text-decoration: none; }
 .holep-faq summary:focus-visible { outline-offset: -4px; }
 .holep-faq summary::-webkit-details-marker { display: none; }
-.holep-faq summary svg { box-sizing: content-box; padding: .4rem; border: 1px solid var(--line); border-radius: 50%; color: #405740; transform: rotate(90deg); }
+.holep-faq summary svg { box-sizing: content-box; padding: .4rem; border: 1px solid #a9ba9675; border-radius: 50%; color: var(--lime); transform: rotate(90deg); transition: transform .22s ease, background-color .22s ease; }
 .holep-faq details[open] summary svg { background: #405740; color: var(--light); transform: rotate(-90deg); }
-.holep-faq details p { max-width: 66ch; padding: 0 clamp(.8rem,1.8vw,1.4rem) 1rem; }
+.holep-faq details p { max-width: 66ch; padding: 0 clamp(.8rem,2vw,1.45rem) 1rem; }
 .inner-laser .treatment-closing {
   margin-bottom: 0;
   padding-inline: max(calc((100% - 82rem)/2),3.5rem);
