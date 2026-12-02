@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=turnos-portada">
-  <script src="contact.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=turnos-editorial">
+  <script src="contact.js?v=turnos-editorial" defer></script>
   <script src="reviews.js" defer></script>
   <script src="anatomy.js?v=anatomia-conectada" defer></script>
   <script src="navigation.js" defer></script>
@@ -239,34 +239,42 @@
         <p>Elegí dónde querés atenderte y consultá por disponibilidad.</p>
       </div>
       <div class="home-contact-panel">
-        <form class="inquiry-form" action="https://wa.me/5491161992477" method="get" aria-describedby="home-turno-help" hidden>
+        <form class="inquiry-form" action="https://wa.me/5491161992477" method="get" aria-labelledby="home-turno-heading" aria-describedby="home-turno-help" hidden>
           <input type="hidden" name="text">
           <input type="hidden" id="request-type" value="Pedir un turno">
-          <div class="form-field">
+          <div class="home-form-heading wide">
+            <h3 id="home-turno-heading">Coordiná tu consulta</h3>
+            <p id="home-turno-help">Completá tus datos y revisá tu solicitud en WhatsApp.</p>
+          </div>
+          <div class="form-field wide">
             <label for="patient-name">Nombre y apellido</label>
             <input id="patient-name" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
           </div>
-          <div class="form-field">
-            <label for="preferred-office">Sede o modalidad</label>
-            <select id="preferred-office">
-              <option value="">Sin preferencia</option>
-              <option>CABA · Av. Callao 420</option>
-              <option>Castelar · Zona Oeste</option>
-              <option>Videollamada</option>
-            </select>
-          </div>
-          <div class="form-field wide">
-            <label for="patient-email">Correo electrónico <span>Opcional</span></label>
-            <input id="patient-email" type="email" autocomplete="email" maxlength="150">
-          </div>
-          <div class="form-field wide">
-            <label for="patient-message">Mensaje <span>Opcional</span></label>
-            <textarea id="patient-message" rows="2" maxlength="500" aria-describedby="home-message-help"></textarea>
-            <small id="home-message-help">Reservá los detalles médicos para la consulta.</small>
-          </div>
+          <fieldset class="home-office-picker wide">
+            <legend>Sede o modalidad</legend>
+            <div class="home-office-options">
+              <label><input type="radio" name="preferred-office" value="CABA · Av. Callao 420"><span>CABA</span></label>
+              <label><input type="radio" name="preferred-office" value="Castelar · Zona Oeste"><span>Castelar</span></label>
+              <label><input type="radio" name="preferred-office" value="Videollamada"><span>Videollamada</span></label>
+              <label class="home-office-none"><input type="radio" name="preferred-office" value="" checked><span>Sin preferencia</span></label>
+            </div>
+          </fieldset>
+          <details class="home-form-optional wide">
+            <summary>Agregar datos opcionales</summary>
+            <div class="home-form-extra">
+              <div class="form-field">
+                <label for="patient-email">Correo electrónico</label>
+                <input id="patient-email" type="email" autocomplete="email" maxlength="150">
+              </div>
+              <div class="form-field">
+                <label for="patient-message">Mensaje</label>
+                <textarea id="patient-message" rows="2" maxlength="500" aria-describedby="home-message-help"></textarea>
+                <small id="home-message-help">Reservá los detalles médicos para la consulta.</small>
+              </div>
+            </div>
+          </details>
           <div class="form-submit wide">
-            <button class="button light" type="submit">Solicitar turno <span aria-hidden="true">↗</span></button>
-            <p id="home-turno-help">Vas a poder revisar y enviar tu solicitud en WhatsApp.</p>
+            <button class="button light" type="submit">Continuar por WhatsApp <span aria-hidden="true">↗</span></button>
           </div>
         </form>
         <noscript><a class="button" href="https://wa.me/5491161992477">Solicitar turno por WhatsApp</a></noscript>
