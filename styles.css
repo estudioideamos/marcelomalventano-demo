@@ -1248,8 +1248,7 @@ html { scroll-padding-top: 5rem; }
 .treatment-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 61% 49%; }
 .inner-laser .treatment-cover-photo img { object-position: 65% 58%; }
 .inner-online .treatment-cover-photo img { object-position: 67% 52%; }
-.inner-profile .treatment-cover-photo { inset-inline-start: 47%; }
-.inner-profile .treatment-cover-photo img { object-position: 57% 0; filter: grayscale(.92) sepia(.15) brightness(.86); }
+.inner-profile .treatment-cover-photo img { object-position: 72% top; }
 #guia-holep, #guia-de-tratamiento { scroll-margin-top: 7rem; }
 #alta-y-recuperacion { scroll-margin-top: 6rem; }
 #alta-y-recuperacion:target { background: #d9e4d1; }
@@ -1316,7 +1315,7 @@ html { scroll-padding-top: 5rem; }
   .inner-page .treatment-cover .wrap { min-height: 0; padding-block: 2.25rem 1rem; }
   .treatment-cover .inner-heading { max-width: 100%; }
   .treatment-cover-photo { position: relative; inset: auto; aspect-ratio: 16/10; mask-image: linear-gradient(180deg,transparent,#000 24%); }
-  .inner-profile .treatment-cover-photo { inset-inline-start: auto; }
+  .inner-profile .treatment-cover-photo img { object-position: 70% 35%; }
 }
 .guide-stage .treatment-highlights { padding-top: clamp(1.5rem,3vw,2.65rem); border-top: 1px solid var(--line); }
 .guide-stage .treatment-highlights h2 { margin-bottom: 1.5rem; }
