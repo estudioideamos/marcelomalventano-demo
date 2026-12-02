@@ -1520,9 +1520,28 @@ html { scroll-padding-top: 5rem; }
     mask-image: linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
   }
   .marquee-ready .marquee-track { display: flex; width: max-content; animation: marquee-scroll 45s linear infinite; }
-  .marquee-ready .marquee-group { display: flex; flex: none; flex-wrap: nowrap; justify-content: space-around; min-width: 100vw; white-space: nowrap; }
-  .marquee-ready .marquee-group span { display: inline-flex; align-items: center; gap: clamp(1rem,3vw,3.5rem); }
-  .marquee-ready .marquee-group span::after { content: ""; width: .3rem; height: .3rem; background: var(--lime); transform: rotate(45deg); opacity: .65; }
+  .marquee-ready .marquee-group {
+    display: grid;
+    flex: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    min-width: 100vw;
+    gap: 0;
+    padding-inline: 0;
+    white-space: nowrap;
+  }
+  .marquee-ready .marquee-group span { position: relative; display: grid; place-items: center; padding-inline: clamp(1rem,2.7vw,3rem); }
+  .marquee-ready .marquee-group span::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: .3rem;
+    height: .3rem;
+    background: var(--lime);
+    transform: translate(50%,-50%) rotate(45deg);
+    opacity: .65;
+  }
   .marquee-paused .marquee-track { animation-play-state: paused; }
   .marquee-toggle:not([hidden]) {
     position: absolute;
