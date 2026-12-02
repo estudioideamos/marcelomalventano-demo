@@ -1362,19 +1362,23 @@ html { scroll-padding-top: 5rem; }
 }
 .holep-faq {
   display: grid;
-  grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr);
-  gap: clamp(1.25rem,4vw,3.5rem);
-  padding-block: clamp(1.8rem,4vw,3.5rem);
+  grid-template-columns: minmax(0,.63fr) minmax(0,1.37fr);
+  align-items: start;
+  gap: clamp(1.1rem,3.25vw,2.75rem);
+  padding-block: clamp(1.65rem,3.25vw,2.85rem);
 }
 .holep-faq h2 { font-size: clamp(2.2rem,4vw,3.75rem); }
-.holep-faq details { border-top: 1px solid var(--line); }
-.holep-faq details:last-of-type { border-bottom: 1px solid var(--line); }
-.holep-faq summary { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding-block: .85rem; }
+.holep-faq-intro .text-link { display: inline-block; margin-top: .8rem; color: #3d543e; font-size: .91rem; }
+.holep-faq-list { display: grid; gap: .45rem; }
+.holep-faq details { border: 1px solid var(--line); border-inline-start: 2px solid #a8b69e; background: #faf9f1; }
+.holep-faq details[open] { border-inline-start-color: #526648; background: #e8ede0; }
+.holep-faq summary { display: flex; justify-content: space-between; align-items: center; gap: .85rem; padding: .65rem clamp(.8rem,1.8vw,1.4rem); }
+.holep-faq summary:hover { background: #5266480c; text-decoration: none; }
+.holep-faq summary:focus-visible { outline-offset: -4px; }
 .holep-faq summary::-webkit-details-marker { display: none; }
-.holep-faq summary svg { transform: rotate(90deg); }
-.holep-faq details[open] summary svg { transform: rotate(-90deg); }
-.holep-faq details p { max-width: 65ch; padding: 0 1.5rem .95rem 0; }
-.holep-faq-list > a { display: inline-block; margin-top: .85rem; font-size: .91rem; }
+.holep-faq summary svg { box-sizing: content-box; padding: .4rem; border: 1px solid var(--line); border-radius: 50%; color: #405740; transform: rotate(90deg); }
+.holep-faq details[open] summary svg { background: #405740; color: var(--light); transform: rotate(-90deg); }
+.holep-faq details p { max-width: 66ch; padding: 0 clamp(.8rem,1.8vw,1.4rem) 1rem; }
 .inner-laser .treatment-closing {
   margin-bottom: 0;
   padding-inline: max(calc((100% - 82rem)/2),3.5rem);
