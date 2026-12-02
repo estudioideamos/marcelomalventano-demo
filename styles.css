@@ -1282,7 +1282,7 @@ html { scroll-padding-top: 5rem; }
 .holep-explanation p { max-width: 59ch; margin-top: .9rem; }
 .holep-appointment { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .holep-appointment p { margin-top: 0; }
-.holep-appointment .button { margin-top: 1rem; }
+.holep-appointment .guide-appointment { display: inline-block; margin-top: .75rem; }
 .holep-reference {
   padding: clamp(1.15rem,2.35vw,2rem);
   border: 1px solid #708364;
@@ -1323,7 +1323,23 @@ html { scroll-padding-top: 5rem; }
 .guide-stage .treatment-highlights { padding-top: clamp(1.5rem,3vw,2.65rem); border-top: 1px solid var(--line); }
 .guide-stage .treatment-highlights h2 { margin-bottom: 1.5rem; }
 .guide-stage .treatment-highlights ul { border: 0; border-block: 1px solid var(--line); background: transparent; }
-.guide-stage .treatment-highlights li { padding: clamp(1.2rem,2.25vw,2rem); }
+.guide-stage .treatment-highlights li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  grid-template-areas: "icon title" "icon detail";
+  align-content: start;
+  align-items: start;
+  gap: .4rem clamp(.75rem,1.5vw,1.25rem);
+  padding: clamp(1.05rem,2vw,1.8rem);
+}
+.guide-stage .treatment-highlight-icon { grid-area: icon; width: clamp(2.8rem,4.4vw,3.75rem); height: auto; aspect-ratio: 1; margin: 0; }
+.guide-stage .treatment-highlights h3 { grid-area: title; }
+.guide-stage .treatment-highlights p { grid-area: detail; margin: 0; }
+@media (max-width: 36rem) {
+  .guide-stage .treatment-highlights ul { grid-template-columns: minmax(0,1fr); }
+  .guide-stage .treatment-highlights li:nth-child(n) { padding-inline: 0; border-inline-start: 0; }
+  .guide-stage .treatment-highlights li + li { border-top: 1px solid var(--line); }
+}
 .treatment-closing {
   display: flex;
   flex-wrap: wrap;
@@ -1438,9 +1454,13 @@ html { scroll-padding-top: 5rem; }
 }
 .guide-stage::before { background: url("assets/papel-mate.png"); opacity: .42; }
 .guide-stage::after {
-  background: repeating-radial-gradient(ellipse 44rem 22rem at 98% 28%,transparent 0 13px,#516f5235 14px,transparent 15px 28px);
-  mask-image: linear-gradient(90deg,transparent 42%,#000 87%);
+  inset: 0 0 auto 48%;
+  height: 25rem;
+  background: repeating-radial-gradient(ellipse 44rem 22rem at 98% 45%,transparent 0 13px,#516f522b 14px,transparent 15px 28px);
+  mask-image: linear-gradient(90deg,transparent,#000 72%), linear-gradient(180deg,#000 52%,transparent);
+  mask-composite: intersect;
 }
+@media (max-width: 48rem) { .guide-stage::after { display: none; } }
 .catalog-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.85rem,1.8vw,1.45rem); padding-block: clamp(1.2rem,2.5vw,2rem); }
 .catalog-card { display: grid; grid-template-rows: auto 1fr; min-width: 0; text-decoration: none; background: #faf9f1; border: 1px solid var(--line); transition: border-color .25s, box-shadow .25s; }
 .catalog-photo { overflow: hidden; background: #18231b; }
