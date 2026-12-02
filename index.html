@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=papel-mate">
-  <script src="anatomy.js?v=cinematic" defer></script>
+  <link rel="stylesheet" href="styles.css?v=guia-anatomica">
+  <script src="anatomy.js?v=guia-anatomica" defer></script>
   <script src="navigation.js" defer></script>
 </head>
 <body id="inicio">
@@ -128,29 +128,36 @@
         </div>
       </div>
     </section>
-    <section class="atlas" id="anatomia" data-atlas data-active="rinones">
+    <section class="atlas" id="anatomia" data-atlas data-active="rinones" aria-labelledby="atlas-title">
       <div class="wrap atlas-grid">
         <div class="atlas-copy">
-          <p class="label">ANATOMÍA EN 3D</p>
-          <h2>El recorrido<br>de la <em>orina</em></h2>
-          <div class="atlas-controls" role="group" aria-label="Explorar las vías urinarias">
-            <button type="button" aria-controls="rinones" aria-pressed="true">Riñones</button>
-            <button type="button" aria-controls="ureteres" aria-pressed="false">Uréteres</button>
+          <h2 id="atlas-title">¿Dónde puede estar <em>un cálculo?</em></h2>
+          <div class="atlas-controls" role="group" aria-label="Elegí una zona para explorar">
+            <button type="button" aria-controls="rinones" aria-pressed="true">Riñón</button>
+            <button type="button" aria-controls="ureteres" aria-pressed="false">Uréter</button>
             <button type="button" aria-controls="vejiga" aria-pressed="false">Vejiga</button>
           </div>
           <div class="atlas-readout" aria-live="polite">
-            <p id="rinones">Los riñones filtran la sangre y producen la orina.</p>
-            <p id="ureteres" hidden>Los uréteres son los dos conductos que llevan la orina desde los riñones hasta la vejiga.</p>
-            <p id="vejiga" hidden>La vejiga almacena la orina hasta que vas al baño.</p>
+            <p id="rinones">Un cálculo puede formarse y quedar dentro del riñón. Si tu informe dice «cálculo renal», se refiere a esa ubicación.</p>
+            <p id="ureteres" hidden>El uréter empuja la orina hacia la vejiga con ondas de contracción. La luz muestra ese movimiento. Si hay un cálculo allí, se revisa si obstaculiza el paso de la orina.</p>
+            <p id="vejiga" hidden>La vejiga se expande a medida que recibe orina. Un cálculo dentro de ella puede aparecer en el informe como «cálculo vesical».</p>
           </div>
-          <a class="text-link" href="litiasis-renal/index.html">Conocé el tratamiento de cálculos renales</a>
+          <div class="atlas-studies">
+            <h3>Qué se revisa en tus estudios</h3>
+            <p>La ubicación, el tamaño del cálculo y si hay signos de obstrucción ayudan a orientar el tratamiento.</p>
+            <a class="text-link" href="litiasis-renal/index.html">Ver opciones para cálculos</a>
+          </div>
         </div>
         <figure class="atlas-figure">
           <img src="assets/vias-urinarias.jpg" width="1024" height="1024" loading="lazy" alt="Ilustración anatómica de los riñones, los uréteres y la vejiga">
-          <div class="atlas-scan" aria-hidden="true"></div>
-          <button class="atlas-point point-kidney" type="button" data-choose="rinones" aria-pressed="true" aria-label="Mostrar riñones"></button>
-          <button class="atlas-point point-ureter" type="button" data-choose="ureteres" aria-pressed="false" aria-label="Mostrar uréteres"></button>
-          <button class="atlas-point point-bladder" type="button" data-choose="vejiga" aria-pressed="false" aria-label="Mostrar vejiga"></button>
+          <div class="atlas-highlight" aria-hidden="true"></div>
+          <svg class="atlas-flow" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <path pathLength="100" d="M35 21C41 30 34 36 34.5 45S36 51 35 57 33 62 34.8 69 35.5 75 38 78"/>
+            <path pathLength="100" d="M65 21C59 30 66 36 64.7 45S62.5 52 64 57 65.2 63 64 69 64.5 75 61 78"/>
+          </svg>
+          <button class="atlas-point point-kidney" type="button" data-choose="rinones" aria-pressed="true">Riñón</button>
+          <button class="atlas-point point-ureter" type="button" data-choose="ureteres" aria-pressed="false">Uréter</button>
+          <button class="atlas-point point-bladder" type="button" data-choose="vejiga" aria-pressed="false">Vejiga</button>
         </figure>
       </div>
     </section>
