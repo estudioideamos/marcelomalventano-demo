@@ -1,6 +1,16 @@
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const precisePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
+for (const marquee of document.querySelectorAll(".editorial-marquee")) {
+  const toggle = marquee.querySelector(".marquee-toggle");
+  marquee.classList.add("marquee-ready");
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const paused = marquee.classList.toggle("marquee-paused");
+    toggle.setAttribute("aria-label", paused ? "Reproducir cinta tipográfica" : "Pausar cinta tipográfica");
+  });
+}
+
 const progress = document.createElement("div");
 progress.className = "page-progress";
 progress.setAttribute("aria-hidden", "true");
