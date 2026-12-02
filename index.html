@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=opiniones">
+  <link rel="stylesheet" href="styles.css?v=accesos">
   <script src="anatomy.js?v=cinematic" defer></script>
   <script src="navigation.js" defer></script>
 </head>
@@ -56,9 +56,44 @@
     </section>
     <div class="access">
       <div class="wrap access-grid">
-        <a href="contacto/index.html#caba"><span class="site-icon pin" aria-hidden="true"></span><strong>CABA</strong><small>Av. Callao 420</small></a>
-        <a href="contacto/index.html#castelar"><span class="site-icon pin" aria-hidden="true"></span><strong>Castelar</strong><small>Zona Oeste</small></a>
-        <a href="consulta-online/index.html"><span class="site-icon screen" aria-hidden="true"></span><strong>Consulta online</strong><small>Por videollamada</small></a>
+        <a href="contacto/index.html#caba">
+          <span class="access-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M4 26h24M6 23v-7l3-2 3 2v7m8 0v-9l3-2 3 2v9M13 26l1.4-17.5L16 5l1.6 3.5L19 26m-4.8-15h3.6m-1.8 8v7"/>
+              <path class="icon-detail" d="M9 18v1m14-3v1m0 3v1M4 29h24"/>
+            </svg>
+          </span>
+          <strong>CABA</strong><small>Av. Callao 420</small>
+        </a>
+        <a href="contacto/index.html#castelar">
+          <span class="access-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="m4 15 9-7 9 7m-15-2v13h12V13m-8 13v-7h4v7m4 0h9m-4 0v-6m-3-2c0-2 1.7-4.6 3-5.8 1.3 1.2 3 3.8 3 5.8a3 3 0 1 1-6 0Z"/>
+              <path class="icon-detail" d="M12 14h2M4 29h24M24 20l2-2"/>
+            </svg>
+          </span>
+          <strong>Castelar</strong><small>Zona Oeste</small>
+        </a>
+        <a href="consulta-online/index.html">
+          <span class="access-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <rect x="4" y="6" width="24" height="17" rx="2"/>
+              <path d="M4 20h24m-9 3 1 4m-7-4-1 4m-2 0h12m-3-8H8c0-2.5 2.5-3.8 5.5-3.8S19 16.5 19 19Z"/>
+              <circle cx="13.5" cy="11.7" r="2.2"/>
+              <path class="icon-detail" d="M22 10h3m-3 3h3"/>
+            </svg>
+          </span>
+          <strong>Consulta online</strong><small>Por videollamada</small>
+        </a>
+        <a class="access-review" href="#opiniones">
+          <span class="access-icon">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="m15 5 2.8 6.2 6.8.8-5.1 4.6 1.4 6.7-5.9-3.4-5.9 3.4 1.4-6.7L5.4 12l6.8-.8L15 5Z"/>
+              <path class="icon-detail" d="M26 17v5m-2.5-2.5h5M6 23v4m-2-2h4m7 2h4"/>
+            </svg>
+          </span>
+          <strong>5,0 en Google</strong><small>30 reseñas</small>
+        </a>
       </div>
     </div>
     <section class="wrap section" id="tratamientos">
@@ -107,7 +142,7 @@
       </div>
     </section>
     <section class="profile"><div class="wrap split section"><div><p class="label">QUIÉN SOY</p><h2>Dr. Marcelo<br><em>Malventano</em></h2></div><div class="reading"><p class="lead">Especialista en Urología, cirugía láser de próstata y tratamiento de cálculos urinarios.</p><a class="text-link next" href="mi-carrera/index.html">Conocé mi trayectoria</a></div></div></section>
-    <section class="wrap reviews-section" aria-labelledby="reviews-title">
+    <section class="wrap reviews-section" id="opiniones" aria-labelledby="reviews-title">
       <div class="review-strip">
         <h2 id="reviews-title">Opiniones en <em>Google</em></h2>
         <div class="review-score">
