@@ -1446,7 +1446,7 @@ html { scroll-padding-top: 5rem; }
     content: "";
     width: 100%;
     aspect-ratio: 144 / 164;
-    background: linear-gradient(125deg,#fffbe9,var(--lime));
+    background: var(--lime);
     mask: url("assets/favicon-malventano.png") center / contain no-repeat;
     animation: editorial-intro-mark .55s cubic-bezier(.2,.75,.25,1) both;
   }
