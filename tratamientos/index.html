@@ -10,20 +10,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=marca">
+  <link rel="stylesheet" href="../styles.css?v=navegacion">
+  <script src="../navigation.js" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Ir al contenido</a>
   <header class="header">
     <div class="wrap top">
       <a class="brand" href="../index.html"><img src="../assets/logo-malventano.png" width="501" height="110" alt="Dr. Marcelo Malventano"></a>
-      <nav aria-label="Principal">
-        <a href="../tratamientos/index.html" aria-current="page">Tratamientos</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="menu-glyph" aria-hidden="true"></span>Menú</button>
+      <nav class="main-navigation" id="main-navigation" aria-label="Principal">
+        <div class="nav-treatments">
+          <a href="../tratamientos/index.html" aria-current="page">Tratamientos</a>
+          <button class="treatment-toggle" type="button" aria-expanded="false" aria-controls="treatment-links" aria-label="Opciones de tratamientos"><span aria-hidden="true"></span></button>
+          <div class="treatment-links" id="treatment-links">
+            <a href="../prostata/index.html"><img src="../assets/cirugia-laser.jpg" width="72" height="52" alt=""><span>Cirugía láser de próstata<small>HoLEP</small></span></a>
+            <a href="../litiasis-renal/index.html"><img src="../assets/vias-urinarias.jpg" width="72" height="52" alt=""><span>Litiasis renal<small>Cálculos urinarios</small></span></a>
+          </div>
+        </div>
         <a href="../mi-carrera/index.html">Quién soy</a>
         <a href="../consulta-online/index.html">Consulta online</a>
         <a href="../contacto/index.html">Contacto</a>
+        <a class="nav-appointment nav-appointment-mobile" href="../contacto/index.html#formulario">Pedí un turno</a>
       </nav>
-      <a class="button outline" href="../contacto/index.html">Pedí un turno</a>
+      <a class="nav-appointment nav-appointment-desktop" href="../contacto/index.html#formulario">Pedí un turno</a>
     </div>
   </header>
 <main id="contenido"><header class="page-head"><div class="wrap"><a class="back" href="../index.html">Inicio</a><p class="label">UROLOGÍA</p><h1>Tratamientos</h1><p class="lead">Cirugía láser de próstata y tratamiento de cálculos urinarios.</p></div></header><section class="wrap section" id="tratamientos">
@@ -31,15 +41,15 @@
       <div class="treatments">
         <article class="card"><a class="card-media" href="../litiasis-renal/index.html" tabindex="-1" aria-hidden="true"><img src="../assets/vias-urinarias.jpg" alt="" loading="lazy"></a>
           <div>
-            <h3><a href="../litiasis-renal/index.html">Litiasis renal / Cálculos renales</a></h3>
-            <p>Evaluación de cálculos renales, ureterales y vesicales.</p>
+            <h3><a href="../litiasis-renal/index.html">Litiasis renal</a></h3>
+            <p>Evaluación y tratamiento de cálculos urinarios.</p>
             <a class="text-link next" href="../litiasis-renal/index.html">Ver tratamiento</a>
           </div>
         </article>
         <article class="card"><a class="card-media" href="../prostata/index.html" tabindex="-1" aria-hidden="true"><img src="../assets/cirugia-laser.jpg" alt="" loading="lazy"></a>
           <div>
             <h3><a href="../prostata/index.html">Cirugía láser de próstata</a></h3>
-            <p>Evaluación y tratamiento de la hiperplasia prostática benigna.</p>
+            <p>Tratamiento de la hiperplasia prostática benigna.</p>
             <a class="text-link next" href="../prostata/index.html">Ver tratamiento</a>
           </div>
         </article>
@@ -47,7 +57,7 @@
     </section></main>
   <footer class="site-footer">
     <div class="wrap footer">
-      <a class="footer-logo" href="../index.html"><img src="../assets/logo-malventano.png" width="501" height="110" alt="Dr. Marcelo Malventano"></a>
+      <a class="footer-name" href="../index.html">Dr. Marcelo<br><em>Malventano</em></a>
       <div class="footer-links">
         <p class="label">ATENCIÓN</p>
         <a href="../tratamientos/index.html">Tratamientos</a>
