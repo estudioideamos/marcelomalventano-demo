@@ -526,7 +526,7 @@ html { scroll-padding-top: 5rem; }
 .hero-grid { position: static; }
 .hero .portrait { inset: 0 0 0 30%; }
 
-#tratamientos.section { padding-block: clamp(2.8rem,5vw,4.6rem); }
+#tratamientos.section { padding-block: clamp(2.15rem,4vw,3.6rem) clamp(2.8rem,5vw,4.6rem); }
 #tratamientos h2 { font-size: clamp(2.9rem,5.7vw,6rem); }
 .treatments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.7rem,2vw,1.4rem); margin-top: clamp(1.15rem,2.5vw,2rem); border: 0; }
 .treatments .card {
@@ -540,11 +540,11 @@ html { scroll-padding-top: 5rem; }
 }
 .treatments .card .card-media { grid-area: 1 / 1; position: relative; }
 .treatments .card .card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.treatments .card:first-child .card-media img { object-fit: contain; background: #111713; }
-.treatments .card > div { padding: clamp(.95rem,1.7vw,1.45rem); align-self: center; }
+
+.treatments .card > div { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; padding: clamp(.95rem,1.7vw,1.45rem); grid-area: 1 / 2; }
 .treatments h3 { font-size: clamp(1.58rem,2.45vw,2.65rem); line-height: 1.02; }
-.treatments .card p { margin-top: .45rem; font-size: .94rem; line-height: 1.4; }
-.treatments .card .next { margin-top: .7rem; font-size: .91rem; }
+.treatments .card p { margin-top: 0; font-size: .94rem; line-height: 1.4; }
+.treatments .card .next { margin-top: auto; padding-top: .35rem; font-size: .91rem; }
 
 @media (max-width: 58rem) {
   .header .top { grid-template-columns: 1fr auto; min-height: 4.35rem; }
@@ -596,5 +596,5 @@ html { scroll-padding-top: 5rem; }
   .treatments .card > div { grid-area: 1 / 2; padding: .65rem .8rem; }
   .treatments .card h3 { font-size: clamp(1.5rem,6vw,2rem); }
   .treatments .card p { font-size: .875rem; line-height: 1.3; }
-  .treatments .card .next { margin-top: .4rem; }
+  .treatments .card .next { padding-top: .15rem; }
 }
