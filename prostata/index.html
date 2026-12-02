@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=holep-compacto">
+  <link rel="stylesheet" href="../styles.css?v=holep-navegacion">
   <script src="../navigation.js" defer></script>
   <script src="../motion.js?v=cintas-ritmo" defer></script>
 </head>
@@ -49,11 +49,11 @@
       </div>
       <figure class="treatment-cover-photo"><img src="../assets/cirugia-laser.jpg" alt="" fetchpriority="high"></figure>
     </header>
-    <div class="editorial-marquee">
+    <div class="editorial-marquee holep-marquee">
       <div class="marquee-window">
         <div class="marquee-track">
-          <div class="marquee-group"><span>HoLEP</span><span>Láser de holmio</span><span>Hiperplasia prostática benigna</span></div>
-          <div class="marquee-group marquee-copy" aria-hidden="true"><span>HoLEP</span><span>Láser de holmio</span><span>Hiperplasia prostática benigna</span></div>
+          <div class="marquee-group"><span><a href="#guia-holep">La técnica</a></span><span><a href="#alta-y-recuperacion">Alta y recuperación</a></span><span><a href="#preguntas-holep">Preguntas frecuentes</a></span></div>
+          <div class="marquee-group marquee-copy" aria-hidden="true"><span><a tabindex="-1" href="#guia-holep">La técnica</a></span><span><a tabindex="-1" href="#alta-y-recuperacion">Alta y recuperación</a></span><span><a tabindex="-1" href="#preguntas-holep">Preguntas frecuentes</a></span></div>
         </div>
       </div>
       <button type="button" class="marquee-toggle" aria-label="Pausar cinta tipográfica" hidden>
@@ -83,13 +83,13 @@
           <li><svg class="treatment-highlight-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#scope"></use></svg><h3>Vía endoscópica sin incisiones</h3><p>El HoLEP se realiza por la uretra, sin incisiones en la piel.</p></li>
           <li><svg class="treatment-highlight-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#laser"></use></svg><h3>Tecnología láser</h3><p>Se usa un láser de holmio para retirar el tejido prostático que obstruye el paso de la orina.</p></li>
           <li><svg class="treatment-highlight-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#recovery"></use></svg><h3>Dolor y sangrado</h3><p>Puede haber molestias y sangre en la orina durante la recuperación.</p></li>
-          <li><svg class="treatment-highlight-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#followup"></use></svg><h3>Alta sanatorial temprana</h3><p>El alta puede ser el mismo día o al día siguiente, según la evolución.</p></li>
+          <li id="alta-y-recuperacion"><svg class="treatment-highlight-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#followup"></use></svg><h3>Alta sanatorial temprana</h3><p>El alta puede ser el mismo día o al día siguiente, según la evolución.</p></li>
           <li><svg class="treatment-highlight-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#assessment"></use></svg><h3>Vuelta al trabajo y a la vida diaria</h3><p>El tiempo para retomar las actividades depende de la evolución y del esfuerzo que impliquen.</p></li>
           <li><svg class="treatment-highlight-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/treatment-icons.svg?v=iconos-clinicos#reference"></use></svg><h3>Técnica de referencia internacional</h3><p>Las guías internacionales incluyen el HoLEP entre las opciones quirúrgicas para el agrandamiento benigno de la próstata.</p></li>
         </ul>
       </section>
     </div>
-    <section class="wrap holep-faq" aria-labelledby="holep-faq-title">
+    <section id="preguntas-holep" class="wrap holep-faq" aria-labelledby="holep-faq-title">
       <div class="holep-faq-intro">
         <h2 id="holep-faq-title">Preguntas <em>frecuentes</em></h2>
         <a class="text-link" href="https://www.mayoclinic.org/tests-procedures/holmium-laser-prostate-surgery/about/pac-20384871">HoLEP en Mayo Clinic <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#external"></use></svg></a>
@@ -110,7 +110,7 @@
       </div>
     </section>
     <aside class="treatment-closing" aria-labelledby="treatment-closing-title">
-      <h2 id="treatment-closing-title">Consultá si HoLEP es una opción para vos</h2>
+      <h2 id="treatment-closing-title">¿HoLEP es una opción para vos?</h2>
       <div class="actions">
         <a class="button light" href="../contacto/index.html#formulario">Pedí un turno</a>
         <a class="text-link" href="../tratamientos/index.html">Ver otros tratamientos <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>

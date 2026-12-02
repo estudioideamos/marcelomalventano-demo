@@ -1271,6 +1271,8 @@ html { scroll-padding-top: 5rem; }
 .treatment-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 61% 49%; }
 .inner-laser .treatment-cover-photo img { object-position: 65% 58%; }
 #guia-holep { scroll-margin-top: 6rem; }
+#alta-y-recuperacion { scroll-margin-top: 6rem; }
+#alta-y-recuperacion:target { background: #d9e4d1; }
 .holep-guide {
   display: grid;
   grid-template-columns: minmax(0,1.18fr) minmax(0,.82fr);
@@ -1284,15 +1286,15 @@ html { scroll-padding-top: 5rem; }
 .holep-appointment p { margin-top: 0; }
 .holep-appointment .guide-appointment { display: inline-block; margin-top: .75rem; }
 .holep-reference {
-  padding: clamp(1.15rem,2.35vw,2rem);
+  padding: clamp(1rem,1.85vw,1.6rem);
   border: 1px solid #708364;
   color: var(--light);
   background: radial-gradient(ellipse at top right,#3b5137,#18251d 76%);
   box-shadow: inset 0 0 0 4px #ddefb90c, 0 .75rem 1.8rem #17231c1c;
 }
 .holep-reference h3 { font-size: clamp(1.4rem,2.1vw,1.9rem); }
-.holep-reference-icon { display: block; width: 2.65rem; height: 2.65rem; margin-bottom: .5rem; }
-.holep-reference p { margin-block: .65rem 1rem; }
+.holep-reference-icon { display: block; width: 2.15rem; height: 2.15rem; margin-bottom: .35rem; }
+.holep-reference p { margin-block: .5rem .7rem; }
 .holep-reference .text-link { color: var(--lime); }
 @media (max-width: 48rem) {
   .holep-guide { grid-template-columns: minmax(0,1fr); }
@@ -1397,7 +1399,7 @@ html { scroll-padding-top: 5rem; }
   border-bottom: 1px solid #d9f49e38;
   background: linear-gradient(115deg,#283d2c,var(--dark));
 }
-.inner-laser .treatment-closing h2 { max-width: 25ch; }
+.inner-laser .treatment-closing h2 { text-wrap: balance; }
 @media (max-width: 48rem) {
   .holep-faq { grid-template-columns: minmax(0,1fr); }
   .inner-laser .treatment-closing { padding-inline: 1rem; }
@@ -1616,6 +1618,8 @@ html { scroll-padding-top: 5rem; }
 }
 .marquee-group span:nth-child(even) { color: var(--lime); font-style: italic; }
 .marquee-copy, .marquee-toggle { display: none; }
+.holep-marquee a { text-decoration: none; }
+.holep-marquee a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
 @media (prefers-reduced-motion: no-preference) {
   .marquee-ready .marquee-window {
     overflow: hidden;
@@ -1662,4 +1666,13 @@ html { scroll-padding-top: 5rem; }
   .marquee-play, .marquee-paused .marquee-pause { display: none; }
   .marquee-paused .marquee-play { display: inline; }
   @keyframes marquee-scroll { to { transform: translateX(calc(-1 * var(--marquee-length,0px))); } }
+  .holep-marquee .marquee-window:hover .marquee-track { animation-play-state: paused; }
+  .holep-marquee:has(.marquee-group:not(.marquee-copy) a:focus-visible) .marquee-track { animation: none; }
+  @media (max-width: 48rem) {
+    .holep-marquee.marquee-ready .marquee-window { margin: 0; mask-image: none; }
+    .holep-marquee.marquee-ready .marquee-track { width: auto; display: block; animation: none; }
+    .holep-marquee.marquee-ready .marquee-group { flex-wrap: wrap; gap: .35rem .85rem; padding-inline: .75rem; }
+    .holep-marquee.marquee-ready .marquee-group span { padding: 0; }
+    .holep-marquee.marquee-ready .marquee-group span::after, .holep-marquee.marquee-ready .marquee-copy, .holep-marquee .marquee-toggle:not([hidden]) { display: none; }
+  }
 }
