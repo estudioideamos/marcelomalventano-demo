@@ -1251,8 +1251,34 @@ html { scroll-padding-top: 5rem; }
 }
 .inner-reading h2 { font-size: clamp(2.15rem,4vw,4.3rem); text-wrap: balance; }
 .inner-reading p { max-width: 67ch; }
-.inner-options { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin-block: 1rem; }
-.inner-options li { padding: .45rem .65rem; border: 1px solid #bcc9b4; background: #e7ecdf; }
+.renal-guide {
+  display: grid;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr);
+  grid-template-areas: "heading options" "consult options";
+  align-items: start;
+  gap: 1.35rem clamp(1.5rem,5vw,4.5rem);
+  padding-block: clamp(2rem,4vw,3.75rem);
+}
+.renal-guide-heading { grid-area: heading; }
+.renal-guide-heading h2 { font-size: clamp(2.35rem,4.25vw,4rem); }
+.renal-guide-heading p, .renal-guide-consult p { max-width: 64ch; margin-top: .6rem; }
+.renal-options {
+  grid-area: options;
+  align-self: center;
+  padding: clamp(1.15rem,2.75vw,2.35rem);
+  color: var(--light);
+  background: radial-gradient(ellipse at top right,#40573c,#18251d 76%);
+  border: 1px solid #708364;
+}
+.renal-options h3, .renal-guide-consult h3 { font-size: clamp(1.5rem,2.5vw,2.3rem); }
+.renal-options ul { margin: 1rem 0 0; padding: 0; list-style: none; }
+.renal-options li { display: flex; align-items: center; gap: .85rem; padding-block: .55rem; border-top: 1px solid #ddefb94a; }
+.renal-options svg { flex: none; width: 2.6rem; height: 2.6rem; }
+.renal-guide-consult { grid-area: consult; padding-top: 1rem; border-top: 1px solid var(--line); }
+.renal-guide-consult .actions { flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1rem; }
+@media (max-width: 48rem) {
+  .renal-guide { grid-template-columns: minmax(0,1fr); grid-template-areas: "heading" "options" "consult"; }
+}
 .inner-reading .reading > a:not(.button) { display: block; width: fit-content; text-underline-offset: .23em; }
 .inner-reading .button { margin-block: 1rem .5rem; }
 .career-editorial {
