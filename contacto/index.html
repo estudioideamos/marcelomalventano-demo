@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=credito-ideamos">
-  <script src="../contact.js" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=internas-editoriales">
+  <script src="../contact.js?v=turnos-editorial-visible" defer></script>
   <script src="../navigation.js" defer></script>
 </head>
 <body id="inicio">
@@ -37,8 +37,8 @@
       <a class="nav-appointment nav-appointment-desktop" href="../contacto/index.html#formulario">Pedí un turno</a>
     </div>
   </header>
-  <main id="contenido">
-    <header class="page-head">
+  <main id="contenido" class="inner-page inner-contact">
+    <header class="page-head inner-head">
       <div class="wrap">
         <a class="back" href="../index.html">Inicio</a>
         <p class="label">CONTACTO</p>
@@ -57,8 +57,8 @@
             <input id="patient-name" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
           </div>
           <div class="form-field">
-            <label for="patient-email">Correo electrónico <span>Opcional</span></label>
-            <input id="patient-email" type="email" autocomplete="email" maxlength="150">
+            <label for="patient-email">Correo electrónico</label>
+            <input id="patient-email" type="email" autocomplete="email" maxlength="150" required>
           </div>
           <div class="form-field">
             <label for="request-type">Motivo</label>
@@ -79,12 +79,12 @@
             </select>
           </div>
           <div class="form-field wide">
-            <label for="patient-message">Mensaje <span>Opcional</span></label>
-            <textarea id="patient-message" rows="4" maxlength="500" aria-describedby="message-help"></textarea>
+            <label for="patient-message">Mensaje</label>
+            <textarea id="patient-message" rows="3" maxlength="500" aria-describedby="message-help" required></textarea>
             <small id="message-help">Reservá los detalles médicos para la consulta.</small>
           </div>
           <div class="form-submit wide">
-            <button class="button" type="submit">Continuar a WhatsApp</button>
+            <button class="button light" type="submit">Continuar a WhatsApp</button>
             <p>Vas a poder revisar el mensaje antes de enviarlo.</p>
           </div>
         </form>
