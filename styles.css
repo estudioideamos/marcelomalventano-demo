@@ -637,7 +637,7 @@ html { scroll-padding-top: 5rem; }
 }
 .review-strip h2 em { color: var(--lime); }
 .review-strip .review-number { display: flex; align-items: baseline; gap: .35rem; line-height: 1; }
-.review-strip .review-number strong { font: 400 clamp(2.8rem,4.8vw,5.2rem)/.85 var(--serif); letter-spacing: -.08em; }
+.review-strip .review-number strong { font: 600 clamp(2.65rem,4.5vw,4.7rem)/.95 var(--sans); letter-spacing: -.055em; font-variant-numeric: lining-nums tabular-nums; }
 .review-number span, .review-score p:last-child { color: #d8e2d3; }
 .review-stars { color: var(--lime); margin: .5rem 0 .2rem; }
 .review-strip .button { background: #29392e; border-color: #9bad8a; color: var(--light); }
@@ -709,9 +709,9 @@ html { scroll-padding-top: 5rem; }
   box-shadow: 0 5px 16px #0a110e50;
 }
 .access-grid .access-review strong {
-  font: 400 clamp(1.65rem,2.2vw,2.15rem)/.88 var(--serif);
+  font: 700 clamp(1.5rem,2vw,1.9rem)/.95 var(--sans);
   letter-spacing: -.035em;
-  font-variant-numeric: lining-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 @media (max-width: 44rem) {
   .access-grid .access-review strong { font-size: 1.5rem; }
