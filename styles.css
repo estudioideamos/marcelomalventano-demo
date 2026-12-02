@@ -1312,19 +1312,19 @@ html { scroll-padding-top: 5rem; }
 .holep-anatomy[data-stage="before"] .holep-narrow,
 .holep-anatomy[data-stage="treatment"] .holep-tissue,
 .holep-anatomy[data-stage="after"] .holep-open-channel { opacity: 1; }
-.holep-sequence { margin-top: 1.2rem; }
-.holep-stage-controls:not([hidden]) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
-.holep-stage-controls button { padding: .35rem .1rem; min-height: 2.75rem; border: 0; border-bottom: 1px solid #d9f49e65; color: var(--light); background: #ffffff08; font: 600 .9rem var(--sans); cursor: pointer; }
-.holep-stage-controls button:hover { background: #ffffff16; }
-.holep-stage-controls button[aria-pressed="true"] { background: #d9f49e20; border-color: var(--lime); color: var(--lime); }
-.holep-stage-copy { min-height: 5em; }
-.holep-stage-copy p { margin-top: .65rem; }
+.holep-sequence { margin-top: clamp(1.35rem,2.6vw,2.25rem); padding-top: 1.15rem; border-top: 1px solid #d9f49e40; }
+.holep-stage-controls:not([hidden]) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; }
+.holep-stage-controls #holep-stage-help { grid-column: 1/-1; margin: 0 0 .18rem; color: #e1ebd4; font-size: .95rem; }
+.holep-stage-controls button { padding: .45rem .12rem; min-height: 2.9rem; border: 1px solid #a8bc93; border-radius: .25rem; color: var(--light); background: #ffffff0d; font: 600 .9rem var(--sans); cursor: pointer; }
+.holep-stage-controls button:hover { background: #ffffff24; border-color: var(--lime); }
+.holep-stage-controls button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--dark); }
+.holep-stage-copy { min-height: 5em; padding-inline-start: .8rem; border-inline-start: 2px solid #d9f49e65; margin-top: 1rem; }
+.holep-stage-copy p { margin: 0; }
 .holep-stage-copy strong { color: var(--lime); }
 @media (max-width: 48rem) {
   .holep-guide { grid-template-columns: minmax(0,1fr); }
   .holep-explanation { display: contents; }
   .holep-guide .holep-explanation p { margin-top: 0; }
-  .holep-guide .holep-stage-copy p { margin-top: .65rem; }
   .holep-sequence { margin-top: 0; }
   .holep-stage-copy { min-height: 0; }
   .holep-appointment { order: 1; margin-top: 0; }
