@@ -1432,17 +1432,14 @@ html { scroll-padding-top: 5rem; }
 .career-editorial article .treatment-highlight-icon { width: 3.35rem; height: 3.35rem; }
 .career-editorial p { max-width: 54ch; }
 .career-award {
-  grid-column: 1/-1;
-  justify-self: start;
-  width: min(100%,47rem);
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template-columns: auto minmax(0,1fr);
   align-items: center;
-  gap: clamp(.8rem,2.5vw,1.75rem);
-  margin-top: .5rem;
-  padding: clamp(1rem,2.5vw,1.8rem);
+  gap: .8rem;
+  margin-top: 1.25rem;
+  padding: clamp(.75rem,1.4vw,1.15rem);
   color: var(--light);
   border: 1px solid #697d5e;
   background: linear-gradient(115deg,#2f432e,#18251e 72%);
@@ -1453,20 +1450,20 @@ html { scroll-padding-top: 5rem; }
   inset: 0 0 0 55%;
   z-index: -1;
   pointer-events: none;
-  background: repeating-radial-gradient(ellipse at 100% 100%,transparent 0 16px,#d9f49e22 17px 18px);
-  mask-image: linear-gradient(90deg,transparent,#000);
+  background: repeating-radial-gradient(ellipse at 100% 100%,transparent 0 12px,#d9f49e18 13px 14px);
+  mask-image: radial-gradient(ellipse at 100% 100%,#000,transparent 75%);
 }
 .career-award .career-award-icon {
-  width: clamp(3rem,6vw,4.5rem);
+  width: clamp(2.6rem,4vw,3.5rem);
   height: auto;
   aspect-ratio: 1;
   margin: 0;
   border-color: #ddefb933;
   box-shadow: inset 0 0 0 2px #ddefb909;
 }
-.career-award h3 { margin: 0; font-size: clamp(1.25rem,2.45vw,2.1rem); line-height: 1.05; }
-.career-award h3 span { display: block; margin-bottom: .15em; font-size: 1.2em; }
-.career-award-copy p { max-width: 52ch; margin: .65rem 0 0; color: #d2decf; font-size: .9rem; }
+.career-award h4 { margin: 0; font: inherit; line-height: 1.3; }
+.career-award h4 span { display: block; margin-bottom: .2em; font-weight: 700; }
+.career-award-copy p { margin: .55rem 0 0; color: #d2decf; font-size: .82rem; line-height: 1.4; }
 .career-award em { color: var(--lime); }
 .career-consult {
   position: relative;
