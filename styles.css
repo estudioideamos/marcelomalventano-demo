@@ -1270,27 +1270,30 @@ html { scroll-padding-top: 5rem; }
 }
 .treatment-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 61% 49%; }
 .inner-laser .treatment-cover-photo img { object-position: 65% 58%; }
-#guia-holep { scroll-margin-top: 6rem; }
+#guia-holep { scroll-margin-top: 7rem; }
 #alta-y-recuperacion { scroll-margin-top: 6rem; }
 #alta-y-recuperacion:target { background: #d9e4d1; }
 .holep-guide {
   display: grid;
-  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
-  align-items: start;
-  gap: clamp(1.75rem,4vw,3.5rem);
+  grid-template-columns: minmax(0,1fr);
+  gap: clamp(1.4rem,2.5vw,2.25rem);
   padding-block: clamp(2rem,4vw,3.5rem);
 }
+.holep-explanation { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: .75rem clamp(1rem,4vw,4rem); align-items: start; }
 .holep-explanation h2 { font-size: clamp(2.25rem,3.7vw,3.7rem); }
 .holep-explanation p { max-width: 59ch; margin-top: .9rem; }
+.holep-explanation p:first-child { margin-top: 0; }
 .holep-appointment { grid-column: 1/-1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1.25rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .holep-anatomy {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
   overflow: hidden;
   border: 1px solid #708364;
   color: var(--light);
   background: radial-gradient(ellipse at top right,#354c35,#18251d 76%);
 }
-.holep-anatomy-viewport { overflow: hidden; background: #101b12; }
-.holep-anatomy-heading { padding: clamp(1rem,2.2vw,1.65rem); }
+.holep-anatomy-viewport { display: grid; place-items: center; overflow: hidden; background: #101b12; }
+.holep-anatomy-scene { width: min(100%,30rem); }
 .holep-anatomy-heading h3 { margin-bottom: .6rem; font-size: clamp(1.5rem,2.4vw,2.15rem); }
 .holep-anatomy-scene { position: relative; transform-origin: 49% 67%; }
 .holep-landmark { position: absolute; display: flex; align-items: center; gap: .4em; font-size: clamp(.72rem,1.15vw,.95rem); color: #eff6de; }
@@ -1298,7 +1301,7 @@ html { scroll-padding-top: 5rem; }
 .holep-landmark-bladder { inset: 30% auto auto 10%; }
 .holep-landmark-prostate { inset: 67% auto auto 12%; }
 .holep-landmark-urethra { inset: 85% 15% auto auto; flex-direction: row-reverse; }
-.holep-anatomy figcaption { padding: 1rem clamp(1rem,2.2vw,1.65rem); border-top: 1px solid #d9f49e40; color: #e1ebd4; font-size: .93rem; }
+.holep-anatomy figcaption { align-self: center; padding: clamp(1rem,3vw,2.4rem); color: #e1ebd4; font-size: .93rem; }
 .holep-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .holep-overlay path { opacity: 0; transition: opacity .42s ease; }
 .holep-narrow { fill: none; stroke: #e0bc86; stroke-width: 1.2; }
@@ -1312,11 +1315,12 @@ html { scroll-padding-top: 5rem; }
 .holep-stage-controls button { padding: .45rem .12rem; min-height: 2.9rem; border: 1px solid #a8bc93; border-radius: .25rem; color: var(--light); background: #ffffff0d; font: 600 .9rem var(--sans); cursor: pointer; }
 .holep-stage-controls button:hover { background: #ffffff24; border-color: var(--lime); }
 .holep-stage-controls button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--dark); }
-.holep-stage-copy { min-height: 3.2em; }
+.holep-stage-copy { min-height: 3.2em; margin-top: .9rem; }
 .holep-stage-copy p { margin: 0; }
 .holep-stage-copy strong { color: var(--lime); }
 @media (max-width: 48rem) {
-  .holep-guide { grid-template-columns: minmax(0,1fr); }
+  .holep-explanation, .holep-anatomy { grid-template-columns: minmax(0,1fr); }
+  .holep-anatomy figcaption { border-top: 1px solid #d9f49e40; }
   .holep-stage-copy { min-height: 0; }
 }
 @media (max-width: 48rem) {
