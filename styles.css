@@ -368,6 +368,7 @@ footer { background: #e7e9db; }
 .home-contact {
   grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
   grid-template-areas: "intro form" "locations form";
+  grid-template-rows: auto 1fr;
   align-items: start;
   align-content: start;
   row-gap: 1.5rem;
@@ -376,9 +377,19 @@ footer { background: #e7e9db; }
 .home-contact-intro { grid-area: intro; align-self: start; padding-top: clamp(1.1rem,3.3vw,2.4rem); }
 .home-contact-intro h2 em { color: #526648; }
 .home-contact .locations { grid-area: locations; }
-.home-contact .locations h3 { font-size: clamp(1.65rem,2.5vw,2.5rem); }
+.home-contact .home-contact-kicker { margin: 0 0 .65rem; color: #526648; }
+.home-office-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-block: 1px solid var(--line); background: #e6ebdf; }
+.home-contact .home-office-list article { border: 0; padding: .9rem clamp(.65rem,1.25vw,1.2rem); scroll-margin-top: 7rem; }
+.home-contact .home-office-list article + article { border-inline-start: 1px solid var(--line); }
+.home-contact .locations h3 { font-size: clamp(1.65rem,2.7vw,2.65rem); }
 .home-contact .locations p { margin-top: .2rem; }
-.home-contact-links { display: grid; justify-items: start; gap: .35rem; margin-top: .7rem; overflow-wrap: anywhere; }
+.home-office-list .text-link { display: inline-block; margin-top: .5rem; font-size: .86rem; }
+.home-contact-links { display: grid; margin-top: .85rem; }
+.home-contact-links a { display: grid; grid-template-columns: 5.4rem minmax(0,1fr) auto; align-items: baseline; gap: .35rem; padding: .55rem .25rem; border-bottom: 1px solid var(--line); text-decoration: none; font-size: .88rem; }
+.home-contact-links a:hover { background: #e6ebdf; }
+.home-contact-links a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.home-contact-links span { color: #526648; }
+.home-contact-links strong { overflow-wrap: anywhere; }
 .home-contact-panel { grid-area: form; min-width: 0; }
 .home-contact .inquiry-form {
   grid-template-columns: minmax(0,1fr);
@@ -421,6 +432,7 @@ footer { background: #e7e9db; }
   .home-contact {
     grid-template-columns: minmax(0,1fr);
     grid-template-areas: "intro" "form" "locations";
+    grid-template-rows: auto;
   }
 }
 .inquiry-aside { padding: clamp(1.4rem,3vw,2.35rem); background: #e3e8d9; overflow-wrap: anywhere; }
