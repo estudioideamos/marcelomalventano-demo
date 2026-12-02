@@ -1253,26 +1253,28 @@ html { scroll-padding-top: 5rem; }
   scroll-margin-top: 6rem;
 }
 .renal-guide-heading { grid-area: heading; }
-.inner-renal .renal-cover {
+.inner-page .treatment-cover {
   position: relative;
   isolation: isolate;
   background: radial-gradient(ellipse at 78% 38%,#2b3929,#17201b 70%);
 }
-.inner-renal .renal-cover .wrap { display: grid; align-items: center; min-height: clamp(24rem,37vw,34rem); }
-.renal-cover .inner-heading { position: relative; z-index: 1; max-width: min(51%,39rem); }
-.renal-cover .label { margin-bottom: 1rem; }
-.renal-cover-link { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.25rem; color: var(--lime); font-weight: 700; }
-.renal-cover-photo {
+.inner-page .treatment-cover .wrap { display: grid; align-items: center; min-height: clamp(24rem,37vw,34rem); }
+.treatment-cover .inner-heading { position: relative; z-index: 1; max-width: min(51%,39rem); }
+.treatment-cover .label { margin-bottom: 1rem; }
+.treatment-cover-link { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.25rem; color: var(--lime); font-weight: 700; }
+.treatment-cover-photo {
   position: absolute;
   inset: 0 0 0 35%;
   z-index: -1;
   mask-image: linear-gradient(90deg,transparent,#000 42%);
 }
-.renal-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 61% 49%; }
+.treatment-cover-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 61% 49%; }
+.inner-laser .treatment-cover-photo img { object-position: 65% 58%; }
+#guia-holep { scroll-margin-top: 6rem; }
 @media (max-width: 48rem) {
-  .inner-renal .renal-cover .wrap { min-height: 0; padding-block: 2.25rem 1rem; }
-  .renal-cover .inner-heading { max-width: 100%; }
-  .renal-cover-photo { position: relative; inset: auto; aspect-ratio: 16/10; mask-image: linear-gradient(180deg,transparent,#000 24%); }
+  .inner-page .treatment-cover .wrap { min-height: 0; padding-block: 2.25rem 1rem; }
+  .treatment-cover .inner-heading { max-width: 100%; }
+  .treatment-cover-photo { position: relative; inset: auto; aspect-ratio: 16/10; mask-image: linear-gradient(180deg,transparent,#000 24%); }
 }
 .renal-guide-heading h2 { font-size: clamp(2.35rem,4.25vw,4rem); }
 .renal-guide-heading h2 em { display: block; }
