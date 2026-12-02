@@ -1021,11 +1021,12 @@ html { scroll-padding-top: 5rem; }
 .review-action:hover { color: var(--lime); }
 .review-date { margin-top: .6rem; color: #b9c7b5; font-size: .82rem; }
 @media (max-width: 39rem) {
-  .review-strip { grid-template-columns: 1fr; gap: 1rem; }
+  .review-strip { grid-template-columns: minmax(0,1fr); gap: 1rem; }
   .review-context { padding: 1rem 0 0; border-inline-start: 0; border-top: 1px solid #bbcea963; }
   .review-action { margin-top: .75rem; }
 }
 
+.review-context { min-width: 0; }
 .review-context h2 { font-size: clamp(1.65rem,3vw,3.2rem); }
 .review-carousel { margin-top: .9rem; }
 .review-track {
