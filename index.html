@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=anatomia-contraste">
-  <script src="anatomy.js?v=anatomia-auto" defer></script>
+  <link rel="stylesheet" href="styles.css?v=anatomia-conectada">
+  <script src="anatomy.js?v=anatomia-conectada" defer></script>
   <script src="navigation.js" defer></script>
 </head>
 <body id="inicio">
@@ -130,6 +130,15 @@
     </section>
     <section class="atlas" id="anatomia" data-atlas data-active="rinones" aria-labelledby="atlas-title">
       <div class="wrap atlas-grid">
+        <svg class="atlas-connector" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="atlas-connector-ink" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#b8ce98" stop-opacity=".18"/>
+              <stop offset="1" stop-color="#d9f49e" stop-opacity=".72"/>
+            </linearGradient>
+          </defs>
+          <path fill="none" stroke="url(#atlas-connector-ink)"/>
+        </svg>
         <div class="atlas-copy">
           <h2 id="atlas-title">¿Dónde puede estar <em>un cálculo?</em></h2>
           <div class="atlas-controls" role="group" aria-label="Elegí una zona para explorar">
