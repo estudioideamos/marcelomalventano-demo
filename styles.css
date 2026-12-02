@@ -442,6 +442,23 @@ footer { background: #e7e9db; }
 .site-footer .social a:hover { background: #f5f2e714; }
 .site-footer .social img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
 .site-footer .social img[src$="instagram.svg"] { filter: brightness(0) invert(1) sepia(.14); }
+.floating-whatsapp {
+  position: fixed;
+  z-index: 5;
+  right: max(.85rem, env(safe-area-inset-right));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid #d6e2d3;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 .35rem 1.1rem #111a1640;
+}
+.floating-whatsapp:hover { background: #f1f7ed; box-shadow: 0 .4rem 1.3rem #111a1660; }
+.floating-whatsapp img { display: block; width: 1.875rem; height: 1.875rem; }
+.site-footer .footer-up { margin-inline-end: 2.75rem; }
 @media (max-width: 44rem) {
   .site-footer .footer-logo { grid-column: 1/-1; max-width: 17rem; }
 }
