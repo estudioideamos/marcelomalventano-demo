@@ -648,7 +648,7 @@ html { scroll-padding-top: 5rem; }
 
 .access-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .access-grid > a {
-  grid-template-columns: 2.8rem minmax(0,1fr);
+  grid-template-columns: 3.15rem minmax(0,1fr);
   column-gap: .8rem;
   row-gap: 0;
   align-content: center;
@@ -657,27 +657,30 @@ html { scroll-padding-top: 5rem; }
   grid-row: span 2;
   display: grid;
   place-items: center;
-  width: 2.7rem;
-  height: 2.7rem;
-  border: 1px solid #aac28d65;
-  border-radius: .38rem;
-  background: linear-gradient(135deg,#d3f2a010,#d3f2a002);
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #b1c39363;
+  border-radius: .72rem;
+  background: radial-gradient(ellipse at 35% 10%,#869e5c38,#243128 73%);
   color: #dbf0ad;
-  box-shadow: inset 0 1px #e7ffca15;
+  box-shadow: inset 0 1px #e7ffca35, 0 3px 9px #080e0a40;
   transition: background-color .2s, color .2s, border-color .2s;
 }
 .access-icon svg {
-  width: 1.83rem;
-  height: 1.83rem;
+  width: 2.13rem;
+  height: 2.13rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.25;
+  stroke-width: 1.3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.access-icon .icon-detail { stroke: #9eb18b; stroke-width: 1; }
+.access-icon .icon-detail { stroke: #a8bd92; stroke-width: 1; }
+.access-icon .icon-shade { fill: #90ad6352; stroke: #a4bc85; }
+.access-icon .icon-light { fill: #d9edae; stroke: #e8f6c8; stroke-width: .65; }
+.access-icon .icon-engraving { stroke: #80955e; stroke-width: .85; }
 .access-grid a:hover .access-icon, .access-grid a:focus-visible .access-icon {
-  background-color: #d9f49e22;
+  background: radial-gradient(ellipse at 35% 10%,#9bb67250,#2a3b2d 73%);
   color: #f0ffd7;
   border-color: #d9f49eae;
 }
@@ -688,7 +691,7 @@ html { scroll-padding-top: 5rem; }
   .access-grid > a:nth-child(n+3) { border-top: 1px solid #5b6655; }
   .access-grid > a:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; }
   .access-icon { width: 2.35rem; height: 2.35rem; }
-  .access-icon svg { width: 1.6rem; height: 1.6rem; }
+  .access-icon svg { width: 1.74rem; height: 1.74rem; }
   .access strong { font-size: .88rem; }
   .access small { font-size: .75rem; }
 }
