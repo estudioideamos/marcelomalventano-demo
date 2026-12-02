@@ -1005,7 +1005,7 @@ html { scroll-padding-top: 5rem; }
 }
 .profile-credentials li {
   display: grid;
-  grid-template-columns: minmax(8.5rem,.81fr) minmax(0,1.19fr);
+  grid-template-columns: clamp(8.5rem,13.3vw,10.8rem) minmax(0,1fr);
   gap: .85rem;
   align-items: baseline;
   padding-block: clamp(.75rem,1.6vw,1.22rem);
