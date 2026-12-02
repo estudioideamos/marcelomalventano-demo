@@ -1028,6 +1028,8 @@ html { scroll-padding-top: 5rem; }
 .review-track::-webkit-scrollbar { display: none; }
 .review-track blockquote {
   position: relative;
+  display: flex;
+  align-items: center;
   flex: 0 0 100%;
   min-width: 0;
   min-height: 2.35em;
@@ -1042,7 +1044,8 @@ html { scroll-padding-top: 5rem; }
 .review-quote-mark {
   position: absolute;
   left: 0;
-  top: -.09em;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--lime);
   font-size: 1.8em;
   line-height: 1;
@@ -1090,7 +1093,7 @@ html { scroll-padding-top: 5rem; }
 .review-controls button:first-of-type::before { transform: translateX(1px) rotate(225deg); }
 .review-controls button:hover:not(:disabled) { background: #d9f49e18; }
 .review-controls button:disabled { color: #8a9982; opacity: .6; cursor: default; }
-.review-position { margin-right: .55rem; color: #c6d1bd; white-space: nowrap; font-size: .82rem; }
+.review-position { margin-right: .2rem; color: #c6d1bd; white-space: nowrap; font-size: .82rem; }
 @media (max-width: 39rem) {
   .review-strip { grid-template-columns: minmax(0,1fr); }
   .review-score { padding-block: 1.3rem; border-inline-end: 0; border-bottom: 1px solid #b2c59c42; }
