@@ -600,22 +600,6 @@ html { scroll-padding-top: 5rem; }
   .access a { row-gap: .2rem; align-content: start; }
 }
 
-.reviews-section { padding-top: clamp(2rem,6vw,5rem); }
-.review-strip { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,.85fr) auto; align-items: center; gap: 1rem 1.6rem; padding-block: 1.3rem; border-block: 1px solid var(--line); }
-.review-strip h2 { font-size: clamp(2.35rem,4.5vw,4.75rem); }
-.review-score strong { font-size: 1.2rem; }
-.review-score p:last-child { color: var(--muted); }
-.review-stars { color: #526447; white-space: nowrap; letter-spacing: .09em; }
-.review-date { font-size: .85rem; }
-.review-strip > a { justify-self: start; }
-@media (max-width: 58rem) {
-  .review-strip { grid-template-columns: 1fr auto; }
-  .review-strip > a { grid-column: 1/-1; }
-}
-@media (max-width: 35rem) {
-  .review-strip { grid-template-columns: 1fr; }
-}
-
 .hero::before {
   background:
     linear-gradient(105deg, transparent 44%, #68795121 62%, transparent 83%),
@@ -626,25 +610,6 @@ html { scroll-padding-top: 5rem; }
 .hero .intro h1 em { color: #ddf5a6; }
 .hero .portrait img { filter: contrast(1.045) brightness(1.02); }
 .access { background: #1c2620; }
-.review-strip {
-  position: relative;
-  isolation: isolate;
-  padding: clamp(1.35rem,3.8vw,3.6rem);
-  border: 1px solid #a7bb844f;
-  background: radial-gradient(ellipse at 74% 20%,#3a4a35,#202b24 57%,#161f1b);
-  color: var(--light);
-}
-.review-strip h2 em { color: var(--lime); }
-.review-strip .review-number { display: flex; align-items: baseline; gap: .35rem; line-height: 1; }
-.review-strip .review-number strong { font: 600 clamp(2.65rem,4.5vw,4.7rem)/.95 var(--sans); letter-spacing: -.055em; font-variant-numeric: lining-nums tabular-nums; }
-.review-number span, .review-score p:last-child { color: #d8e2d3; }
-.review-stars { color: var(--lime); margin: .5rem 0 .2rem; }
-.review-strip .button { background: #29392e; border-color: #9bad8a; color: var(--light); }
-.review-strip .button:hover { background: #405541; }
-@media (max-width: 35rem) {
-  .review-strip { grid-template-columns: 1fr; }
-}
-
 .access-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .access-grid > a {
   grid-template-columns: 3.15rem minmax(0,1fr);
@@ -1019,4 +984,44 @@ html { scroll-padding-top: 5rem; }
   .profile-layout { grid-template-columns: 1fr; gap: 1.7rem; }
   .profile-editorial .label { margin-bottom: .75rem; }
   .profile-credentials li { grid-template-columns: minmax(6.7rem,.75fr) minmax(0,1.25fr); }
+}
+
+.reviews-section { padding-top: clamp(1.55rem,3vw,2.8rem); }
+.reviews-section + #online { padding-top: clamp(1.55rem,3vw,2.8rem); }
+.review-strip {
+  display: grid;
+  grid-template-columns: minmax(10rem,.72fr) minmax(0,1.28fr);
+  align-items: center;
+  padding: clamp(1.5rem,4vw,3.5rem) clamp(1.55rem,7vw,6.2rem);
+  border: 1px solid #7d93686b;
+  background: radial-gradient(ellipse at 18% 36%,#43543b,#25352a 44%,#17231c 81%);
+  color: var(--light);
+}
+.review-score { padding-block: .35rem; }
+.review-number { display: flex; align-items: baseline; gap: .46rem; line-height: 1; }
+.review-number strong {
+  font: 650 clamp(3.9rem,8vw,7.5rem)/.86 var(--sans);
+  letter-spacing: -.085em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.review-number span { color: #c9d5c4; }
+.review-stars { margin: .58rem 0 .22rem; color: var(--lime); font-size: clamp(.88rem,1.6vw,1.3rem); letter-spacing: .16em; }
+.review-score p:last-child { color: #e2eadc; }
+.review-context { padding: .45rem 0 .45rem clamp(1.2rem,5vw,4.5rem); border-inline-start: 1px solid #bbcea963; }
+.review-context h2 { font-size: clamp(2.35rem,4.8vw,5rem); line-height: .98; }
+.review-context h2 em { color: var(--lime); }
+.review-action {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #f1f5e7;
+  font-weight: 700;
+  text-decoration-color: #a9c081;
+  text-underline-offset: .32em;
+}
+.review-action:hover { color: var(--lime); }
+.review-date { margin-top: .6rem; color: #b9c7b5; font-size: .82rem; }
+@media (max-width: 39rem) {
+  .review-strip { grid-template-columns: 1fr; gap: 1rem; }
+  .review-context { padding: 1rem 0 0; border-inline-start: 0; border-top: 1px solid #bbcea963; }
+  .review-action { margin-top: .75rem; }
 }
