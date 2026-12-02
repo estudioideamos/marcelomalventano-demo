@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="research" viewBox="0 0 64 64">
+    <g fill="none" stroke="#ddefb9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 23c-6-5-13-6-21-4v25c8-2 15-1 21 4 6-5 13-6 21-4V19c-8-2-15-1-21 4Zm0 0v25" fill="#80946c" fill-opacity=".24"/>
+      <path d="M16 25c4-.5 8 .4 11 2m-11 4c4-.5 8 .4 11 2m-11 4c4-.5 8 .4 11 2m10-12c3-1.6 7-2.5 11-2m-11 8c3-1.6 7-2.5 11-2m-11 8c3-1.6 7-2.5 11-2"/>
+      <path d="M7 25v24c10-2 18-1 25 4 7-5 15-6 25-4V25" stroke="#9daf90"/>
+      <path d="M32 8v8m-4-4h8" stroke="#d9f49e"/>
+      <path d="m22 12 2 3m18-3-2 3" stroke="#9daf90"/>
+    </g>
+  </symbol>
   <symbol id="scope" viewBox="0 0 64 64">
     <g fill="none" stroke="#ddefb9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M17 19h12v10H17a5 5 0 0 1 0-10Z" fill="#80946c" fill-opacity=".24"/>
