@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="scientific-award" viewBox="0 0 64 64">
+    <g fill="none" stroke="#ddefb9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m22 39-7 17 9-3 5 6 3-13m10-7 7 17-9-3-5 6-3-13" fill="#80946c" fill-opacity=".24"/>
+      <path d="m23 46-2 5m20-5 2 5" stroke="#9daf90"/>
+      <circle cx="32" cy="26" r="19" fill="#26382a"/>
+      <circle cx="32" cy="26" r="15" stroke="#9daf90"/>
+      <path d="m32 16 3 6 6.6 1-4.8 4.7 1.1 6.6-5.9-3.1-5.9 3.1 1.1-6.6-4.8-4.7 6.6-1Z" fill="#80946c" fill-opacity=".35" stroke="#d9f49e"/>
+      <path d="M8 19v6m-3-3h6m45 8v6m-3-3h6M29 38h6" stroke="#9daf90"/>
+    </g>
+  </symbol>
   <symbol id="conversation" viewBox="0 0 64 64">
     <g fill="none" stroke="#ddefb9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M31 33h19a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-3v6l-8-6h-8a5 5 0 0 1-5-5V38" stroke="#9daf90"/>
