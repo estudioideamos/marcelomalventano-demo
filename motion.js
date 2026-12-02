@@ -1,5 +1,20 @@
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const precisePointer = matchMedia("(hover: hover) and (pointer: fine)");
+const holepNavigation = document.querySelector(".holep-shortcuts");
+const holepLinks = holepNavigation ? [...holepNavigation.querySelectorAll("a")] : [];
+const holepRecovery = document.getElementById("alta-y-recuperacion");
+
+function openLinkedRecovery() {
+  if (location.hash === "#alta-y-recuperacion" && holepRecovery) holepRecovery.open = true;
+}
+
+if (holepNavigation) {
+  openLinkedRecovery();
+  addEventListener("hashchange", openLinkedRecovery);
+  holepNavigation.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#alta-y-recuperacion"]')) holepRecovery.open = true;
+  });
+}
 
 for (const marquee of document.querySelectorAll(".editorial-marquee")) {
   const toggle = marquee.querySelector(".marquee-toggle");
@@ -42,12 +57,23 @@ function updateProgress() {
   progressFrame = requestAnimationFrame(() => {
     const distance = document.documentElement.scrollHeight - innerHeight;
     progress.style.setProperty("--progress", distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0);
+    if (holepLinks.length) {
+      const faq = document.getElementById("preguntas-holep");
+      const section = faq.getBoundingClientRect().top > innerHeight * .35
+        ? "#guia-holep"
+        : holepRecovery.open ? "#alta-y-recuperacion" : "#preguntas-holep";
+      for (const link of holepLinks) {
+        if (link.hash === section) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
     progressFrame = 0;
   });
 }
 addEventListener("scroll", updateProgress, { passive: true });
 addEventListener("resize", updateProgress);
 addEventListener("load", updateProgress, { once: true });
+if (holepNavigation) document.getElementById("preguntas-holep").addEventListener("toggle", updateProgress, true);
 updateProgress();
 
 if ("IntersectionObserver" in window) {

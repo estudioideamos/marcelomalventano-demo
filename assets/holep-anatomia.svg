@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300">
+  <defs>
+    <radialGradient id="tissue" cx=".35" cy=".3" r=".85">
+      <stop stop-color="#89a477"/>
+      <stop offset="1" stop-color="#405c45"/>
+    </radialGradient>
+  </defs>
+  <g fill="none" stroke="#d8edb8" stroke-opacity=".12">
+    <circle cx="252" cy="139" r="106"/>
+    <circle cx="252" cy="139" r="123" stroke-dasharray="2 6"/>
+  </g>
+  <path d="M252 44c-17 0-26-10-46-7-28 4-44 28-39 58 5 29 23 44 51 52 12 4 20 9 25 18h18c5-9 13-14 25-18 28-8 46-23 51-52 5-30-11-54-39-58-20-3-29 7-46 7Z" fill="url(#tissue)" fill-opacity=".72" stroke="#abc79d" stroke-width="2"/>
+  <path d="M252 156c-15-12-32-13-46-6-16 8-17 25-6 39 11 13 30 20 52 20s41-7 52-20c11-14 10-31-6-39-14-7-31-6-46 6Z" fill="url(#tissue)" stroke="#c1d9a7" stroke-width="2"/>
+  <path d="M245 159c-15-7-29 0-28 13 1 10 12 19 28 22Zm14 0c15-7 29 0 28 13-1 10-12 19-28 22Z" fill="#d9f49e" fill-opacity=".76" stroke="#d9f49e" stroke-width="1.5"/>
+  <path d="M252 137v116" stroke="#17251c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M252 137v116" stroke="#eef5db" stroke-width="1.5" stroke-linecap="round"/>
+  <g fill="none" stroke="#aac49a" stroke-width="1">
+    <path d="M180 84h-52l-13-11H39"/>
+    <path d="M203 188h-64l-17 12H39"/>
+    <path d="M278 173h46l14-13h137"/>
+    <path d="M254 238h61l12 12h148"/>
+  </g>
+  <g fill="#edf4df" font-family="system-ui, sans-serif" font-size="17">
+    <text x="39" y="65">Vejiga</text>
+    <text x="39" y="223">Próstata</text>
+    <text x="337" y="151" fill="#d9f49e">Tejido que se retira</text>
+    <text x="337" y="273">Uretra</text>
+  </g>
+</svg>
