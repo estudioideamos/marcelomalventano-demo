@@ -1421,22 +1421,66 @@ html { scroll-padding-top: 5rem; }
 }
 .inner-reading .reading > a:not(.button) { display: block; width: fit-content; text-underline-offset: .23em; }
 .inner-reading .button { margin-block: 1rem .5rem; }
+.profile-intro { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-intro:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    pointer-events: none;
+    color: var(--light);
+    background: radial-gradient(ellipse at 70% 15%,#314831,#17211b 68%);
+    animation: profile-intro-reveal 1.15s cubic-bezier(.76,0,.24,1) both;
+  }
+  body:focus-within .profile-intro { display: none; }
+  .profile-intro-title {
+    font: 400 clamp(3rem,9vw,9rem)/.88 var(--serif);
+    letter-spacing: -.065em;
+    animation: profile-intro-type .5s ease-out both;
+  }
+  .profile-intro-title em { display: block; color: var(--lime); }
+  .profile-intro-title::after {
+    content: "";
+    display: block;
+    height: 1px;
+    margin-top: .28em;
+    background: var(--lime);
+    transform-origin: left;
+    animation: profile-intro-line .65s ease both;
+  }
+  @keyframes profile-intro-reveal {
+    0%, 55% { clip-path: inset(0); }
+    100% { clip-path: inset(0 0 100%); visibility: hidden; }
+  }
+  @keyframes profile-intro-type {
+    from { opacity: 0; transform: translateY(.16em); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes profile-intro-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
 .career-editorial {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
   padding-block: clamp(2.5rem,5.5vw,5.5rem);
   scroll-margin-top: 6rem;
 }
 .career-heading { grid-column: 1/-1; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .career-heading h2 { font-size: clamp(2.7rem,5.5vw,5.9rem); }
 .career-consult em { color: #526648; }
-.career-editorial article { margin-top: clamp(1.5rem,2.5vw,2.25rem); padding-inline-end: clamp(1rem,2.5vw,2.3rem); }
-.career-editorial article + article { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1rem,2.5vw,2.3rem); }
+.career-feature {
+  grid-row: span 2;
+  border-inline-end: 1px solid var(--line);
+  padding: clamp(1.5rem,3vw,2.75rem) clamp(1.5rem,4vw,3.75rem) 0 0;
+}
+.career-specialty { padding: clamp(1.5rem,3vw,2.75rem) 0 clamp(1rem,2vw,1.5rem) clamp(1.5rem,4vw,3.75rem); }
+.career-specialty + .career-specialty { border-top: 1px solid var(--line); }
 .career-editorial h3 { margin-bottom: .75rem; font-size: clamp(1.65rem,2.55vw,2.45rem); }
-.career-editorial article .treatment-highlight-icon { width: 3.35rem; height: 3.35rem; }
+.career-editorial article > .treatment-highlight-icon { width: 3.35rem; height: 3.35rem; }
 .career-editorial p { max-width: 54ch; }
 .career-award {
-  grid-column: 1/-1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1478,49 +1522,30 @@ html { scroll-padding-top: 5rem; }
   opacity: .075;
   pointer-events: none;
 }
-.career-award h3 { margin: 0; font-size: clamp(1.35rem,3.1vw,2.9rem); line-height: 1.05; text-wrap: balance; }
+.career-award h4 { margin: 0; font: 400 clamp(1.35rem,2.3vw,2.2rem)/1.05 var(--serif); text-wrap: balance; }
 .career-award-copy p { margin: .65rem 0 0; color: #d2decf; font-size: clamp(.82rem,1.2vw,.98rem); line-height: 1.45; }
 .career-award em { color: var(--lime); }
 .career-consult {
   padding-block: clamp(2.5rem,5vw,4.5rem);
   background: linear-gradient(120deg,#f2f2e9,#e0e8d8);
 }
-.career-consult h2 {
-  font-size: clamp(2.75rem,5.8vw,6rem);
-  line-height: .94;
-}
-.career-consult h2::before {
-  content: "";
-  display: block;
-  width: 3.25rem;
-  height: 1px;
-  margin-bottom: clamp(1rem,2.5vw,2rem);
-  background: #526648;
-}
-.career-consult h2 em { display: block; }
-.career-consult > .wrap {
-  display: grid;
-  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
-  align-items: center;
-  gap: clamp(1.5rem,4vw,3.75rem);
-}
+.career-consult h2 { font-size: clamp(2.5rem,5vw,5rem); line-height: 1; }
 .career-consult-steps {
-  margin: 0;
-  padding: .25rem clamp(1rem,3vw,2.5rem);
+  margin: clamp(1.2rem,3vw,2.4rem) 0 0;
+  padding: 0;
   list-style: none;
   color: var(--ink);
-  border: 1px solid #aebda5;
-  background: linear-gradient(135deg,#eef2e7,#dbe6d3);
+  border-block: 1px solid #aebda5;
 }
 .career-consult-steps li {
   display: grid;
-  grid-template-columns: clamp(2.2rem,4vw,3.6rem) minmax(0,1fr);
+  grid-template-columns: clamp(2.2rem,4vw,3.6rem) minmax(0,.85fr) minmax(0,1fr);
+  align-items: center;
   column-gap: clamp(.8rem,2vw,1.6rem);
   padding-block: clamp(1rem,2vw,1.55rem);
 }
 .career-consult-steps li + li { border-top: 1px solid #aebda5; }
 .career-consult-steps .treatment-highlight-icon {
-  grid-row: span 2;
   width: 100%;
   height: auto;
   margin: 0;
@@ -1530,14 +1555,17 @@ html { scroll-padding-top: 5rem; }
   box-shadow: none;
   filter: brightness(.37) saturate(1.3);
 }
-.career-consult-steps h3 { margin-bottom: .45rem; font-size: clamp(1.35rem,2.4vw,2.2rem); }
+.career-consult-steps h3 { margin: 0; font-size: clamp(1.35rem,2.4vw,2.2rem); }
 .career-consult-steps p { max-width: 49ch; margin: 0; color: #384c38; }
 @media (max-width: 48rem) {
-  .career-editorial, .career-consult > .wrap { grid-template-columns: minmax(0,1fr); }
+  .career-editorial { grid-template-columns: minmax(0,1fr); }
+  .career-feature { grid-row: auto; border-inline-end: 0; }
   .career-editorial article { margin: 0; padding: 1.15rem 0; }
   .career-editorial article + article { border-inline-start: 0; border-top: 1px solid var(--line); padding-inline-start: 0; }
   .career-award { align-items: start; margin-bottom: .75rem; }
   .career-award-watermark { opacity: .05; }
+  .career-consult-steps li { grid-template-columns: 2.4rem minmax(0,1fr); row-gap: .35rem; }
+  .career-consult-steps .treatment-highlight-icon { grid-row: span 2; align-self: start; }
 }
 .inner-page .related { gap: .8rem 1.5rem; }
 .inner-page .related a { text-underline-offset: .23em; }
