@@ -1,4 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="conversation" viewBox="0 0 64 64">
+    <g fill="none" stroke="#ddefb9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M31 33h19a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-3v6l-8-6h-8a5 5 0 0 1-5-5V38" stroke="#9daf90"/>
+      <path d="M14 15h27a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H24l-10 8v-8a5 5 0 0 1-5-5V20a5 5 0 0 1 5-5Z" fill="#80946c" fill-opacity=".24"/>
+      <path d="M17 27h5l3-5 4 10 3-5h6m13-16h8m-4-4v8" stroke="#d9f49e"/>
+    </g>
+  </symbol>
+  <symbol id="options" viewBox="0 0 64 64">
+    <g fill="none" stroke="#ddefb9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="13" y="12" width="34" height="43" rx="4" fill="#80946c" fill-opacity=".24"/>
+      <path d="M24 12v-3h12v3m-12 0v5h12v-5M30 26h9m-9 9h9m-9 9h6"/>
+      <path d="m19 26 2 2 4-5m-6 12 2 2 4-5m-6 12 2 2 4-5" stroke="#d9f49e"/>
+      <path d="M51 20h6m-3-3v6m-2 26h4" stroke="#9daf90"/>
+    </g>
+  </symbol>
   <symbol id="research" viewBox="0 0 64 64">
     <g fill="none" stroke="#ddefb9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <path d="M32 23c-6-5-13-6-21-4v25c8-2 15-1 21 4 6-5 13-6 21-4V19c-8-2-15-1-21 4Zm0 0v25" fill="#80946c" fill-opacity=".24"/>
