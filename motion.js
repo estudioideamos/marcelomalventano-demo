@@ -3,8 +3,28 @@ const precisePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
 for (const marquee of document.querySelectorAll(".editorial-marquee")) {
   const toggle = marquee.querySelector(".marquee-toggle");
+  const viewport = marquee.querySelector(".marquee-window");
+  const track = marquee.querySelector(".marquee-track");
+  const original = track.firstElementChild;
+  const copy = track.lastElementChild;
   marquee.classList.add("marquee-ready");
   toggle.hidden = false;
+
+  function fillMarquee() {
+    if (motionPreference.matches) return;
+    const width = original.getBoundingClientRect().width;
+    if (!width) return;
+    const count = Math.ceil(viewport.clientWidth / width) + 1;
+    track.style.setProperty("--marquee-length", `${width}px`);
+    while (track.children.length < count) track.append(copy.cloneNode(true));
+    while (track.children.length > count) track.lastElementChild.remove();
+  }
+  const resize = new ResizeObserver(fillMarquee);
+  resize.observe(viewport);
+  resize.observe(original);
+  motionPreference.addEventListener("change", fillMarquee);
+  fillMarquee();
+
   toggle.addEventListener("click", () => {
     const paused = marquee.classList.toggle("marquee-paused");
     toggle.setAttribute("aria-label", paused ? "Reproducir cinta tipográfica" : "Pausar cinta tipográfica");
