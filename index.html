@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=opiniones-editorial">
+  <link rel="stylesheet" href="styles.css?v=resenas-carrusel">
+  <script src="reviews.js" defer></script>
   <script src="anatomy.js?v=anatomia-conectada" defer></script>
   <script src="navigation.js" defer></script>
 </head>
@@ -198,7 +199,19 @@
         </div>
         <div class="review-context">
           <h2 id="reviews-title">Opiniones en <em>Google</em></h2>
-          <a class="review-action" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR">Leer opiniones en Google Maps</a>
+          <div class="review-carousel" data-review-carousel>
+            <div class="review-track" id="review-quotes" tabindex="0" aria-label="Extractos de reseñas de Google">
+              <blockquote>«Me informó todas las posibilidades.»</blockquote>
+              <blockquote>«Destaco su vocación, dedicación y excelente trato con los pacientes.»</blockquote>
+              <blockquote>«Gran profesional, con una excelente calidad humana.»</blockquote>
+            </div>
+            <div class="review-controls" hidden>
+              <button type="button" data-review-step="-1" aria-controls="review-quotes" aria-label="Reseña anterior" disabled><span aria-hidden="true">‹</span></button>
+              <p role="status" aria-live="polite" class="review-position">1 de 3</p>
+              <button type="button" data-review-step="1" aria-controls="review-quotes" aria-label="Reseña siguiente"><span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <a class="review-action" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR">Leer todas en Google Maps</a>
           <p class="review-date">Consultado el <time datetime="2026-12-02">2 dic. 2026</time></p>
         </div>
       </div>

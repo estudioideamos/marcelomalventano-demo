@@ -1025,3 +1025,45 @@ html { scroll-padding-top: 5rem; }
   .review-context { padding: 1rem 0 0; border-inline-start: 0; border-top: 1px solid #bbcea963; }
   .review-action { margin-top: .75rem; }
 }
+
+.review-context h2 { font-size: clamp(1.65rem,3vw,3.2rem); }
+.review-carousel { margin-top: .9rem; }
+.review-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.review-track::-webkit-scrollbar { display: none; }
+.review-track blockquote {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  padding: .12rem .15rem .25rem 0;
+  scroll-snap-align: start;
+  color: var(--light);
+  font: 400 clamp(1.45rem,2.7vw,2.8rem)/1.1 var(--serif);
+  letter-spacing: -.02em;
+}
+.review-controls { display: flex; align-items: center; gap: .65rem; margin-top: .6rem; }
+.review-controls[hidden] { display: none; }
+.review-controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #b2c69a66;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lime);
+  font: 400 1.45rem/1 var(--sans);
+  cursor: pointer;
+}
+.review-controls button:hover:not(:disabled) { background: #d9f49e18; }
+.review-controls button:disabled { opacity: .4; cursor: default; }
+.review-position { min-width: 2.5rem; text-align: center; color: #c6d1bd; font-size: .82rem; }
+@media (max-width: 39rem) {
+  .review-track blockquote { font-size: clamp(1.55rem,7vw,2.2rem); }
+}
