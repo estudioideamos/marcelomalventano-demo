@@ -378,21 +378,21 @@ footer { background: #e7e9db; }
 .home-contact-intro h2 em { color: #526648; }
 .home-contact .locations { grid-area: locations; }
 .home-contact .home-contact-kicker { margin: 0 0 .65rem; color: #526648; }
-.home-office-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-block: 1px solid var(--line); background: #e6ebdf; }
-.home-contact .home-office-list article { border: 0; padding: .9rem clamp(.65rem,1.25vw,1.2rem); scroll-margin-top: 7rem; }
-.home-contact .home-office-list article + article { border-inline-start: 1px solid var(--line); }
+.home-office-list { border: 1px solid var(--line); background: linear-gradient(110deg,#e6ebdf,#f8f7ef); }
+.home-contact .home-office-list article { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; border: 0; padding: .72rem clamp(.8rem,1.4vw,1.3rem); scroll-margin-top: 7rem; }
+.home-contact .home-office-list article + article { border-top: 1px solid var(--line); }
 .home-contact .locations h3 { font-size: clamp(1.65rem,2.7vw,2.65rem); }
 .home-contact .locations p { margin-top: .2rem; }
-.home-office-list .text-link { display: inline-block; margin-top: .5rem; font-size: .86rem; }
+.home-office-list .text-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-size: .86rem; color: #354a34; }
 .home-contact-links { display: grid; margin-top: .85rem; }
-.home-contact-links a { display: grid; grid-template-columns: 5.4rem minmax(0,1fr) auto; align-items: baseline; gap: .35rem; padding: .55rem .25rem; border-bottom: 1px solid var(--line); text-decoration: none; font-size: .88rem; }
+.home-contact-links a { display: grid; grid-template-columns: minmax(4.5rem, .65fr) minmax(0, 1.8fr) auto; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .5rem .35rem; border-bottom: 1px solid var(--line); text-decoration: none; font-size: .88rem; }
 .home-contact-links a:hover { background: #e6ebdf; }
 .home-contact-links a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 .home-contact-links span { color: #526648; }
 .home-contact-links strong { overflow-wrap: anywhere; }
 .home-contact-panel { grid-area: form; min-width: 0; }
 .home-contact .inquiry-form {
-  grid-template-columns: minmax(0,1fr);
+  grid-template-columns: repeat(2,minmax(0,1fr));
   color-scheme: dark;
   color: var(--light);
   gap: 1rem;
@@ -429,6 +429,7 @@ footer { background: #e7e9db; }
 .home-contact .form-submit p { margin: 0; }
 @media (max-width: 52rem) {
   .home-contact-intro { padding-top: 0; }
+  .home-contact .inquiry-form { grid-template-columns: minmax(0,1fr); }
   .home-contact {
     grid-template-columns: minmax(0,1fr);
     grid-template-areas: "intro" "form" "locations";

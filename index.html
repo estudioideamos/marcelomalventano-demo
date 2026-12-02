@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=contacto-editorial">
+  <link rel="stylesheet" href="styles.css?v=contacto-pulido">
   <script src="contact.js?v=turnos-editorial-visible" defer></script>
   <script src="reviews.js" defer></script>
   <script src="anatomy.js?v=anatomia-conectada" defer></script>
@@ -246,9 +246,13 @@
             <h3 id="home-turno-heading">Coordiná tu consulta</h3>
             <p id="home-turno-help">Completá tus datos y revisá tu solicitud en WhatsApp.</p>
           </div>
-          <div class="form-field wide">
+          <div class="form-field">
             <label for="patient-name">Nombre y apellido</label>
             <input id="patient-name" autocomplete="name" maxlength="100" pattern=".*\S.*" required>
+          </div>
+          <div class="form-field">
+            <label for="patient-email">Correo electrónico</label>
+            <input id="patient-email" type="email" autocomplete="email" maxlength="150" required>
           </div>
           <fieldset class="home-office-picker wide">
             <legend>Sede o modalidad</legend>
@@ -259,10 +263,6 @@
               <label class="home-office-none"><input type="radio" name="preferred-office" value="" checked><span>Sin preferencia</span></label>
             </div>
           </fieldset>
-          <div class="form-field wide">
-            <label for="patient-email">Correo electrónico</label>
-            <input id="patient-email" type="email" autocomplete="email" maxlength="150" required>
-          </div>
           <div class="form-field wide">
             <label for="patient-message">Mensaje</label>
             <textarea id="patient-message" rows="2" maxlength="500" aria-describedby="home-message-help" required></textarea>
@@ -278,9 +278,8 @@
         <p class="label home-contact-kicker">CONSULTORIOS</p>
         <div class="home-office-list">
           <article id="caba">
-            <h3>CABA</h3>
-            <p>Av. Callao 420, piso 12 A</p>
-            <a class="text-link" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR">Ver en Google Maps <span aria-hidden="true">↗</span></a>
+            <div><h3>CABA</h3><p>Av. Callao 420, piso 12 A</p></div>
+            <a class="text-link" href="https://www.google.com/maps?cid=11417779041001538476&amp;hl=es&amp;gl=AR">Cómo llegar <span aria-hidden="true">↗</span></a>
           </article>
           <article id="castelar">
             <h3>Castelar</h3>
