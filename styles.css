@@ -1407,6 +1407,24 @@ html { scroll-padding-top: 5rem; }
 .inner-catalog .inner-head h1 { font-size: clamp(2.5rem,4.6vw,4.5rem); }
 .inner-catalog .inner-head .lead { margin-top: .6rem; }
 .inner-catalog .inner-head .label { margin-bottom: .55rem; }
+.catalog-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 85% 80%,#dce6d5,transparent 68%), #f1f1e7;
+}
+.catalog-stage::before, .catalog-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.catalog-stage::before { background: url("assets/papel-mate.png"); opacity: .36; }
+.catalog-stage::after {
+  background: repeating-radial-gradient(ellipse 36rem 15rem at 96% 100%,transparent 0 11px,#627e6520 12px,transparent 13px 24px);
+  mask-image: linear-gradient(115deg,transparent 24%,#000 88%);
+}
 .catalog-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.85rem,1.8vw,1.45rem); padding-block: clamp(1.2rem,2.5vw,2rem); }
 .catalog-card { display: grid; grid-template-rows: auto 1fr; min-width: 0; text-decoration: none; background: #faf9f1; border: 1px solid var(--line); transition: border-color .25s, box-shadow .25s; }
 .catalog-photo { overflow: hidden; background: #18231b; }
