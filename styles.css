@@ -302,7 +302,7 @@ footer { background: #e7e9db; }
   box-shadow: none;
   background: #181e1c;
 }
-.hero .portrait img { object-position: 70% 36%; filter: contrast(.96); }
+.hero .portrait img { object-position: 70% top; filter: contrast(.96); }
 .hero .portrait::after { background: linear-gradient(90deg,#181e1c 1%,#181e1cda 13%,#181e1c1a 55%,transparent), linear-gradient(0deg,#181e1c 0%,transparent 24%), #6e7e4620; }
 .access-grid { border-top-color: #a3a98c5e; }
 .access a:first-child { border-inline-start: 0; }
@@ -398,8 +398,10 @@ footer { background: #e7e9db; }
   .site-footer .footer-logo { grid-column: 1/-1; max-width: 17rem; }
 }
 @media (min-width: 44.01rem) and (max-height: 790px) {
-  .hero-grid { min-height: clamp(33rem,86svh,39rem); padding-block: 3rem; }
-  .hero .intro h1 { font-size: clamp(4rem,8.2vw,7.25rem); }
+  .hero-grid { min-height: clamp(25.5rem,calc(100svh - 10.5rem),39rem); padding-block: clamp(1.6rem,3.4vh,2.7rem); }
+  .hero .intro h1 { font-size: clamp(3.7rem,7.3vw,6.6rem); }
+  .hero .intro .lead { margin-block: 1.1rem 1.35rem; }
+  .access a { padding-block: .85rem; }
 }
 
 html { scroll-padding-top: 5rem; }
