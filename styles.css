@@ -402,6 +402,7 @@ footer { background: #e7e9db; }
   border-color: #4c604a;
   box-shadow: 0 1rem 2.5rem #17231c24;
 }
+.home-contact .inquiry-form > .wide { grid-column: 1/-1; }
 .home-form-heading { padding-bottom: .9rem; border-bottom: 1px solid #c0d3af38; }
 .home-form-heading h3 { font-size: clamp(2rem,3.5vw,3.3rem); }
 .home-contact .home-form-heading p { color: #d0dbcb; margin-top: .4rem; }
@@ -1322,4 +1323,47 @@ html { scroll-padding-top: 5rem; }
   .inner-media img { aspect-ratio: 16/10; }
   .inner-online .inner-cover, .remote-steps { grid-template-columns: minmax(0,1fr); }
   .remote-steps li + li { border-inline-start: 0; border-top: 1px solid var(--line); }
+}
+
+.page-progress {
+  position: fixed;
+  z-index: 11;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg,#728d67,var(--lime));
+  box-shadow: 0 0 .55rem #d9f49e66;
+  transform: scaleX(var(--progress,0));
+  transform-origin: left;
+  pointer-events: none;
+}
+.motion-spotlight { position: relative; }
+.motion-spotlight::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: radial-gradient(circle 18rem at var(--spot-x,50%) var(--spot-y,50%),#d9f49e1a,transparent 75%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.motion-spotlight.has-spotlight::after { opacity: 1; }
+.button, .nav-appointment { background-clip: padding-box; }
+.button .arrow-icon { transition: translate .22s ease; }
+.button:is(:hover,:focus-visible) .arrow-icon { translate: 2px 0; }
+.inquiry-form .form-field { transition: color .2s ease; }
+.inner-contact .form-field:focus-within label, .home-contact .form-field:focus-within label { color: var(--lime); }
+.home-office-options label:not(.home-office-none) input:hover:not(:checked) + span { border-color: var(--lime); background: #d9f49e14; }
+.floating-whatsapp { transition: translate .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.floating-whatsapp:is(:hover,:focus-visible) { translate: 0 -3px; }
+@media (hover: hover) and (pointer: fine) {
+  #tratamientos .treatments .card { transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  #tratamientos .treatments .card:hover { translate: 0 -3px; box-shadow: 0 .75rem 1.5rem #17231c1a; }
+  .inner-media img { transition: scale .55s cubic-bezier(.22,.75,.22,1); }
+  .inner-media:hover img { scale: 1.025; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-progress, .motion-spotlight::after { display: none; }
+  .button:is(:hover,:focus-visible) .arrow-icon, .floating-whatsapp:is(:hover,:focus-visible), #tratamientos .treatments .card:hover { translate: none; }
+  .inner-media:hover img { scale: none; }
 }
