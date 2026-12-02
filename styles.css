@@ -1235,9 +1235,8 @@ html { scroll-padding-top: 5rem; }
 .remote-steps li { padding: clamp(1rem,2.5vw,2rem); counter-increment: remote-step; }
 .remote-steps li + li { border-inline-start: 1px solid var(--line); }
 .remote-steps li::before { display: block; margin-bottom: .65rem; color: #526648; font: 400 1.45rem var(--serif); content: "0" counter(remote-step); }
-.remote-steps h3, .remote-alternative h3 { font-size: clamp(1.55rem,2.7vw,2.5rem); }
+.remote-steps h3 { font-size: clamp(1.55rem,2.7vw,2.5rem); }
 .remote-steps p { margin-top: .65rem; }
-.remote-alternative { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem 1.4rem; padding: clamp(1rem,2.5vw,2rem); background: #e3eadc; }
 .inner-reading { padding-block: clamp(2.5rem,5vw,4.5rem); }
 .inner-reading .reading {
   max-width: 52rem;
@@ -1360,10 +1359,11 @@ html { scroll-padding-top: 5rem; }
   justify-content: space-between;
   align-items: center;
   gap: 1rem 2rem;
-  margin-bottom: clamp(1.75rem,4vw,3.5rem);
-  padding: clamp(1.1rem,3vw,2.5rem);
+  padding-block: clamp(1.1rem,3vw,2.5rem);
+  padding-inline: max(calc((100% - 82rem)/2),3.5rem);
   color: var(--light);
-  background: linear-gradient(115deg,#18251d,#344831);
+  border-bottom: 1px solid #d9f49e38;
+  background: linear-gradient(115deg,#283d2c,var(--dark));
 }
 .treatment-closing h2 { font-size: clamp(1.65rem,3.3vw,3rem); }
 .treatment-closing .actions { flex-wrap: wrap; gap: .85rem 1.3rem; }
@@ -1402,16 +1402,10 @@ html { scroll-padding-top: 5rem; }
 .holep-faq summary svg { box-sizing: content-box; padding: .4rem; border: 1px solid #a9ba9675; border-radius: 50%; color: var(--lime); transform: rotate(90deg); transition: transform .22s ease, background-color .22s ease; }
 .holep-faq details[open] summary svg { background: #405740; color: var(--light); transform: rotate(-90deg); }
 .holep-faq details p { max-width: 66ch; padding: 0 clamp(.8rem,2vw,1.45rem) 1rem; }
-:is(.inner-laser,.inner-renal) .treatment-closing {
-  margin-bottom: 0;
-  padding-inline: max(calc((100% - 82rem)/2),3.5rem);
-  border-bottom: 1px solid #d9f49e38;
-  background: linear-gradient(115deg,#283d2c,var(--dark));
-}
 .treatment-closing h2 { text-wrap: balance; }
 @media (max-width: 48rem) {
   .holep-faq { grid-template-columns: minmax(0,1fr); }
-  :is(.inner-laser,.inner-renal) .treatment-closing { padding-inline: 1rem; }
+  .treatment-closing { padding-inline: 1rem; }
 }
 @media (max-width: 48rem) {
 }
@@ -1432,14 +1426,15 @@ html { scroll-padding-top: 5rem; }
 .career-editorial article .treatment-highlight-icon { width: 3.35rem; height: 3.35rem; }
 .career-editorial p { max-width: 54ch; }
 .career-award {
+  grid-column: 1/-1;
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template-columns: auto minmax(0,1fr);
   align-items: center;
-  gap: .8rem;
-  margin-top: 1.25rem;
-  padding: clamp(.75rem,1.4vw,1.15rem);
+  gap: clamp(.85rem,3vw,2.4rem);
+  margin-top: clamp(1rem,2vw,1.75rem);
+  padding: clamp(1rem,3vw,2.5rem);
   color: var(--light);
   border: 1px solid #697d5e;
   background: linear-gradient(115deg,#2f432e,#18251e 72%);
@@ -1447,23 +1442,22 @@ html { scroll-padding-top: 5rem; }
 .career-award::before {
   content: "";
   position: absolute;
-  inset: 0 0 0 55%;
+  inset: 0 0 0 40%;
   z-index: -1;
   pointer-events: none;
   background: repeating-radial-gradient(ellipse at 100% 100%,transparent 0 12px,#d9f49e18 13px 14px);
   mask-image: radial-gradient(ellipse at 100% 100%,#000,transparent 75%);
 }
 .career-award .career-award-icon {
-  width: clamp(2.6rem,4vw,3.5rem);
+  width: clamp(3rem,6vw,5rem);
   height: auto;
   aspect-ratio: 1;
   margin: 0;
   border-color: #ddefb933;
   box-shadow: inset 0 0 0 2px #ddefb909;
 }
-.career-award h4 { margin: 0; font: inherit; line-height: 1.3; }
-.career-award h4 span { display: block; margin-bottom: .2em; font-weight: 700; }
-.career-award-copy p { margin: .55rem 0 0; color: #d2decf; font-size: .82rem; line-height: 1.4; }
+.career-award h3 { margin: 0; font-size: clamp(1.35rem,3.1vw,2.9rem); line-height: 1.05; text-wrap: balance; }
+.career-award-copy p { margin: .65rem 0 0; color: #d2decf; font-size: clamp(.82rem,1.2vw,.98rem); line-height: 1.45; }
 .career-award em { color: var(--lime); }
 .career-consult {
   position: relative;
@@ -1495,7 +1489,6 @@ html { scroll-padding-top: 5rem; }
 .career-consult-steps .treatment-highlight-icon { width: 3.35rem; height: 3.35rem; }
 .career-consult-steps h3 { margin-bottom: .45rem; font-size: clamp(1.4rem,2.15vw,2rem); }
 .career-consult-steps p { max-width: 37ch; margin: 0; }
-.career-consult .button { gap: .65rem; }
 @media (max-width: 48rem) {
   .career-editorial, .career-consult-steps { grid-template-columns: minmax(0,1fr); }
   .career-editorial article { margin: 0; padding: 1.15rem 0; }
