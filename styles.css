@@ -737,7 +737,7 @@ html { scroll-padding-top: 5rem; }
 .atlas-studies h3 { margin-bottom: .35rem; font: 700 .97rem/1.35 var(--sans); letter-spacing: 0; }
 .atlas-studies p { color: #d6ded2; font-size: .93rem; }
 .atlas-figure {
-  width: min(100%,22rem);
+  width: min(100%,26rem);
   aspect-ratio: 1;
   margin: 0 auto;
   background: #181e1c;
@@ -775,8 +775,8 @@ html { scroll-padding-top: 5rem; }
   stroke: #efffb4;
   stroke-width: 1.35;
   stroke-linecap: round;
-  stroke-dasharray: 18 108;
-  stroke-dashoffset: 18;
+  stroke-dasharray: 24 106;
+  stroke-dashoffset: 24;
   opacity: 0;
   filter: drop-shadow(0 0 1.2px #d9f49e);
 }
@@ -809,7 +809,7 @@ html { scroll-padding-top: 5rem; }
 .point-bladder { --x: 51%; --y: 83%; }
 @media (max-width: 44rem) {
   .atlas-grid { grid-template-columns: 1fr; gap: .8rem; }
-  .atlas-figure { width: min(100%,16rem); }
+  .atlas-figure { width: min(100%,18rem); }
   .atlas-readout { min-height: 7.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -822,7 +822,7 @@ html { scroll-padding-top: 5rem; }
 }
 .atlas-grid {
   width: min(100% - 3rem,73rem);
-  grid-template-columns: minmax(0,1fr) minmax(18rem,27rem);
+  grid-template-columns: minmax(0,1fr) minmax(18rem,29rem);
   gap: clamp(1.5rem,4vw,4rem);
 }
 .atlas h2 { max-width: 19ch; }
@@ -861,7 +861,7 @@ html { scroll-padding-top: 5rem; }
 .atlas[data-active="ureteres"] .atlas-highlight { filter: brightness(.92) contrast(1.23) saturate(.94); }
 .atlas-flow path {
   stroke: #ebff92;
-  stroke-width: 1.55;
+  stroke-width: 1.8;
   filter: drop-shadow(0 0 1.5px #d9f49e) drop-shadow(0 0 2.5px #bdda75);
 }
 .atlas-point {
