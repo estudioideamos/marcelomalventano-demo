@@ -527,7 +527,7 @@ html { scroll-padding-top: 5rem; }
 #tratamientos h2 { font-size: clamp(2.9rem,5.7vw,6rem); }
 .treatments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.7rem,2vw,1.4rem); margin-top: clamp(1.15rem,2.5vw,2rem); border: 0; }
 .treatments .card {
-  grid-template-columns: minmax(7.4rem,.77fr) minmax(0,1.23fr);
+  grid-template-columns: minmax(7.4rem,.65fr) minmax(0,1.35fr);
   gap: 0;
   align-items: stretch;
   min-height: 12rem;
