@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=holep-3d">
+  <link rel="stylesheet" href="../styles.css?v=holep-secuencia">
   <script src="../navigation.js" defer></script>
-  <script src="../motion.js?v=holep-3d" defer></script>
+  <script src="../motion.js?v=holep-secuencia" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -71,18 +71,31 @@
             <a class="text-link guide-appointment" href="../contacto/index.html#formulario">Pedí un turno <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
           </div>
         </div>
-        <figure class="holep-anatomy">
+        <figure class="holep-anatomy" data-stage="before">
           <div class="holep-anatomy-viewport">
             <div class="holep-anatomy-scene">
               <img src="../assets/holep-anatomia-3d.jpg" width="1200" height="800" loading="lazy" alt="Ilustración en corte frontal de la vejiga, la próstata y la uretra. La zona prostática alrededor de la uretra aparece en tonos dorados.">
+              <svg class="holep-overlay" viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+                <path class="holep-narrow" d="M146 98v85"/>
+                <path class="holep-tissue" d="M142 111c-9 1-11 12-6 26l7 21zM151 111c9 1 11 12 6 26l-7 21z"/>
+                <path class="holep-open-channel" d="M146 98c0 10-5 16-5 29 0 18 5 23 5 37 0-14 5-19 5-37 0-13-5-19-5-29Z"/>
+              </svg>
               <span class="holep-landmark holep-landmark-bladder" aria-hidden="true">Vejiga</span>
               <span class="holep-landmark holep-landmark-prostate" aria-hidden="true">Próstata</span>
               <span class="holep-landmark holep-landmark-urethra" aria-hidden="true">Uretra</span>
             </div>
           </div>
           <figcaption>
-            <span>Ilustración anatómica. El HoLEP retira el tejido prostático que obstruye el paso de la orina por la uretra.</span>
-            <button class="holep-replay" type="button" hidden>Repetir animación</button>
+            <div class="holep-stage-controls" role="group" aria-label="Etapas del esquema" hidden>
+              <button type="button" data-holep-stage="before" aria-pressed="true">Antes</button>
+              <button type="button" data-holep-stage="treatment" aria-pressed="false">Tratamiento</button>
+              <button type="button" data-holep-stage="after" aria-pressed="false">Después</button>
+            </div>
+            <div class="holep-stage-copy" aria-live="polite">
+              <p data-holep-caption="before"><strong>Paso estrecho.</strong> El tejido prostático agrandado comprime la uretra y dificulta el paso de la orina.</p>
+              <p data-holep-caption="treatment" hidden><strong>Tejido que se retira.</strong> El área resaltada representa el tejido que el HoLEP retira para liberar la uretra.</p>
+              <p data-holep-caption="after" hidden><strong>Más espacio para el paso de la orina.</strong> La línea más ancha representa el conducto liberado.</p>
+            </div>
           </figcaption>
         </figure>
       </section>

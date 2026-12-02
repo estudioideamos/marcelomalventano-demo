@@ -1298,9 +1298,19 @@ html { scroll-padding-top: 5rem; }
 .holep-landmark-bladder { inset: 30% auto auto 10%; }
 .holep-landmark-prostate { inset: 67% auto auto 12%; }
 .holep-landmark-urethra { inset: 85% 15% auto auto; flex-direction: row-reverse; }
-.holep-anatomy figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1rem; padding: .8rem 1rem; border-top: 1px solid #d9f49e40; font-size: .88rem; }
-.holep-replay:not([hidden]) { padding: .52rem 0; color: var(--lime); font: inherit; text-decoration: underline; text-underline-offset: .25em; background: transparent; border: 0; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .holep-replay:not([hidden]) { display: none; } }
+.holep-anatomy figcaption { padding: .8rem 1rem 1rem; border-top: 1px solid #d9f49e40; font-size: .88rem; }
+.holep-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.holep-overlay path { opacity: 0; transition: opacity .42s ease; }
+.holep-narrow { fill: none; stroke: #e0bc86; stroke-width: 1.2; }
+.holep-tissue { fill: #f7ce76; fill-opacity: .66; stroke: #ffebaf; stroke-width: .8; }
+.holep-open-channel { fill: #d9f49e; stroke: #f0ffca; stroke-width: .7; }
+.holep-anatomy[data-stage="before"] .holep-narrow,
+.holep-anatomy[data-stage="treatment"] .holep-tissue,
+.holep-anatomy[data-stage="after"] .holep-open-channel { opacity: 1; }
+.holep-stage-controls:not([hidden]) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; margin-bottom: .75rem; }
+.holep-stage-controls button { padding: .35rem .1rem; min-height: 2.75rem; border: 1px solid #d9f49e65; color: var(--light); background: transparent; font: inherit; cursor: pointer; }
+.holep-stage-controls button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--dark); }
+.holep-stage-copy strong { color: var(--lime); }
 @media (max-width: 48rem) {
   .holep-guide { grid-template-columns: minmax(0,1fr); }
 }
