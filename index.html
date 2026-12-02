@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=perfil-editorial">
+  <link rel="stylesheet" href="styles.css?v=perfil-trayectoria">
   <script src="anatomy.js?v=anatomia-conectada" defer></script>
   <script src="navigation.js" defer></script>
 </head>
@@ -171,23 +171,19 @@
         </figure>
       </div>
     </section>
-    <section class="profile profile-editorial" aria-labelledby="profile-title">
-      <div class="wrap">
-        <div class="profile-layout">
-          <figure class="profile-photo">
-            <img src="assets/retrato.jpg" width="453" height="609" alt="Dr. Marcelo Malventano en su consultorio" loading="lazy">
-          </figure>
-          <div class="profile-intro">
-            <p class="label">QUIÉN SOY</p>
-            <h2 id="profile-title">Dr. Marcelo <em>Malventano</em></h2>
-            <p class="lead">En consulta, evalúo cómo afectan los síntomas tu vida cotidiana. Te explico las opciones de tratamiento y, si hace falta una cirugía, conversamos sobre qué esperar de la recuperación.</p>
-          </div>
+    <section class="profile profile-editorial" id="quien-soy" aria-labelledby="profile-title">
+      <div class="wrap profile-layout">
+        <div class="profile-intro">
+          <p class="label">QUIÉN SOY</p>
+          <h2 id="profile-title">Dr. Marcelo <em>Malventano</em></h2>
+          <p class="lead">En consulta, evalúo cómo afectan los síntomas tu vida cotidiana. Te explico las opciones y, si hace falta una cirugía, qué esperar de la recuperación.</p>
         </div>
         <div class="profile-details">
-          <ul class="profile-credentials" aria-label="Credenciales seleccionadas">
-            <li><strong>Docencia</strong><span>Facultad de Medicina de la UBA</span></li>
-            <li><strong>Endourología</strong><span>Exjefe de sección en el Churruca Visca</span></li>
-            <li><strong>Cirugía láser</strong><span>Formación internacional en HoLEP</span></li>
+          <h3 class="label" id="profile-credentials-title">TRAYECTORIA</h3>
+          <ul class="profile-credentials" aria-labelledby="profile-credentials-title">
+            <li><strong>Docencia</strong><span>Facultad de Medicina de la Universidad de Buenos Aires</span></li>
+            <li><strong>Endourología</strong><span>Exjefe de sección en el Complejo Médico Churruca Visca</span></li>
+            <li><strong>Cirugía láser</strong><span>Formación internacional en cirugía de próstata con técnica HoLEP</span></li>
           </ul>
           <a class="text-link next" href="mi-carrera/index.html">Conocé mi trayectoria</a>
         </div>
