@@ -1408,6 +1408,7 @@ html { scroll-padding-top: 5rem; }
 }
 .treatment-closing h2 { font-size: clamp(1.65rem,3.3vw,3rem); }
 .treatment-closing .actions { flex-wrap: wrap; gap: .85rem 1.3rem; }
+.mobile-cta-arrow { display: none; }
 .inner-laser .treatment-cover-photo::after {
   content: "";
   position: absolute;
@@ -1882,17 +1883,41 @@ html { scroll-padding-top: 5rem; }
     margin-inline: auto;
     text-wrap: pretty;
   }
-  .hero .actions { justify-content: center; }
+  .hero .actions, .treatment-closing .actions {
+    display: grid;
+    width: min(100%,23rem);
+    gap: .5rem;
+    margin-inline: auto;
+  }
   :is(#tratamientos,.atlas-copy,.review-context,.remote-guide,.career-heading,
     .career-consult,.treatment-highlights,.holep-faq-intro) h2 {
     text-align: center;
   }
   .holep-faq-intro { text-align: center; }
   .treatment-closing {
-    justify-content: center;
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+    padding: clamp(1.6rem,7vw,2.75rem) clamp(1rem,6vw,2rem);
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 0,#344b34,#18241d 75%);
+  }
+  .treatment-closing h2 { max-width: 24ch; font-size: clamp(1.8rem,6.5vw,2.65rem); }
+  :is(.hero .actions,.treatment-closing .actions,.form-submit,.online-copy,.inner-online .inner-heading) .button {
+    min-height: 3.25rem;
+    gap: .65rem;
+    border-radius: .45rem;
     text-align: center;
   }
-  .treatment-closing .actions { justify-content: center; }
+  :is(.hero .actions,.treatment-closing .actions) .button { width: 100%; justify-content: center; }
+  :is(.hero .actions,.treatment-closing .actions,.form-submit,.online-copy,.inner-online .inner-heading) :is(.button.light,.button:not(.outline)) {
+    background: linear-gradient(115deg,#edf9cb,var(--lime) 75%);
+    color: #222d1e;
+    border-color: #eef9caa8;
+    box-shadow: inset 0 1px #fffff880,0 .35rem .85rem #101a1233;
+  }
+  .hero .actions .outline { border-color: #bfcea87a; background: #d9f49e0b; }
+  .mobile-cta-arrow { display: inline-block; flex: none; }
   [data-nav-ready] .main-navigation {
     inset-inline: calc(-1 * clamp(1rem,4.5vw,2rem));
     padding-inline: clamp(1rem,4.5vw,2rem);
@@ -1914,8 +1939,16 @@ html { scroll-padding-top: 5rem; }
   .home-office-options .home-office-none span,
   .inner-contact .contact-office .home-office-none span { min-height: 2.75rem; }
   .form-submit .button { width: 100%; justify-content: center; }
-  .treatment-closing .actions { width: 100%; }
-  .treatment-closing .actions .text-link { min-height: 2.75rem; align-content: center; }
+  .treatment-closing .actions .text-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 2.75rem;
+    color: #e3eddc;
+    text-decoration-color: #a9ba9c;
+    text-underline-offset: .27em;
+  }
   .site-footer {
     background: radial-gradient(ellipse at 100% 0,#283d2c,#181e1c 58%);
   }
@@ -1995,7 +2028,4 @@ html { scroll-padding-top: 5rem; }
   body:has(.inquiry-form :is(input,select,textarea):focus) .floating-whatsapp {
     visibility: hidden;
   }
-}
-@media (max-width: 24rem) {
-  .treatment-closing .actions .button { width: 100%; justify-content: center; }
 }
