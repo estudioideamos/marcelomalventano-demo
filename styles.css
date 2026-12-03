@@ -2037,6 +2037,53 @@ html { scroll-padding-top: 5rem; }
   }
 }
 @media (max-width: 44rem) {
+  main { --mobile-section-space: clamp(2rem,8vw,3.5rem); }
+  .inner-page .inner-head h1 { margin-inline: auto; text-wrap: balance; }
+  .career-editorial, .career-consult, .remote-guide, .atlas-grid {
+    padding-block: var(--mobile-section-space);
+  }
+  #tratamientos.section { padding-block: var(--mobile-section-space); }
+  .treatments { gap: .85rem; }
+  .treatments .card {
+    grid-template-columns: minmax(0,1fr);
+    min-height: 0;
+    border: 1px solid var(--line);
+    background: #faf9f1;
+  }
+  .treatments .card .card-media {
+    grid-area: 1 / 1;
+    aspect-ratio: 2.2;
+    min-height: 0;
+  }
+  .treatments .card > div {
+    grid-area: 2 / 1;
+    align-items: center;
+    padding: 1rem;
+    text-align: center;
+  }
+  .treatments .card .next { padding-block: .55rem .15rem; }
+  .catalog-copy { padding-inline: 1rem; }
+  .catalog-copy h2, .catalog-copy p { text-align: center; }
+  .catalog-link { justify-content: center; min-height: 2.75rem; }
+  .review-score { align-items: center; text-align: center; }
+  .review-footer { justify-content: center; }
+  .career-feature > h3, .career-specialty > h3 { text-wrap: balance; }
+  .remote-steps {
+    margin-bottom: 0;
+    border: 1px solid var(--line);
+    background: #edf0e6;
+  }
+  .remote-steps li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0,1fr);
+    gap: .35rem .65rem;
+  }
+  .remote-steps li::before { grid-row: span 2; margin: 0; line-height: 1.1; }
+  .remote-steps p { margin: 0; }
+  .holep-anatomy-heading { text-align: center; }
+  .holep-appointment { justify-content: center; text-align: center; }
+  .holep-appointment .text-link { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
+  .inner-contact .inquiry-aside > h3 { text-align: center; }
   .atlas-copy { text-align: center; }
   .atlas-copy h2, .atlas-readout, .atlas-studies { margin-inline: auto; }
   .atlas-controls {
