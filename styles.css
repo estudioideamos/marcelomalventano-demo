@@ -1892,6 +1892,7 @@ html { scroll-padding-top: 5rem; }
   }
   .hero .actions, .treatment-closing .actions {
     display: grid;
+    grid-template-columns: minmax(0,1fr);
     width: min(100%,23rem);
     gap: .5rem;
     margin-inline: auto;
@@ -1903,6 +1904,8 @@ html { scroll-padding-top: 5rem; }
   .holep-faq-intro { text-align: center; }
   .treatment-closing {
     display: grid;
+    grid-template-columns: minmax(0,1fr);
+    justify-content: stretch;
     justify-items: center;
     gap: 1.2rem;
     padding: clamp(1.6rem,7vw,2.75rem) clamp(1rem,6vw,2rem);
