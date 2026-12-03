@@ -1856,8 +1856,56 @@ html { scroll-padding-top: 5rem; }
   .form-submit .button { width: 100%; justify-content: center; }
   .treatment-closing .actions { width: 100%; }
   .treatment-closing .actions .text-link { min-height: 2.75rem; align-content: center; }
-  .footer-bottom { padding-inline-end: 3.75rem; }
-  .footer-credit { margin-inline: 0; }
+  .site-footer {
+    background: radial-gradient(ellipse at 100% 0,#283d2c,#181e1c 58%);
+  }
+  .site-footer .footer {
+    grid-template-columns: minmax(0,1fr);
+    gap: 1.25rem;
+    padding-block: clamp(1.75rem,7vw,2.75rem) max(1rem,env(safe-area-inset-bottom));
+  }
+  .site-footer .footer-name {
+    position: relative;
+    isolation: isolate;
+    justify-self: stretch;
+    font-size: clamp(2.65rem,10vw,4.4rem);
+  }
+  .site-footer .footer-name::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: clamp(4.5rem,21vw,7rem);
+    background: var(--lime);
+    mask: url("assets/favicon-malventano.png") right center / contain no-repeat;
+    opacity: .14;
+    pointer-events: none;
+  }
+  .site-footer .footer-links {
+    gap: 0;
+    padding-top: .8rem;
+    border-top: 1px solid #a8bb934d;
+  }
+  .site-footer .footer-links:has(a[href^="tel:"]) {
+    padding: .85rem 1rem .55rem;
+    border: 1px solid #a8bb934d;
+    background: #d9f49e0a;
+  }
+  .site-footer .footer-links .label { margin: 0; }
+  .site-footer .footer-links a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
+  }
+  .site-footer .footer-bottom {
+    gap: .4rem .65rem;
+    padding: .65rem 3.5rem 0 0;
+  }
+  .site-footer .social a { border: 1px solid #a8bb934d; }
+  .site-footer .footer-credit { margin-inline: 0; }
   .floating-whatsapp {
     width: 3rem;
     height: 3rem;
@@ -1870,5 +1918,4 @@ html { scroll-padding-top: 5rem; }
 }
 @media (max-width: 24rem) {
   .treatment-closing .actions .button { width: 100%; justify-content: center; }
-  .footer-bottom { gap: .4rem .85rem; }
 }
