@@ -1864,6 +1864,35 @@ html { scroll-padding-top: 5rem; }
 /* Mobile navigation and reading layout */
 @media (max-width: 48rem) {
   .wrap { width: calc(100% - 2 * clamp(1rem,4.5vw,2rem)); }
+  main h1, main h2 { text-wrap: balance; }
+  .hero .intro,
+  .inner-head .wrap,
+  .profile-editorial .profile-intro,
+  .online-copy,
+  .home-contact-intro,
+  .contact-form-heading,
+  .holep-explanation > div {
+    text-align: center;
+  }
+  .hero .intro, .treatment-cover .inner-heading { margin-inline: auto; }
+  .hero .intro .lead, .inner-head .lead, .profile-editorial .profile-intro .lead,
+  .online-copy > p:not(.label), .home-contact-intro > p:not(.label),
+  .contact-form-heading > p {
+    max-width: 36ch;
+    margin-inline: auto;
+    text-wrap: pretty;
+  }
+  .hero .actions { justify-content: center; }
+  :is(#tratamientos,.atlas-copy,.review-context,.remote-guide,.career-heading,
+    .career-consult,.treatment-highlights,.holep-faq-intro) h2 {
+    text-align: center;
+  }
+  .holep-faq-intro { text-align: center; }
+  .treatment-closing {
+    justify-content: center;
+    text-align: center;
+  }
+  .treatment-closing .actions { justify-content: center; }
   [data-nav-ready] .main-navigation {
     inset-inline: calc(-1 * clamp(1rem,4.5vw,2rem));
     padding-inline: clamp(1rem,4.5vw,2rem);
