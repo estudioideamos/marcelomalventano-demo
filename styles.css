@@ -1829,3 +1829,46 @@ html { scroll-padding-top: 5rem; }
     .holep-marquee.marquee-ready .marquee-group span::after, .holep-marquee.marquee-ready .marquee-copy, .holep-marquee .marquee-toggle:not([hidden]) { display: none; }
   }
 }
+
+/* Mobile navigation and reading layout */
+@media (max-width: 48rem) {
+  .wrap { width: calc(100% - 2 * clamp(1rem,4.5vw,2rem)); }
+  [data-nav-ready] .main-navigation {
+    inset-inline: calc(-1 * clamp(1rem,4.5vw,2rem));
+    padding-inline: clamp(1rem,4.5vw,2rem);
+    padding-bottom: max(1.15rem,env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+  }
+  .main-navigation > a:not(.nav-appointment), .nav-treatments > a,
+  [data-nav-ready] .treatment-toggle { min-height: 3rem; }
+  .treatment-links { gap: .5rem; }
+  .treatment-links a { grid-template-columns: clamp(3.6rem,14vw,4.75rem) minmax(0,1fr) auto; }
+  .inner-page .treatment-cover .wrap { padding-block-start: clamp(1.75rem,5vw,2.5rem); }
+  .treatment-cover .lead { max-width: 34ch; }
+  .treatment-cover-photo { aspect-ratio: 16/9; }
+  .treatment-cover-link, .holep-faq-intro .text-link { min-height: 2.75rem; align-content: center; }
+  .holep-faq summary { min-height: 3.2rem; }
+  .holep-stage-controls:not([hidden]) { gap: .35rem; }
+  .holep-stage-controls button { min-height: 3rem; overflow-wrap: anywhere; }
+  .form-field :is(input,select,textarea) { font-size: max(16px,1rem); }
+  .home-office-options .home-office-none span,
+  .inner-contact .contact-office .home-office-none span { min-height: 2.75rem; }
+  .form-submit .button { width: 100%; justify-content: center; }
+  .treatment-closing .actions { width: 100%; }
+  .treatment-closing .actions .text-link { min-height: 2.75rem; align-content: center; }
+  .footer-bottom { padding-inline-end: 3.75rem; }
+  .footer-credit { margin-inline: 0; }
+  .floating-whatsapp {
+    width: 3rem;
+    height: 3rem;
+    right: calc(.75rem + env(safe-area-inset-right));
+    bottom: calc(.75rem + env(safe-area-inset-bottom));
+  }
+  body:has(.inquiry-form :is(input,select,textarea):focus) .floating-whatsapp {
+    visibility: hidden;
+  }
+}
+@media (max-width: 24rem) {
+  .treatment-closing .actions .button { width: 100%; justify-content: center; }
+  .footer-bottom { gap: .4rem .85rem; }
+}
