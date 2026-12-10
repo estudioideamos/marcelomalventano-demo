@@ -2175,7 +2175,8 @@ html { scroll-padding-top: 5rem; }
 .patient-media :is(video,img) {
   display: block;
   width: 100%;
-  height: clamp(22rem,38vw,32rem);
+  height: auto;
+  aspect-ratio: 6 / 5;
 }
 .patient-media video { object-fit: contain; }
 .patient-media img { object-fit: cover; object-position: center 40%; }
