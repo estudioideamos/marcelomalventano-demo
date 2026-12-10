@@ -2148,20 +2148,58 @@ html { scroll-padding-top: 5rem; }
 .patient-media {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  align-items: end;
-  gap: clamp(1.25rem,4vw,3rem);
-  padding-block: clamp(2rem,5vw,4rem);
+  gap: clamp(1rem,3vw,2rem);
+  padding-block: clamp(2rem,5vw,4.5rem);
 }
-.patient-media h2 { margin-bottom: 1rem; }
+.patient-media h2 {
+  grid-column: 1/-1;
+  max-width: 22ch;
+  font-size: clamp(2.15rem,4.4vw,4.65rem);
+  text-wrap: balance;
+}
+.patient-media h2 em { color: #526648; }
+.patient-media figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin: 0;
+  overflow: hidden;
+  border-radius: .65rem;
+  background: #17231c;
+  color: var(--light);
+}
+.patient-media-player {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center,#344831,#17231c 75%);
+}
 .patient-media :is(video,img) {
   display: block;
   width: 100%;
-  height: clamp(20rem,46vw,34rem);
-  object-fit: contain;
-  background: #17231c;
+  height: clamp(22rem,38vw,32rem);
 }
-.patient-media figure { margin: 0; }
-.patient-media figcaption { padding-top: .65rem; }
+.patient-media video { object-fit: contain; }
+.patient-media img { object-fit: cover; object-position: center 40%; }
+.patient-media figcaption {
+  padding: .85rem 1rem;
+  border-top: 1px solid #b4c3a74d;
+}
 @media (max-width: 44rem) {
   .patient-media { grid-template-columns: minmax(0,1fr); text-align: center; }
+  .patient-media h2 { margin-inline: auto; }
+  .patient-media img { object-fit: contain; }
+}
+
+@media (min-width: 44.01rem) {
+  .hero .portrait img {
+    width: clamp(30rem,45vw,46rem);
+    margin-inline-start: auto;
+    object-position: center top;
+    mask-image: linear-gradient(to right,transparent,#000 24%);
+  }
+  .hero .portrait::after {
+    background: linear-gradient(0deg,#181e1c 0%,transparent 24%);
+  }
+}
+@media (max-width: 44rem) {
+  .hero .portrait img { object-position: center 23%; }
 }
