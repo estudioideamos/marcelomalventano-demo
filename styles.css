@@ -2204,3 +2204,36 @@ html { scroll-padding-top: 5rem; }
 @media (max-width: 44rem) {
   .hero .portrait img { object-position: center 23%; }
 }
+
+.remote-guide .remote-steps {
+  margin: clamp(1.25rem,3vw,2.5rem) 0 0;
+  gap: 1rem;
+  border: 0;
+  background: none;
+}
+.remote-guide .remote-steps li {
+  padding: clamp(1.15rem,2.5vw,2.25rem);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: linear-gradient(145deg,#faf9f1,#e9eee2);
+}
+.remote-guide .remote-steps li::before {
+  width: fit-content;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid currentColor;
+  font-variant-numeric: tabular-nums;
+}
+.remote-guide .remote-steps li:first-child {
+  color: var(--light);
+  border-color: #466046;
+  background: radial-gradient(ellipse at 100% 0,#3e5638,#18251d 72%);
+}
+.remote-guide .remote-steps li:first-child::before, .remote-start { color: var(--lime); }
+.remote-guide .remote-steps h3 { font-size: clamp(1.5rem,2.4vw,2.25rem); text-wrap: balance; }
+.remote-start { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .5rem; }
+@media (max-width: 48rem) {
+  .remote-guide .remote-steps li { display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: .45rem .8rem; }
+  .remote-guide .remote-steps li::before { grid-row: span 2; align-self: start; margin: 0; }
+  .remote-guide .remote-steps p { margin: 0; }
+  .remote-start { grid-column: 2; margin-top: 0; }
+}
