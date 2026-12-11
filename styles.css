@@ -785,16 +785,7 @@ html { scroll-padding-top: 5rem; }
 .access-icon svg {
   width: 2.13rem;
   height: 2.13rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
-.access-icon .icon-detail { stroke: #a8bd92; stroke-width: 1; }
-.access-icon .icon-shade { fill: #90ad6352; stroke: #a4bc85; }
-.access-icon .icon-light { fill: #d9edae; stroke: #e8f6c8; stroke-width: .65; }
-.access-icon .icon-engraving { stroke: #80955e; stroke-width: .85; }
 .access-grid a:hover .access-icon, .access-grid a:focus-visible .access-icon {
   background: radial-gradient(ellipse at 35% 10%,#9bb67250,#2a3b2d 73%);
   color: #f0ffd7;
@@ -1653,10 +1644,10 @@ html { scroll-padding-top: 5rem; }
   height: clamp(3.5rem,6vw,4.75rem);
   padding: .3rem;
   margin-bottom: .85rem;
-  border: 1px solid #697e5e;
-  border-radius: 1rem;
-  background: radial-gradient(ellipse at 75% 12%,#40573c,#18251d 76%);
-  box-shadow: inset 0 0 0 3px #ddefb910, 0 .4rem .85rem #17231c22;
+  border: 1px solid #809470;
+  border-radius: .82rem;
+  background: radial-gradient(ellipse at 22% 5%, #506747 0%, #2a402f 45%, #17251c 100%);
+  box-shadow: inset 0 0 0 2px #ddefb914, 0 .25rem .55rem #17231c24;
 }
 .treatment-highlights h3 { font-size: clamp(1.2rem,2.1vw,1.8rem); }
 .treatment-highlights p { margin-top: .35rem; line-height: 1.45; }
@@ -2246,23 +2237,18 @@ html { scroll-padding-top: 5rem; }
   border-radius: .65rem;
   background: linear-gradient(145deg,#faf9f1,#e9eee2);
 }
-.remote-guide .remote-steps li::before {
-  width: fit-content;
-  padding-bottom: .4rem;
-  border-bottom: 1px solid currentColor;
-  font-variant-numeric: tabular-nums;
-}
+.remote-guide .remote-steps li::before { content: none; }
 .remote-guide .remote-steps li:first-child {
   color: var(--light);
   border-color: #466046;
   background: radial-gradient(ellipse at 100% 0,#3e5638,#18251d 72%);
 }
-.remote-guide .remote-steps li:first-child::before, .remote-start { color: var(--lime); }
+.remote-start { color: var(--lime); }
 .remote-guide .remote-steps h3 { font-size: clamp(1.5rem,2.4vw,2.25rem); text-wrap: balance; }
 .remote-start { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; margin-top: .5rem; }
 @media (max-width: 48rem) {
-  .remote-guide .remote-steps li { display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: .45rem .8rem; }
-  .remote-guide .remote-steps li::before { grid-row: span 2; align-self: start; margin: 0; }
+  .remote-guide .remote-steps li { display: grid; grid-template-columns: 2.75rem minmax(0,1fr); gap: .45rem .8rem; }
+  .remote-guide .treatment-highlight-icon { grid-row: span 2; width: 2.75rem; height: 2.75rem; margin: 0; }
   .remote-guide .remote-steps p { margin: 0; }
   .remote-start { grid-column: 2; margin-top: 0; }
 }
