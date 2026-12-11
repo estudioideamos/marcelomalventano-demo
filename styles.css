@@ -460,7 +460,7 @@ footer { background: #e7e9db; }
 .top .brand img { width: clamp(11rem,19vw,16rem); height: auto; }
 .site-footer .footer-logo { display: inline-block; max-width: 24rem; align-self: center; }
 .site-footer .footer-logo img { width: 100%; height: auto; }
-.site-footer .social a { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .25rem; }
+.site-footer .social :is(a, .social-unlinked) { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .25rem; }
 .site-footer .social a:hover { background: #f5f2e714; }
 .site-footer .social img { width: 1.25rem; height: 1.25rem; object-fit: contain; }
 .site-footer .social img[src$="instagram.svg"] { filter: brightness(0) invert(1) sepia(.14); }
@@ -2056,7 +2056,7 @@ html { scroll-padding-top: 5rem; }
     gap: .4rem .65rem;
     padding: .65rem 3.5rem 0 0;
   }
-  .site-footer .social a { border: 1px solid #a8bb934d; }
+  .site-footer .social :is(a, .social-unlinked) { border: 1px solid #a8bb934d; }
   .site-footer .footer-credit { margin-inline: 0; }
   .floating-whatsapp {
     width: 3rem;
