@@ -13,6 +13,7 @@ if (form) {
   form.addEventListener("submit", () => {
     const name = field("patient-name");
     const email = field("patient-email");
+    const phone = form.querySelector("#patient-phone")?.value.trim();
     const request = field("request-type");
     const note = field("patient-message");
 
@@ -20,6 +21,7 @@ if (form) {
       `Hola, soy ${name}.`,
       `Motivo: ${request}`,
       email && `Correo electrónico: ${email}`,
+      phone && `Teléfono: ${phone}`,
       note,
     ].filter(Boolean).join("\n");
   });

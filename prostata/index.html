@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;family=Poppins:wght@600&amp;family=Roboto:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/lenis-1.3.28.css">
-  <link rel="stylesheet" href="../styles.css?v=video-integrado">
+  <link rel="stylesheet" href="../styles.css?v=contacto-sin-flechas">
   <script src="../patient-video.js" defer></script>
   <script src="../navigation.js?v=menu-pantalla-completa" defer></script>
   <script src="../assets/lenis-1.3.28.min.js" defer></script>
@@ -31,10 +31,10 @@
         <a href="../mi-carrera/index.html">Sobre mí</a>
         <div class="nav-treatments">
           <a href="../tratamientos/index.html" class="nav-section-current">Tratamientos</a>
-          <button class="treatment-toggle" type="button" aria-expanded="false" aria-controls="treatment-links" aria-label="Opciones de tratamientos"><svg class="arrow-icon arrow-down" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></button>
+          <button class="treatment-toggle" type="button" aria-expanded="false" aria-controls="treatment-links" aria-label="Opciones de tratamientos"><span class="disclosure-icon" aria-hidden="true"></span></button>
           <div class="treatment-links" id="treatment-links">
-            <a href="../prostata/index.html" aria-current="page"><img src="../assets/holep-anatomia-azul.jpg" width="72" height="52" alt=""><span>Cirugía láser de próstata<small>HoLEP</small></span><svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
-            <a href="../litiasis-renal/index.html"><img src="../assets/vias-urinarias-azul.jpg" width="72" height="52" alt=""><span>Litiasis renal<small>Cálculos urinarios</small></span><svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
+            <a href="../litiasis-renal/index.html"><img src="../assets/litiasis-ficha-editorial.jpg" width="1448" height="1086" alt=""><span>Litiasis renal<small>Cálculos urinarios</small></span></a>
+            <a href="../prostata/index.html" aria-current="page"><img src="../assets/holep-ficha-editorial.jpg" width="1448" height="1086" alt=""><span>Cirugía láser de próstata<small>HoLEP</small></span></a>
           </div>
         </div>
         <a href="../consulta-online/index.html">Consulta online</a>
@@ -51,7 +51,7 @@
           <p class="label">TRATAMIENTOS</p>
           <h1>Cirugía láser <em>de próstata</em></h1>
           <p class="lead">Evaluación y tratamiento de la hiperplasia prostática benigna con láser de holmio (HoLEP).</p>
-          <a class="treatment-cover-link" href="#guia-holep">Cómo funciona HoLEP <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
+          <a class="treatment-cover-link" href="#guia-holep">Cómo funciona HoLEP</a>
         </div>
       </div>
       <figure class="treatment-cover-photo"><img src="../assets/holep-portada-editorial-azul.jpg" width="1672" height="941" alt="Modelo didáctico en corte de la vejiga y la próstata sobre tela azul marino" fetchpriority="high"></figure>
@@ -62,7 +62,7 @@
           <h2 id="holep-guide-title">¿Por qué elegir la cirugía láser de próstata <em>HoLEP?</em></h2>
           <div>
           <p>La enucleación prostática con láser de holmio (HoLEP) es una opción quirúrgica para la hiperplasia prostática benigna (HPB). Las guías europeas y estadounidenses la incluyen entre las alternativas recomendadas. Su indicación depende de los síntomas, los estudios y las características de cada paciente.</p>
-          <p><a class="text-link" href="https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts/chapter/disease-management">Consultar la guía europea de urología <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#external"></use></svg></a></p>
+          <p><a class="text-link" href="https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts/chapter/disease-management">Consultar la guía europea de urología</a></p>
           </div>
         </div>
         <figure class="holep-anatomy" data-stage="before">
@@ -96,7 +96,7 @@
         </figure>
           <div class="holep-appointment">
             <p>En la consulta se evalúa si esta técnica está indicada para tu caso.</p>
-            <a class="text-link guide-appointment" href="../contacto/index.html#formulario">Pedí un turno <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
+            <a class="text-link guide-appointment" href="../contacto/index.html#formulario">Pedí un turno</a>
           </div>
       </section>
       <section class="wrap treatment-highlights" aria-labelledby="treatment-highlights-title">
@@ -121,7 +121,7 @@
           <h2 id="patient-media-title">¿Cómo funciona <em>tu próstata?</em></h2>
           <p>Con el ejemplo de una naranja, el video muestra dónde está la próstata y cómo su crecimiento puede dificultar el paso de la orina.</p>
           <button class="button light" type="button" data-play-patient-video aria-controls="patient-video" hidden>
-            <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#play"></use></svg>
+            <svg class="play-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#play"></use></svg>
             Reproducir video
           </button>
         </div>
@@ -131,31 +131,31 @@
     <section id="preguntas-holep" class="wrap holep-faq" aria-labelledby="holep-faq-title">
       <div class="holep-faq-intro">
         <h2 id="holep-faq-title">Preguntas <em>frecuentes</em></h2>
-        <a class="text-link" href="https://www.mayoclinic.org/tests-procedures/holmium-laser-prostate-surgery/about/pac-20384871">HoLEP en Mayo Clinic <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#external"></use></svg></a>
+        <a class="text-link" href="https://www.mayoclinic.org/tests-procedures/holmium-laser-prostate-surgery/about/pac-20384871">HoLEP en Mayo Clinic</a>
       </div>
       <div class="holep-faq-list">
         <details name="holep-faq" open>
-          <summary>¿Cómo se decide si esta técnica es para mí?<svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <summary>¿Cómo se decide si esta técnica es para mí?<span class="disclosure-icon" aria-hidden="true"></span></summary>
           <p>En la consulta se evalúan tus síntomas urinarios, cuánto afectan tu vida diaria, los tratamientos que ya probaste y los resultados de tus estudios. Con esa información, el urólogo te explica si HoLEP es una opción para tu caso.</p>
         </details>
         <details name="holep-faq">
-          <summary>¿Qué estudios llevo a la consulta?<svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <summary>¿Qué estudios llevo a la consulta?<span class="disclosure-icon" aria-hidden="true"></span></summary>
           <p>Si ya tenés análisis de sangre u orina, ecografías o informes urológicos previos, llevalos junto con la lista de medicamentos que tomás. En la consulta se define si hace falta completar la evaluación con otros estudios.</p>
         </details>
         <details name="holep-faq" id="alta-y-recuperacion">
-          <summary>¿Qué se conversa sobre la recuperación?<svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <summary>¿Qué se conversa sobre la recuperación?<span class="disclosure-icon" aria-hidden="true"></span></summary>
           <p>Si se indica la cirugía, podés preguntar cómo se planifica el alta, qué cuidados vas a necesitar en casa y cuándo podrías retomar tus actividades. Los tiempos se conversan según tu caso.</p>
         </details>
         <details name="holep-faq">
-          <summary>¿Qué ventajas ofrece el HoLEP frente a otras técnicas quirúrgicas? <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <summary>¿Qué ventajas ofrece el HoLEP frente a otras técnicas quirúrgicas?<span class="disclosure-icon" aria-hidden="true"></span></summary>
           <p>El HoLEP se realiza por vía endoscópica, sin incisiones externas, y puede utilizarse en próstatas de distintos tamaños. Frente a la resección transuretral convencional, suele asociarse con menos sangrado y menor tiempo de internación y de uso de sonda.</p>
         </details>
         <details name="holep-faq">
-          <summary>¿Los resultados del HoLEP son duraderos? <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <summary>¿Los resultados del HoLEP son duraderos?<span class="disclosure-icon" aria-hidden="true"></span></summary>
           <p>La mejoría de los síntomas y del flujo urinario puede mantenerse durante años. La necesidad de una nueva intervención a largo plazo suele ser baja y depende de la evolución de cada paciente.</p>
         </details>
         <details name="holep-faq">
-          <summary>¿Debo seguir tomando medicación para la próstata después de la cirugía? <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></summary>
+          <summary>¿Debo seguir tomando medicación para la próstata después de la cirugía?<span class="disclosure-icon" aria-hidden="true"></span></summary>
           <p>Si tomás medicación para la hiperplasia prostática benigna, el urólogo evaluará en los controles si corresponde mantenerla, ajustarla o suspenderla.</p>
         </details>
       </div>
@@ -163,8 +163,8 @@
     <aside class="treatment-closing" aria-labelledby="treatment-closing-title">
       <h2 id="treatment-closing-title">¿HoLEP es una opción para vos?</h2>
       <div class="actions">
-        <a class="button light" href="../contacto/index.html#formulario">Pedí un turno <svg class="arrow-icon mobile-cta-arrow" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
-        <a class="text-link" href="../tratamientos/index.html">Ver otros tratamientos <svg class="arrow-icon" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
+        <a class="button light" href="../contacto/index.html#formulario">Pedí un turno</a>
+        <a class="text-link" href="../tratamientos/index.html">Ver otros tratamientos</a>
       </div>
     </aside>
   </main>
@@ -173,9 +173,9 @@
       <a class="footer-name" href="../index.html">Dr. Marcelo<br><em>Malventano</em></a>
       <nav class="footer-links footer-navigation" aria-label="Atención">
         <p class="label">ATENCIÓN</p>
-        <a href="../tratamientos/index.html">Tratamientos <svg class="arrow-icon footer-arrow" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
-        <a href="../consulta-online/index.html">Consulta online <svg class="arrow-icon footer-arrow" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
-        <a href="../contacto/index.html">Consultorios <svg class="arrow-icon footer-arrow" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#right"></use></svg></a>
+        <a href="../tratamientos/index.html">Tratamientos</a>
+        <a href="../consulta-online/index.html">Consulta online</a>
+        <a href="../contacto/index.html">Consultorios</a>
       </nav>
       <div class="footer-links">
         <p class="label">CONTACTO</p>

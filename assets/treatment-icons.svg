@@ -148,4 +148,34 @@
       <circle cx="32" cy="32" r="24" stroke="#93aec2"/><circle cx="32" cy="32" r="20" stroke="#93aec2" stroke-opacity=".6"/><path d="m32 16 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#587890" fill-opacity=".33"/><path d="m32 22 2 8 8 1-6 5" stroke="#93aec2"/>
     </g>
   </symbol>
+  <symbol id="contact-pin" viewBox="0 0 64 64">
+    <g fill="none" stroke="#c6e4fb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 49S15 35 15 24a17 17 0 0 1 34 0c0 11-17 25-17 25Z" fill="#5888ae" fill-opacity=".42"/>
+      <circle cx="32" cy="24" r="6" stroke="#a6daff"/>
+      <path d="M18 45c-5 2-7 4-7 6 0 4 9 7 21 7s21-3 21-7c0-2-2-4-7-6" stroke="#7baacb"/>
+      <path d="M21 23a11 11 0 0 1 5-8" stroke="#fff" stroke-opacity=".65"/>
+    </g>
+  </symbol>
+  <symbol id="contact-phone" viewBox="0 0 64 64">
+    <g fill="none" stroke="#c6e4fb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 13c-6 6-4 18 8 30s24 14 30 8l4-5-11-10-7 5c-5-2-12-9-14-14l5-7-10-11Z" fill="#5888ae" fill-opacity=".42"/>
+      <path d="m15 15 7 7m20 20 8 7" stroke="#7baacb"/>
+      <path d="M38 9a18 18 0 0 1 17 17m-17-9a10 10 0 0 1 9 9" stroke="#a6daff"/>
+    </g>
+  </symbol>
+  <symbol id="contact-envelope" viewBox="0 0 64 64">
+    <g fill="none" stroke="#c6e4fb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="17" width="48" height="34" rx="6" fill="#5888ae" fill-opacity=".42"/>
+      <path d="m11 21 17 15a6 6 0 0 0 8 0l17-15"/>
+      <path d="m12 46 11-10m29 10-11-10" stroke="#7baacb"/>
+      <path d="M17 10h16m5 0h5" stroke="#a6daff"/>
+    </g>
+  </symbol>
+  <symbol id="contact-chat" viewBox="0 0 64 64">
+    <g fill="none" stroke="#c6e4fb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M53 32a21 21 0 0 1-28 20l-14 4 4-13a21 21 0 1 1 38-11Z" fill="#5888ae" fill-opacity=".42"/>
+      <path d="M23 22c-3 3-2 8 4 14s11 7 14 4l2-3-6-5-3 3c-3-1-6-4-7-7l3-3-5-5Z" fill="#a6daff" fill-opacity=".5"/>
+      <path d="M11 21a24 24 0 0 1 8-9m30 35 4-5" stroke="#7baacb"/>
+    </g>
+  </symbol>
 </svg>
