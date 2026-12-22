@@ -2289,18 +2289,41 @@ html { scroll-padding-top: 5rem; }
 .label { font-family: "Oswald", var(--sans); }
 .button, .nav-appointment,
 :is(.hero .actions, .treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button {
+  min-height: 3.25rem;
+  padding-inline: clamp(1.25rem, 2.35vw, 2rem);
   border-radius: 100px;
   font-family: "Poppins", Arial, sans-serif;
+  font-size: .6875rem;
   font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .0625rem;
+  text-transform: uppercase;
+  text-align: center;
 }
-.hero .button:not(.outline), .button.light, .nav-appointment,
-:is(.hero .actions, .treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button.light {
-  border-color: #00bde2;
-  background: #00bde2;
-  color: #071c30;
+.hero .actions .button:not(.outline),
+:is(.treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) :is(.button.light, .button:not(.outline)),
+.button.light {
+  border: 1px solid #32c9e7;
+  background: linear-gradient(115deg, #0875a3, #07527e 52%, #10375b);
+  color: #fff;
+  box-shadow: 0 .45rem 1.15rem #07527e38;
 }
-.hero .button:not(.outline):hover, .button.light:hover, .nav-appointment:hover {
-  background: #00d2e9;
+.hero .actions .button.outline, .top .nav-appointment {
+  border: 2px solid #20c2e0;
+  background: #071c3066;
+  color: #fff;
+  box-shadow: none;
+}
+.hero .actions .button:not(.outline):is(:hover, :focus-visible),
+:is(.treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) :is(.button.light, .button:not(.outline)):is(:hover, :focus-visible),
+.button.light:is(:hover, :focus-visible) {
+  background: linear-gradient(115deg, #08729e, #096791 52%, #174b72);
+  color: #fff;
+}
+.hero .actions .button.outline:is(:hover, :focus-visible),
+.top .nav-appointment:is(:hover, :focus-visible) {
+  background: #0d3854;
+  color: #fff;
 }
 .inner-contact .inquiry-form {
   grid-template-columns: minmax(0, 1fr);
