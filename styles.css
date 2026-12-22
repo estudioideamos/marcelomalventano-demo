@@ -432,17 +432,6 @@ footer { background: #dbe4eb; }
 .home-form-heading { padding-bottom: .9rem; border-bottom: 1px solid #afc7d838; }
 .home-form-heading h3 { font-size: clamp(2rem,3.5vw,3.3rem); }
 .home-contact .home-form-heading p { color: #cbd6dd; margin-top: .4rem; }
-.home-office-picker { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
-.home-office-picker legend { padding: 0; margin-bottom: .4rem; font-weight: 700; }
-.home-office-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; }
-.home-office-options label { display: grid; position: relative; cursor: pointer; }
-.home-office-options input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: inherit; }
-.home-office-options span { display: grid; place-items: center; min-height: 2.75rem; padding: .25rem .15rem; border: 1px solid #5e6a73; color: var(--light); font-size: clamp(.8rem,1.3vw,.95rem); text-align: center; }
-.home-office-options label:not(.home-office-none) input:checked + span { background: var(--lime); color: #1e282f; border-color: var(--lime); font-weight: 700; }
-.home-office-options input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 2px; }
-.home-office-options .home-office-none { grid-column: 1/-1; justify-self: start; }
-.home-office-none span { border: 0; color: #cbd6dd; min-height: 2rem; padding-inline: .3rem; }
-.home-office-none input:checked + span { text-decoration: underline; text-underline-offset: .25em; }
 .home-contact .form-field :is(input,select,textarea) {
   background-color: #141b25;
   border-color: #5e6a73;
@@ -1781,10 +1770,6 @@ html { scroll-padding-top: 5rem; }
   box-shadow: none;
 }
 .inner-contact .inquiry-form > .form-field:not(.wide) { grid-column: span 3; }
-.inner-contact .inquiry-form > .form-field.contact-reason { grid-column: span 2; }
-.inner-contact .contact-office { grid-column: span 4; }
-.inner-contact .contact-office .home-office-options span { min-height: 3.15rem; }
-.inner-contact .contact-office .home-office-none span { min-height: 2rem; }
 .inner-contact .form-submit { padding-top: .75rem; border-top: 1px solid #afc7d838; }
 .inner-contact .form-field :is(input,select,textarea) { background-color: #141b25; color: var(--light); border-color: #6d7a83; }
 .inner-contact .form-field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 9 7 7 7-7' fill='none' stroke='%2300d2e9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
@@ -1798,7 +1783,6 @@ html { scroll-padding-top: 5rem; }
 .inner-contact .locations article { scroll-margin-top: 7rem; }
 @media (max-width: 52rem) {
   .inner-contact .inquiry-form { grid-template-columns: minmax(0,1fr); }
-  .inner-contact .inquiry-form > :is(.form-field:not(.wide),.contact-office) { grid-column: 1/-1; }
 }
 @media (max-width: 48rem) {
   .inner-cover, .catalog-grid { grid-template-columns: minmax(0,1fr); }
@@ -1835,7 +1819,6 @@ html { scroll-padding-top: 5rem; }
 .button:is(:hover,:focus-visible) .arrow-icon { translate: 2px 0; }
 .inquiry-form .form-field { transition: color .2s ease; }
 .inner-contact .form-field:focus-within label, .home-contact .form-field:focus-within label { color: var(--lime); }
-.home-office-options label:not(.home-office-none) input:hover:not(:checked) + span { border-color: var(--lime); background: #00d2e914; }
 .floating-whatsapp { transition: translate .2s ease, box-shadow .2s ease, background-color .2s ease; }
 .floating-whatsapp:is(:hover,:focus-visible) { translate: 0 -3px; }
 @media (hover: hover) and (pointer: fine) {
@@ -2014,8 +1997,6 @@ html { scroll-padding-top: 5rem; }
   .holep-stage-controls:not([hidden]) { gap: .35rem; }
   .holep-stage-controls button { min-height: 3rem; overflow-wrap: anywhere; }
   .form-field :is(input,select,textarea) { font-size: max(16px,1rem); }
-  .home-office-options .home-office-none span,
-  .inner-contact .contact-office .home-office-none span { min-height: 2.75rem; }
   .form-submit .button { width: 100%; justify-content: center; }
   .treatment-closing .actions .text-link {
     display: inline-flex;
