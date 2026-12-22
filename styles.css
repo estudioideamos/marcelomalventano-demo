@@ -393,23 +393,43 @@ footer { background: #dbe4eb; }
 .form-field :is(input, select, textarea):focus-visible { outline-color: #405c71; outline-offset: 2px; }
 .form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
 .form-submit .button { cursor: pointer; font-family: var(--sans); }
-.home-contact {
-  grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
-  grid-template-areas: "intro form" "locations form";
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  align-content: start;
-  row-gap: 1.5rem;
+.home-contact-section {
+  background: linear-gradient(145deg, var(--blue-wash), #e3eef7);
+  border-top: 1px solid var(--line);
   scroll-margin-top: 6rem;
 }
-.home-contact-intro { grid-area: intro; align-self: start; padding-top: clamp(1.1rem,3.3vw,2.4rem); }
+.home-contact {
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  grid-template-areas: "intro intro" "locations form";
+  align-items: stretch;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  padding-block: var(--section-space);
+}
+.home-contact-intro { grid-area: intro; padding-bottom: .35rem; }
 .home-contact-intro h2 em { color: #00647b; }
-.home-contact .locations { grid-area: locations; }
-.home-contact .home-contact-kicker { margin: 0 0 .65rem; color: #00647b; }
-.home-office-list { border: 1px solid var(--line); background: linear-gradient(110deg,#dfe7ed,#eff5f9); }
-.home-contact .home-office-list article { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; border: 0; padding: .72rem clamp(.8rem,1.4vw,1.3rem); scroll-margin-top: 7rem; }
+.home-contact .locations {
+  grid-area: locations;
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  background: #f9fcff;
+}
+.home-contact .home-locations-title { margin-bottom: 1rem; font-size: clamp(1.4rem, 2.25vw, 2rem); }
+.home-office-list { border-block: 1px solid var(--line); }
+.home-contact .home-office-list article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .25rem .75rem;
+  border: 0;
+  padding: .8rem 0;
+  scroll-margin-top: 7rem;
+}
 .home-contact .home-office-list article + article { border-top: 1px solid var(--line); }
-.home-contact .locations h3 { font-size: clamp(1.65rem,2.7vw,2.65rem); }
+.home-contact .home-office-list h4 { margin: 0; font-size: 1.12rem; }
+.home-office-list .treatment-highlight-icon { width: 2.6rem; height: 2.6rem; margin: 0; }
+.home-office-list article .text-link { grid-column: 2; justify-self: start; min-height: 1.9rem; }
 .home-contact .locations p { margin-top: .2rem; }
 .home-office-list .text-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; font-size: .86rem; color: #34434d; }
 .home-contact-links { display: grid; margin-top: .85rem; }
@@ -418,23 +438,24 @@ footer { background: #dbe4eb; }
 .home-contact-links a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
 .home-contact-links span { color: #00647b; }
 .home-contact-links strong { overflow-wrap: anywhere; }
-.home-contact-panel { grid-area: form; min-width: 0; }
+.home-contact-panel { grid-area: form; min-width: 0; display: grid; }
 .home-contact .inquiry-form {
   grid-template-columns: repeat(2,minmax(0,1fr));
   color-scheme: dark;
   color: var(--light);
-  gap: 1rem;
+  gap: 1.15rem;
   background: radial-gradient(ellipse at top right, var(--navy-raised), transparent 64%), var(--dark);
   border-color: #4a5963;
-  box-shadow: 0 1rem 2.5rem #19212d24;
+  box-shadow: 0 .7rem 1.7rem #071c301a;
 }
 .home-contact .inquiry-form > .wide { grid-column: 1/-1; }
 .home-form-heading { padding-bottom: .9rem; border-bottom: 1px solid #afc7d838; }
-.home-form-heading h3 { font-size: clamp(2rem,3.5vw,3.3rem); }
+.home-form-heading h3 { font-size: clamp(1.55rem, 2.65vw, 2.4rem); }
 .home-contact .home-form-heading p { color: #cbd6dd; margin-top: .4rem; }
 .home-contact .form-field :is(input,select,textarea) {
-  background-color: #141b25;
-  border-color: #5e6a73;
+  background-color: #071c307d;
+  border-color: #6f9ab67d;
+  border-radius: .45rem;
   color: var(--light);
 }
 .home-contact .form-field select {
@@ -2401,14 +2422,11 @@ main h2:is(#atlas-title, #patient-media-title),
   background: #f7fbff;
 }
 .treatments .card .card-media, .catalog-photo {
-  background: radial-gradient(ellipse at center, var(--navy-raised), var(--dark) 82%);
+  background: var(--dark);
 }
 .treatments .card .card-media img, .catalog-photo img {
-  padding: .7rem;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
-  mix-blend-mode: lighten;
-  mask-image: radial-gradient(ellipse 86% 87% at center, #000 58%, transparent 100%);
 }
 .catalog-copy, #tratamientos .treatments .card > div { padding: clamp(1.15rem, 2.25vw, 1.85rem); }
 .catalog-copy { gap: .75rem; }
@@ -2447,7 +2465,7 @@ main h2:is(#atlas-title, #patient-media-title),
   .treatment-cover-photo { margin-top: .65rem; }
   .catalog-copy, #tratamientos .treatments .card > div { padding: 1.15rem 1rem 1.25rem; }
   .catalog-card { grid-template-columns: minmax(0, 1fr); }
-  .catalog-photo, .treatments .card .card-media { aspect-ratio: 2; }
+  .catalog-photo, .treatments .card .card-media { aspect-ratio: 1.5; }
   .treatment-closing { gap: 1.2rem; }
   .treatment-closing h2 { max-width: 24ch; }
   .site-footer .footer-navigation, .site-footer .footer-links:has(a[href^="tel:"]) { border-radius: .65rem; }
