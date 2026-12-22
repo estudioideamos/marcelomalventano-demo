@@ -552,6 +552,8 @@ html { scroll-padding-top: 5rem; }
   text-decoration: none;
 }
 .main-navigation a:hover, .main-navigation a[aria-current="page"], .nav-section-current { color: var(--lime); }
+.main-navigation > a:not(.nav-appointment):is(:hover, [aria-current="page"]),
+.nav-treatments > a:is(:hover, [aria-current="page"], .nav-section-current) { text-decoration: none; }
 .main-navigation > a:not(.nav-appointment)::after, .nav-treatments > a::after {
   content: "";
   position: absolute;
@@ -879,7 +881,7 @@ html { scroll-padding-top: 5rem; }
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: url("assets/vias-urinarias.jpg") center / 100% 100% no-repeat;
+  background: url("assets/vias-urinarias-azul.jpg") center / 100% 100% no-repeat;
   filter: brightness(1.09) saturate(1.03);
   mask-image: radial-gradient(ellipse 18% 24% at 29% 18%, black 46%, transparent 100%),
               radial-gradient(ellipse 18% 24% at 70% 18%, black 46%, transparent 100%);
@@ -1302,7 +1304,7 @@ html { scroll-padding-top: 5rem; }
 .inner-page .treatment-cover {
   position: relative;
   isolation: isolate;
-  background: radial-gradient(ellipse at 78% 38%,#29343b,#171f2b 70%);
+  background: radial-gradient(ellipse at 80% 48%, var(--navy-raised), var(--dark) 72%);
 }
 .inner-page .treatment-cover .wrap { display: grid; align-items: center; min-height: clamp(24rem,37vw,34rem); }
 .treatment-cover .inner-heading { position: relative; z-index: 1; max-width: min(51%,39rem); }
@@ -1341,9 +1343,9 @@ html { scroll-padding-top: 5rem; }
   color: var(--light);
   background: radial-gradient(ellipse at top right, var(--navy-raised), var(--dark) 82%);
 }
-.holep-anatomy-viewport { display: grid; place-items: center; overflow: hidden; background: #131922; }
+.holep-anatomy-viewport { display: grid; place-items: center; overflow: hidden; background: var(--dark); }
 .holep-anatomy-scene { width: 100%; }
-.renal-viewer .holep-anatomy-viewport { background: radial-gradient(ellipse at center,#18202c,#0f141b 82%); }
+.renal-viewer .holep-anatomy-viewport { background: var(--dark); }
 .renal-viewer .holep-anatomy-scene { width: min(100%,24rem); }
 .renal-viewer .holep-anatomy-scene img { mask-image: linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent); }
 .renal-location { position: absolute; inset: var(--y) auto auto var(--x); width: .7rem; height: .7rem; border: 1px solid #cbedff; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .38rem #00d2e945,0 0 1.2rem #00d2e9; transform: translate(-50%,-50%); opacity: 0; transition: opacity .35s ease; }
@@ -2356,11 +2358,14 @@ html { scroll-padding-top: 5rem; }
 .patient-media { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
 .patient-media video { aspect-ratio: 16 / 10; }
 :is(.inner-laser, .inner-renal) .treatment-cover-photo img {
+  width: auto;
+  max-width: 100%;
+  margin-inline-start: auto;
   object-fit: contain;
-  object-position: right center;
+  mask-image: radial-gradient(ellipse 74% 84% at center, #000 52%, transparent 98%);
 }
 @media (max-width: 48rem) {
-  :is(.inner-laser, .inner-renal) .treatment-cover-photo img { object-position: center; }
+  :is(.inner-laser, .inner-renal) .treatment-cover-photo img { margin-inline: auto; }
 }
 
 /* Shared scale for page headings, section spacing and surfaces */
@@ -2416,8 +2421,8 @@ main h2:is(#atlas-title, #patient-media-title),
   background: #f7fbff;
 }
 .catalog-photo img { height: clamp(10.5rem, 17vw, 15rem); }
-:is(.card-media, .catalog-photo) img[src$="vias-urinarias.jpg"] { object-position: center 12%; }
-:is(.card-media, .catalog-photo) img[src$="holep-anatomia-3d.jpg"] { object-position: center 79%; }
+:is(.card-media, .catalog-photo) img[src$="vias-urinarias-azul.jpg"] { object-position: center 12%; }
+:is(.card-media, .catalog-photo) img[src$="holep-anatomia-azul.jpg"] { object-position: center 79%; }
 .catalog-copy, #tratamientos .treatments .card > div { padding: clamp(1.15rem, 2.25vw, 1.85rem); }
 .catalog-copy { gap: .75rem; }
 .catalog-link { padding-top: .85rem; }
