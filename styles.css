@@ -2227,6 +2227,8 @@ html { scroll-padding-top: 5rem; }
   .home-contact-links span, .home-contact-links strong { grid-column: 1; }
   .home-contact-links span { font-size: .8rem; }
   .home-contact-links .arrow-icon { grid-area: 1 / 2 / span 2; }
+  .home-contact .home-contact-links a[href^="tel:"] strong { grid-column: 1 / -1; }
+  .home-contact .home-contact-links a[href^="tel:"] .arrow-icon { grid-area: 1 / 2; }
   .atlas-copy { text-align: center; }
   .atlas-copy h2, .atlas-readout, .atlas-studies { margin-inline: auto; }
   .atlas-controls {
