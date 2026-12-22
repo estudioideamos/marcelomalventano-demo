@@ -111,10 +111,8 @@
   </symbol>
 
   <symbol id="contact-chat" viewBox="0 0 64 64">
-    <path d="M13 51a27 27 0 1 1 36 3c-7 5-16 5-23 3L7 61Z" fill="url(#glass)" stroke="#82c8ef" stroke-width="1.45"/>
-    <path d="M50 16a24 24 0 0 1 6 21M19 12a24 24 0 0 1 15-4" fill="none" stroke="#66e4ff" stroke-width="1.45" stroke-linecap="round"/>
-    <svg x="12" y="11" width="41" height="41" viewBox="0 0 360 362">
-      <use href="#whatsapp-mark" fill="#c5f6ff"/>
+    <svg x="8" y="8" width="48" height="48" viewBox="0 0 360 362">
+      <use href="#whatsapp-mark" fill="#c5edff"/>
     </svg>
   </symbol>
 
