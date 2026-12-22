@@ -2367,6 +2367,24 @@ html { scroll-padding-top: 5rem; }
 @media (max-width: 48rem) {
   :is(.inner-laser, .inner-renal) .treatment-cover-photo img { margin-inline: auto; }
 }
+.inner-renal .treatment-cover-photo {
+  inset-inline-start: 0;
+  mix-blend-mode: normal;
+  mask-image: linear-gradient(90deg, transparent 34%, #000 67%);
+}
+.inner-renal .treatment-cover-photo img { mask-image: none; }
+@media (max-width: 48rem) {
+  .inner-renal .treatment-cover-photo {
+    inset: auto;
+    aspect-ratio: 4 / 3;
+    mask-image: linear-gradient(180deg, transparent, #000 19%);
+  }
+  .inner-renal .treatment-cover-photo img {
+    width: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+}
 
 /* Shared scale for page headings, section spacing and surfaces */
 :root {
