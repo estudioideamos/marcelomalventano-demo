@@ -2290,8 +2290,8 @@ html { scroll-padding-top: 5rem; }
 .button, .nav-appointment,
 :is(.hero .actions, .treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button {
   border-radius: 100px;
-  font-family: "Montserrat", var(--sans);
-  font-weight: 700;
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 600;
 }
 .hero .button:not(.outline), .button.light, .nav-appointment,
 :is(.hero .actions, .treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button.light {
