@@ -4,6 +4,12 @@
   --ink: #262626;
   --muted: #435467;
   --dark: #071c30;
+  --navy-surface: #0c253b;
+  --navy-raised: #143650;
+  --blue-highlight: #235476;
+  --blue-soft: #a6daff;
+  --blue-wash: #edf6fc;
+  --blue-rule: #6f9ab64d;
   --light: #ffffff;
   --lime: #00d2e9;
   --line: #d4e1e9;
@@ -65,7 +71,7 @@ h2 em { color: #475a68; }
 .portrait img { height: 100%; object-fit: cover; object-position: center top; filter: grayscale(1) contrast(.9); }
 .portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#263246a0,transparent 54%), #4b6d8630; pointer-events: none; }
 .access-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #556069; }
-.access a { padding: 1.2rem 1.35rem; border-inline-start: 1px solid #556069; text-decoration: none; }
+.access a { padding: 1.2rem 1.35rem; border-inline-start: 1px solid var(--blue-rule); text-decoration: none; }
 .access a:first-child { padding-inline-start: 0; border: 0; }
 .access a:hover strong { text-decoration: underline; }
 .access small { margin-bottom: .15rem; }
@@ -242,10 +248,10 @@ nav a[aria-current="page"] { color: var(--lime); text-decoration: underline; }
 .point-bladder { --x: 50%; --y: 80%; }
 .online { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(23rem,32vw,29rem); }
 .online-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
-.online::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg,#131922f7 0%,#131922e8 29%,#1319229c 49%,#1319221f 74%,#1319220a 100%), linear-gradient(0deg,#13192270,transparent 46%); }
+.online::after { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(90deg,#071c30f7 0%,#071c30e8 29%,#071c309c 49%,#071c301f 74%,#071c300a 100%), linear-gradient(0deg,#071c3070,transparent 46%); }
 .online-copy { max-width: 34rem; }
 .online h2 { text-wrap: balance; }
-.online h2 em { color: var(--lime); }
+.online h2 em { color: var(--blue-soft); }
 .online-copy p:not(.label) { max-width: 35ch; }
 .online-copy .button { margin-top: 1.35rem; gap: .75rem; }
 .page-head { background-image: radial-gradient(ellipse at 80% 5%,#437aa227,transparent 58%); }
@@ -259,7 +265,7 @@ nav a[aria-current="page"] { color: var(--lime); text-decoration: underline; }
   .access a { grid-template-columns: 1fr; gap: .1rem; }
   .online { min-height: 25rem; align-content: end; }
   .online-photo { object-position: 66% center; }
-  .online::after { background: linear-gradient(0deg,#131922fa 3%,#131922e8 30%,#13192270 68%,#1319221a); }
+  .online::after { background: linear-gradient(0deg,#071c30fa 3%,#071c30e8 30%,#071c3070 68%,#071c301a); }
 }
 
 .footer { display: grid; grid-template-columns: 1.3fr .85fr .65fr; gap: clamp(1rem,4vw,4rem); align-items: start; padding-block: 2.65rem; }
@@ -292,7 +298,7 @@ footer { background: #dbe4eb; }
 }
 .hero .portrait img { object-position: 70% top; filter: contrast(.96); }
 .hero .portrait::after { background: linear-gradient(90deg,#071c30 1%,#071c30e0 12%,#071c3016 50%,transparent), linear-gradient(0deg,#071c30e6 0%,transparent 20%), #466b8613; }
-.access-grid { border-top-color: #8c9fad5e; }
+.access-grid { border-top-color: var(--blue-rule); }
 .access a:first-child { border-inline-start: 0; }
 .site-footer { color: var(--light); background: #071c30; border-top: 0; }
 .site-footer .footer {
@@ -403,7 +409,7 @@ footer { background: #dbe4eb; }
   color-scheme: dark;
   color: var(--light);
   gap: 1rem;
-  background: radial-gradient(ellipse at top right,#314159,transparent 64%), #19212d;
+  background: radial-gradient(ellipse at top right, var(--navy-raised), transparent 64%), var(--dark);
   border-color: #4a5963;
   box-shadow: 0 1rem 2.5rem #19212d24;
 }
@@ -497,8 +503,8 @@ html { scroll-padding-top: 5rem; }
   position: sticky;
   z-index: 10;
   top: 0;
-  background: #161d28f4;
-  border-bottom: 1px solid #b8cede40;
+  background: #0c253bf5;
+  border-bottom: 1px solid var(--blue-rule);
   backdrop-filter: blur(16px);
 }
 .header .top {
@@ -572,7 +578,7 @@ html { scroll-padding-top: 5rem; }
   grid-template-columns: repeat(2,minmax(0,1fr));
   border: 1px solid #7f9db375;
   border-radius: 0 0 .75rem .75rem;
-  background: radial-gradient(ellipse at top right,#2f3f4b,#19212d 78%);
+  background: radial-gradient(ellipse at top right, var(--navy-raised), var(--dark) 85%);
   box-shadow: 0 1.2rem 2.5rem #0c0f1588;
 }
 .treatment-toggle[aria-expanded=true] + .treatment-links { display: grid; }
@@ -637,7 +643,7 @@ html { scroll-padding-top: 5rem; }
 #tratamientos.section {
   padding-block: clamp(2.15rem,4vw,3.6rem) clamp(2.8rem,5vw,4.6rem);
   background-color: var(--paper);
-  background-image: url("assets/papel-mate.png"), linear-gradient(179deg, #ffffff 25%, #e6edf2 64%, #dde6ed 100%);
+  background-image: url("assets/papel-mate.png"), linear-gradient(179deg, var(--paper) 22%, var(--blue-wash) 73%, #e3eff9 100%);
 }
 #tratamientos h2 { font-size: clamp(2.9rem,5.7vw,6rem); }
 .treatments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.7rem,2vw,1.4rem); margin-top: clamp(1.15rem,2.5vw,2rem); border: 0; }
@@ -662,7 +668,7 @@ html { scroll-padding-top: 5rem; }
 
 @media (max-width: 58rem) {
   html:has(.menu-toggle[aria-expanded="true"]) { overflow: hidden; }
-  .header:has(.menu-toggle[aria-expanded="true"]) { background: #19212d; }
+  .header:has(.menu-toggle[aria-expanded="true"]) { background: var(--navy-surface); }
   .header .top { grid-template-columns: 1fr auto; min-height: 4.35rem; }
   .top .nav-appointment-desktop { display: none; }
   .top .nav-appointment-mobile { display: inline-flex; justify-self: stretch; width: 100%; margin-top: .65rem; }
@@ -674,7 +680,7 @@ html { scroll-padding-top: 5rem; }
     padding: .35rem .65rem;
     border: 1px solid #808f9993;
     border-radius: .22rem;
-    background: #242f41;
+    background: var(--navy-raised);
     color: var(--light);
     font: 600 .89rem var(--sans);
     cursor: pointer;
@@ -696,8 +702,8 @@ html { scroll-padding-top: 5rem; }
     align-items: stretch;
     padding: clamp(1.1rem,5vh,3.5rem) 1rem max(1.25rem,env(safe-area-inset-bottom));
     background:
-      radial-gradient(ellipse at 100% 0,#31424e,transparent 65%),
-      #19212d;
+      radial-gradient(ellipse at 100% 0, var(--navy-raised), transparent 65%),
+      var(--dark);
   }
   [data-nav-ready] .menu-toggle[aria-expanded=false] + .main-navigation { display: none; }
   [data-nav-ready] .main-navigation > a:not(.nav-appointment),
@@ -759,9 +765,9 @@ html { scroll-padding-top: 5rem; }
 }
 .hero .intro .label { display: flex; align-items: center; gap: .7rem; }
 .hero .intro .label::before { content: ""; display: block; width: clamp(1rem,2.4vw,2rem); height: 1px; background: currentColor; }
-.hero .intro h1 em { color: #a6daff; }
+.hero .intro h1 em { color: var(--blue-soft); }
 .hero .portrait img { filter: contrast(1.045) brightness(1.02); }
-.access { background: #1b2432; }
+.access { background: linear-gradient(180deg, var(--dark), var(--navy-surface)); }
 .access-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .access-grid > a {
   grid-template-columns: 3.15rem minmax(0,1fr);
@@ -777,7 +783,7 @@ html { scroll-padding-top: 5rem; }
   height: 3rem;
   border: 1px solid #93b3ca63;
   border-radius: .72rem;
-  background: radial-gradient(ellipse at 35% 10%,#5c88a838,#242f41 73%);
+  background: radial-gradient(ellipse at 35% 10%, var(--blue-highlight), var(--navy-surface) 85%);
   color: #add9fa;
   box-shadow: inset 0 1px #caedff35, 0 3px 9px #090c1140;
   transition: background-color .2s, color .2s, border-color .2s;
@@ -787,7 +793,7 @@ html { scroll-padding-top: 5rem; }
   height: 2.13rem;
 }
 .access-grid a:hover .access-icon, .access-grid a:focus-visible .access-icon {
-  background: radial-gradient(ellipse at 35% 10%,#729fc050,#2a384d 73%);
+  background: radial-gradient(ellipse at 35% 10%, #39729a, var(--navy-raised) 85%);
   color: #d7f1ff;
   border-color: #00d2e9ae;
 }
@@ -928,7 +934,7 @@ html { scroll-padding-top: 5rem; }
 
 .atlas {
   isolation: isolate;
-  background: radial-gradient(ellipse at 65% 47%, #29364a 0%, #1f2939 25%, #171e29 54%, #11171f 80%);
+  background: radial-gradient(ellipse at 65% 47%, var(--navy-raised) 0%, var(--navy-surface) 38%, var(--dark) 82%);
 }
 .atlas-grid {
   width: min(100% - 3rem,73rem);
@@ -1130,7 +1136,7 @@ html { scroll-padding-top: 5rem; }
 .review-strip {
   display: grid;
   grid-template-columns: minmax(10rem,.53fr) minmax(0,1.47fr);
-  background: radial-gradient(ellipse at 10% 8%, #294d70 0%, #142e4b 46%, #071c30 88%);
+  background: radial-gradient(ellipse at 10% 8%, var(--blue-highlight) 0%, var(--navy-raised) 42%, var(--dark) 92%);
   border: 1px solid #71899c69;
   color: var(--light);
 }
@@ -1233,7 +1239,7 @@ html { scroll-padding-top: 5rem; }
 }
 .inner-page .inner-head {
   padding-block: 0;
-  background: radial-gradient(ellipse at 77% 32%,#343f48,transparent 60%), #171f2b;
+  background: radial-gradient(ellipse at 77% 32%, var(--navy-raised), transparent 65%), var(--dark);
 }
 .inner-page .inner-head .wrap {
   border-top: 0;
@@ -1318,7 +1324,7 @@ html { scroll-padding-top: 5rem; }
   overflow: hidden;
   border: 1px solid #647888;
   color: var(--light);
-  background: radial-gradient(ellipse at top right,#35444f,#1b2330 76%);
+  background: radial-gradient(ellipse at top right, var(--navy-raised), var(--dark) 82%);
 }
 .holep-anatomy-viewport { display: grid; place-items: center; overflow: hidden; background: #131922; }
 .holep-anatomy-scene { width: 100%; }
@@ -1391,7 +1397,7 @@ html { scroll-padding-top: 5rem; }
   gap: clamp(.85rem, 2vw, 1.5rem);
   padding: clamp(1rem, 2.5vw, 2rem);
   border: 1px solid #00647b;
-  background: linear-gradient(110deg, #32434f, #1a222f 80%);
+  background: linear-gradient(110deg, var(--navy-raised), var(--dark) 85%);
   color: #e8f1f8;
 }
 .renal-highlights-lead .treatment-highlight-icon { flex: none; }
@@ -1400,7 +1406,7 @@ html { scroll-padding-top: 5rem; }
   line-height: 1.02;
   text-wrap: balance;
 }
-.renal-highlights-lead em { color: var(--lime); }
+.renal-highlights-lead em { color: var(--blue-soft); }
 .guide-stage .renal-highlights ul {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
@@ -1451,13 +1457,13 @@ html { scroll-padding-top: 5rem; }
   color: var(--light);
   border: 1px solid #576b7b;
   background:
-    linear-gradient(90deg,transparent,#1b2330 46%),
-    repeating-radial-gradient(ellipse at 0 100%,#263246 0 19px,#374863 20px,#263246 21px 32px);
+    linear-gradient(90deg, transparent, var(--dark) 58%),
+    repeating-radial-gradient(ellipse at 0 100%, var(--navy-surface) 0 19px, var(--navy-raised) 20px, var(--navy-surface) 21px 32px);
 }
 .holep-faq h2 { font-size: clamp(2.2rem,4vw,3.75rem); }
-.holep-faq h2 em { display: block; color: var(--lime); }
+.holep-faq h2 em { display: block; color: var(--blue-soft); }
 .holep-faq-intro .text-link { display: inline-block; margin-top: 1.15rem; color: var(--lime); font-size: .91rem; }
-.holep-faq-list { border: 1px solid #96aebf60; background: #1b2330; }
+.holep-faq-list { border: 1px solid #96aebf60; background: var(--navy-surface); }
 .holep-faq details { margin: 0; padding: 0; border: 0; }
 .holep-faq details + details { border-top: 1px solid #96aebf60; }
 .holep-faq details[open] { background: #dfeaf1; color: var(--ink); }
@@ -1542,7 +1548,7 @@ html { scroll-padding-top: 5rem; }
   gap: clamp(1.75rem, 5vw, 5rem);
   padding: clamp(1.5rem, 4vw, 3.75rem);
   border: 1px solid #00647b;
-  background: radial-gradient(ellipse at top left, #32434f, transparent 75%), #1a222f;
+  background: radial-gradient(ellipse at top left, var(--navy-raised), transparent 75%), var(--dark);
   color: #e8f1f8;
 }
 .career-specialty { padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1rem, 4vw, 3.75rem) clamp(1.5rem, 3vw, 2.75rem) 0; }
@@ -1558,7 +1564,7 @@ html { scroll-padding-top: 5rem; }
   font-size: clamp(1.8rem, 3.35vw, 3.25rem);
   text-wrap: balance;
 }
-.career-feature em { color: var(--lime); }
+.career-feature em { color: var(--blue-soft); }
 .career-feature-copy { color: #d9e2e9; }
 .career-feature-copy p + p {
   border-top: 1px solid #00647b;
@@ -1698,7 +1704,7 @@ html { scroll-padding-top: 5rem; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse at 85% 80%,#d5e0e9,transparent 68%), #e7eef3;
+  background: radial-gradient(ellipse at 85% 80%, #dcecf8, transparent 68%), var(--blue-wash);
 }
 .catalog-stage::before, .catalog-stage::after {
   content: "";
@@ -1715,7 +1721,7 @@ html { scroll-padding-top: 5rem; }
 .guide-stage {
   position: relative;
   isolation: isolate;
-  background: radial-gradient(ellipse at 94% 27%,#c4d3dd,transparent 62%), linear-gradient(180deg,#e9f1f7,#e4ecf2 72%,var(--paper));
+  background: radial-gradient(ellipse at 94% 27%, #d9eaf7, transparent 62%), linear-gradient(180deg, var(--blue-wash), #e7f1f9 72%, var(--paper));
 }
 .guide-stage::before, .guide-stage::after {
   content: "";
@@ -2013,7 +2019,7 @@ html { scroll-padding-top: 5rem; }
     text-underline-offset: .27em;
   }
   .site-footer {
-    background: radial-gradient(ellipse at 100% 0,#2b394e,#071c30 58%);
+    background: radial-gradient(ellipse at 100% 0, var(--navy-raised), var(--dark) 65%);
   }
   .site-footer .footer {
     grid-template-columns: minmax(0,1fr);
@@ -2274,7 +2280,7 @@ html { scroll-padding-top: 5rem; }
 .remote-guide .remote-steps li:first-child {
   color: var(--light);
   border-color: #465764;
-  background: radial-gradient(ellipse at 100% 0,#384c5b,#1b2330 72%);
+  background: radial-gradient(ellipse at 100% 0, var(--navy-raised), var(--dark) 76%);
 }
 .remote-start { color: var(--lime); }
 .remote-guide .remote-steps h3 { font-size: clamp(1.5rem,2.4vw,2.25rem); text-wrap: balance; }
@@ -2427,7 +2433,7 @@ main h2:is(#atlas-title, #patient-media-title),
 .treatment-closing {
   padding-block: clamp(1.8rem, 3.6vw, 3.5rem);
   border-top: 1px solid #4b6a852e;
-  background: radial-gradient(ellipse at 10% 0%, #274966 0%, #102a43 60%, #071c30 100%);
+  background: radial-gradient(ellipse at 10% 0%, var(--navy-raised) 0%, var(--navy-surface) 55%, var(--dark) 100%);
 }
 .treatment-closing h2 {
   max-width: 33ch;
