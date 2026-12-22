@@ -2356,6 +2356,7 @@ html { scroll-padding-top: 5rem; }
 .inner-contact .form-field textarea { min-height: 6rem; }
 .patient-media { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
 .patient-media video { aspect-ratio: 16 / 10; }
+:is(.inner-laser, .inner-renal) .treatment-cover-photo { mix-blend-mode: lighten; }
 :is(.inner-laser, .inner-renal) .treatment-cover-photo img {
   width: auto;
   max-width: 100%;
@@ -2426,6 +2427,7 @@ main h2:is(#atlas-title, #patient-media-title),
   padding: .7rem;
   object-fit: contain;
   object-position: center;
+  mix-blend-mode: lighten;
   mask-image: radial-gradient(ellipse 86% 87% at center, #000 58%, transparent 100%);
 }
 .catalog-copy, #tratamientos .treatments .card > div { padding: clamp(1.15rem, 2.25vw, 1.85rem); }
