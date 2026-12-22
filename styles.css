@@ -2191,24 +2191,40 @@ html { scroll-padding-top: 5rem; }
 }
 .patient-media-layout {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   align-items: center;
-  gap: clamp(1.4rem, 5vw, 5rem);
+  max-width: 74rem;
+  overflow: hidden;
+  border: 1px solid var(--blue-rule);
+  border-radius: var(--panel-radius);
+  background: radial-gradient(ellipse at 0 0, var(--navy-raised), var(--dark) 72%);
+  color: var(--light);
 }
-.patient-media .label { margin-bottom: .75rem; color: #00647b; }
+.patient-media-copy {
+  padding: clamp(1.35rem, 4vw, 3.75rem);
+}
+.patient-media .label { margin-bottom: .8rem; color: var(--blue-soft); }
 .patient-media h2 { max-width: 16ch; }
+.patient-media h2 em { color: var(--blue-soft); }
+.patient-media-copy p:not(.label) {
+  max-width: 35ch;
+  margin-top: 1rem;
+  color: #d9e8f3;
+  line-height: 1.6;
+}
+.patient-media-copy .button { gap: .55rem; margin-top: 1.45rem; cursor: pointer; }
+.patient-media-copy .button[hidden] { display: none; }
 .patient-media video {
   display: block;
   width: 100%;
   aspect-ratio: 1374 / 1145;
   object-fit: contain;
-  border-radius: var(--panel-radius);
   background: var(--dark);
-  box-shadow: 0 .85rem 2rem #071c3026;
 }
+.patient-media video:focus-visible { outline-offset: -4px; }
 @media (max-width: 48rem) {
   .patient-media-layout { grid-template-columns: minmax(0, 1fr); text-align: center; }
-  .patient-media h2 { margin-inline: auto; }
+  .patient-media h2, .patient-media-copy p:not(.label) { margin-inline: auto; }
 }
 
 @media (min-width: 44.01rem) {
