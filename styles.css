@@ -394,10 +394,37 @@ footer { background: #dbe4eb; }
 .form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
 .form-submit .button { cursor: pointer; font-family: var(--sans); }
 .home-contact-section {
-  background: radial-gradient(ellipse at 0 8%, var(--navy-raised), var(--dark) 72%);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 88% 0%, #245679 0%, transparent 55%),
+    linear-gradient(145deg, var(--navy-raised), var(--dark) 70%);
   color: var(--light);
   border-block: 1px solid var(--blue-rule);
   scroll-margin-top: 6rem;
+}
+.home-contact-section::before,
+.home-contact-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.home-contact-section::before {
+  background: repeating-radial-gradient(
+    ellipse 92% 130% at 108% -24%,
+    transparent 0 24px,
+    #a6daff30 25px,
+    transparent 26px 42px
+  );
+  mask-image: linear-gradient(114deg, transparent 18%, #000 70%);
+}
+.home-contact-section::after {
+  background: url("assets/papel-mate.png") repeat;
+  mix-blend-mode: soft-light;
+  opacity: .36;
 }
 .home-contact {
   grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
@@ -466,6 +493,9 @@ footer { background: #dbe4eb; }
 .home-contact .form-submit .button { gap: .65rem; }
 .home-contact .form-submit p { margin: 0; }
 @media (max-width: 52rem) {
+  .home-contact-section::before {
+    mask-image: linear-gradient(150deg, #000, transparent 53%);
+  }
   .home-contact-intro { padding-top: 0; }
   .home-contact .inquiry-form { grid-template-columns: minmax(0,1fr); }
   .home-contact {
