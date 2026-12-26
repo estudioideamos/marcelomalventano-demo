@@ -140,6 +140,32 @@
   border-color: var(--palette-icon-border);
   color: var(--palette-icon-ink);
 }
+[data-palette="azul"] .site-footer .social a {
+  background: var(--palette-icon-dark-tile);
+  border-color: var(--palette-icon-dark-border);
+  color: var(--palette-icon-on-dark);
+}
+[data-palette="azul"] .site-footer .social a:is(:hover, :focus-visible) {
+  background: var(--palette-action);
+  border-color: var(--palette-icon-on-dark);
+  color: #fff;
+}
+@media (forced-colors: none) {
+  [data-palette="azul"] .site-footer .social a[aria-label="Instagram"] { --social-mark: url("assets/instagram.svg"); }
+  [data-palette="azul"] .site-footer .social a[aria-label="X"] { --social-mark: url("assets/x.svg"); }
+  [data-palette="azul"] .site-footer .social a[aria-label="YouTube"] img {
+    filter: sepia(.65) saturate(1.7) hue-rotate(155deg) brightness(1.08);
+  }
+  [data-palette="azul"] .site-footer .social a[aria-label="YouTube"]:is(:hover, :focus-visible) img { filter: none; }
+  [data-palette="azul"] .site-footer .social a:is([aria-label="Instagram"], [aria-label="X"]) img { display: none; }
+  [data-palette="azul"] .site-footer .social a:is([aria-label="Instagram"], [aria-label="X"])::before {
+    content: "";
+    width: 1.25rem;
+    aspect-ratio: 1;
+    background: currentColor;
+    mask: var(--social-mark) center / contain no-repeat;
+  }
+}
 [data-palette="azul"] .top .nav-appointment,
 [data-palette="azul"] .hero .actions .button.outline {
   border-color: #b2ecff;
@@ -165,7 +191,12 @@
 [data-palette="azul"] .atlas-figure img { filter: saturate(.94) brightness(.94); mask-image: none; }
 [data-palette="azul"] .atlas-highlight,
 [data-palette="azul"] .atlas[data-active="ureteres"] .atlas-highlight { filter: brightness(1.09); }
-[data-palette="azul"] :is(.renal-viewer .holep-anatomy-viewport, .holep-anatomy figcaption, .holep-faq-list) { background-color: #214481; }
+[data-palette="azul"] :is(.holep-anatomy:not(.renal-viewer) figcaption, .holep-faq-list) { background-color: #214481; }
+[data-palette="azul"] .renal-viewer { background: var(--palette-surface); }
+[data-palette="azul"] .renal-viewer .holep-stage-controls button[aria-pressed="true"] {
+  background: var(--palette-action);
+  border-color: var(--palette-icon-dark-border);
+}
 [data-palette="azul"] .holep-faq details[open] { background: #e8f6ff; }
 
 @media (max-width: 58rem) {

@@ -1191,9 +1191,13 @@ html { scroll-padding-top: 5rem; }
   font: 700 .77rem/1.3 var(--sans);
   letter-spacing: .15em;
 }
-.editorial-intro h2 { font-size: clamp(3.35rem,6.5vw,6.7rem); line-height: .94; }
-.editorial-intro h2 em { display: block; }
-.profile-editorial .editorial-intro .lead {
+.profile-intro h2 {
+  font-size: clamp(2.5rem, 1.7rem + 3.9vw, 5.3rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+.profile-intro h2 em { display: block; }
+.profile-editorial .profile-intro .lead {
   max-width: 41ch;
   margin-top: clamp(.95rem,2vw,1.45rem);
   color: #374863;
@@ -1421,14 +1425,26 @@ html { scroll-padding-top: 5rem; }
 }
 .holep-anatomy-viewport { display: grid; place-items: center; overflow: hidden; background: var(--dark); }
 .holep-anatomy-scene { width: 100%; }
-.renal-viewer .holep-anatomy-viewport { background: var(--dark); }
+.renal-viewer {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  border-color: var(--blue-rule);
+  border-radius: var(--panel-radius);
+}
+.renal-viewer .holep-anatomy-viewport {
+  padding-block: clamp(.75rem, 1.6vw, 1.3rem);
+  background: transparent;
+}
 .renal-viewer .holep-anatomy-scene { width: min(100%,24rem); }
-.renal-viewer .holep-anatomy-scene img { mask-image: linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent); }
 .renal-location { position: absolute; inset: var(--y) auto auto var(--x); width: .7rem; height: .7rem; border: 1px solid #cbedff; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .38rem #00d2e945,0 0 1.2rem #00d2e9; transform: translate(-50%,-50%); opacity: 0; transition: opacity .35s ease; }
 .renal-viewer[data-stage="kidney"] .point-kidney,
 .renal-viewer[data-stage="ureter"] .point-ureter,
 .renal-viewer[data-stage="bladder"] .point-bladder { opacity: 1; }
-.holep-anatomy-heading h3 { margin-bottom: .6rem; font-size: clamp(1.5rem,2.4vw,2.15rem); }
+.holep-anatomy-heading h3 {
+  margin-bottom: .8rem;
+  font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.65rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
 .holep-anatomy-scene { position: relative; transform-origin: 49% 67%; }
 .holep-landmark { position: absolute; display: flex; align-items: center; gap: .4em; font-size: clamp(.72rem,1.15vw,.95rem); color: #deeefa; }
 .holep-landmark::after { content: ""; width: clamp(.65rem,3vw,2.4rem); height: 1px; background: #9cc4e2; }
@@ -1457,9 +1473,11 @@ html { scroll-padding-top: 5rem; }
 .holep-stage-copy p { margin: 0; }
 .holep-stage-copy strong { color: var(--lime); }
 @media (max-width: 48rem) {
-  .holep-explanation, .holep-anatomy { grid-template-columns: minmax(0,1fr); }
+  .holep-explanation, .holep-anatomy, .renal-viewer { grid-template-columns: minmax(0,1fr); }
   .holep-explanation > div { padding-inline: 0; }
   .holep-anatomy figcaption { border-top: 1px solid #00d2e940; }
+  .renal-viewer .holep-anatomy-scene { width: min(88%,19rem); }
+  .renal-viewer figcaption { border-top: 0; padding-top: .35rem; }
   .holep-stage-copy { min-height: 0; }
 }
 @media (max-width: 48rem) {
@@ -2468,14 +2486,14 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
 /* Shared scale for page headings, section spacing and surfaces */
 :root {
   --section-space: clamp(2.75rem, 5.2vw, 5.25rem);
-  --section-title: clamp(1.9rem, 1.45rem + 2.35vw, 3.75rem);
+  --section-title: clamp(2rem, 1.4rem + 2.65vw, 4rem);
   --card-title: clamp(1.25rem, 1.1rem + .72vw, 1.85rem);
   --panel-radius: .9rem;
 }
 
 .hero .intro h1 { font-size: clamp(2.65rem, 1.55rem + 5.1vw, 6.15rem); }
 .inner-page .inner-head h1 { font-size: clamp(2.4rem, 1.45rem + 3.8vw, 5.35rem); }
-.hero .intro h1, .inner-page .inner-head h1 { line-height: 1.01; letter-spacing: -.045em; text-wrap: balance; }
+.hero .intro h1, .inner-page .inner-head h1 { line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
 .hero .intro .lead, .inner-page .inner-head .lead {
   font-size: clamp(1.05rem, .97rem + .48vw, 1.4rem);
   font-weight: 400;
@@ -2484,21 +2502,22 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
 .hero .intro .lead { margin-block: clamp(1rem, 2vw, 1.55rem); }
 .inner-page .inner-head .wrap { padding-block: var(--section-space); }
 
-main :is(.career-heading, .career-consult, .remote-guide, .holep-guide, .renal-guide, .treatment-highlights, .profile-intro, .home-contact-intro, .online-copy) h2,
+main :is(.career-heading, .career-consult, .remote-guide, .holep-guide, .renal-guide, .treatment-highlights, .home-contact-intro, .online-copy, .holep-faq-intro) h2,
 main h2:is(#atlas-title, #patient-media-title),
 #tratamientos.section h2 {
   font-size: var(--section-title);
-  line-height: 1.08;
+  line-height: 1.12;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
-.editorial-intro h2 em { display: inline; }
 .treatments h3, #tratamientos .catalog-copy h2,
 .career-editorial .career-specialty h3, .remote-guide .remote-steps h3,
 .guide-stage .treatment-highlights li h3, .career-consult-steps h3 {
   font-size: var(--card-title);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -.025em;
+  text-wrap: pretty;
 }
 .treatments .card p, .catalog-copy p, .guide-stage .treatment-highlights p,
 .career-editorial p, .career-consult-steps p, .remote-steps p {
