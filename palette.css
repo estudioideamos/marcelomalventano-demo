@@ -194,10 +194,6 @@
 [data-palette="azul"] .atlas[data-active="ureteres"] .atlas-highlight { filter: brightness(1.09); }
 [data-palette="azul"] :is(.holep-anatomy:not(.renal-viewer) figcaption, .holep-faq-list) { background-color: #214481; }
 [data-palette="azul"] .renal-viewer { background: var(--palette-surface); }
-[data-palette="azul"] .renal-viewer .holep-stage-controls button[aria-pressed="true"] {
-  background: var(--palette-action);
-  border-color: var(--palette-icon-dark-border);
-}
 [data-palette="azul"] .holep-faq details[open] { background: #e8f6ff; }
 
 @media (max-width: 58rem) {

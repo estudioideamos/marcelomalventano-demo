@@ -25,15 +25,39 @@ if (anatomy) {
   const controls = holepGuide.querySelector(".holep-stage-controls");
   const steps = [...controls.querySelectorAll("button")];
   const captions = [...holepGuide.querySelectorAll("[data-holep-caption]")];
+  let captionAnimation;
 
   function show(stage) {
+    if (stage === anatomy.dataset.stage) return;
     anatomy.dataset.stage = stage;
     for (const step of steps) step.setAttribute("aria-pressed", String(step.dataset.holepStage === stage));
     for (const caption of captions) caption.hidden = caption.dataset.holepCaption !== stage;
+
+    captionAnimation?.cancel();
+    if (!motionPreference.matches) {
+      captionAnimation = captions.find(caption => !caption.hidden).animate(
+        [{ opacity: .55 }, { opacity: 1 }], { duration: 180, easing: "ease-out" }
+      );
+    }
   }
 
   controls.hidden = false;
   for (const step of steps) step.addEventListener("click", () => show(step.dataset.holepStage));
+  controls.addEventListener("keydown", (event) => {
+    const current = steps.indexOf(event.target);
+    if (current === -1 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+
+    event.preventDefault();
+    const next = {
+      ArrowLeft: (current + steps.length - 1) % steps.length,
+      ArrowRight: (current + 1) % steps.length,
+      Home: 0,
+      End: steps.length - 1,
+    }[event.key];
+    steps[next].focus();
+    show(steps[next].dataset.holepStage);
+  });
+  motionPreference.addEventListener("change", () => captionAnimation?.cancel());
 }
 const holepNavigation = document.querySelector(".holep-marquee");
 const treatmentLinks = holepNavigation?.querySelector(".marquee-group").querySelectorAll("a");

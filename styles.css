@@ -1036,8 +1036,8 @@ html { scroll-padding-top: 5rem; }
   box-shadow: inset 0 1px #c1f3ff40;
   translate: calc(var(--atlas-selection, 0) * 100%) 0;
 }
-[data-atlas][data-active="ureteres"] { --atlas-selection: 1; }
-[data-atlas][data-active="vejiga"] { --atlas-selection: 2; }
+:is([data-atlas][data-active="ureteres"], .renal-viewer[data-stage="ureter"]) { --atlas-selection: 1; }
+:is([data-atlas][data-active="vejiga"], .renal-viewer[data-stage="bladder"]) { --atlas-selection: 2; }
 .atlas-controls button { min-width: 4.7rem; border-color: transparent; }
 .atlas-controls button[aria-pressed="true"] { color: #fff; }
 .atlas-controls button:not([aria-pressed="true"]):hover { background: var(--navy-raised); color: var(--light); }
@@ -1435,7 +1435,10 @@ html { scroll-padding-top: 5rem; }
   background: transparent;
 }
 .renal-viewer .holep-anatomy-scene { width: min(100%,24rem); }
-.renal-location { position: absolute; inset: var(--y) auto auto var(--x); width: .7rem; height: .7rem; border: 1px solid #cbedff; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .38rem #00d2e945,0 0 1.2rem #00d2e9; transform: translate(-50%,-50%); opacity: 0; transition: opacity .35s ease; }
+.renal-location { position: absolute; inset: var(--y) auto auto var(--x); width: .7rem; height: .7rem; border: 1px solid #cbedff; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .38rem #00d2e945,0 0 1.2rem #00d2e9; transform: translate(-50%,-50%); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .renal-location { transition: opacity .18s ease; }
+}
 .renal-viewer[data-stage="kidney"] .point-kidney,
 .renal-viewer[data-stage="ureter"] .point-ureter,
 .renal-viewer[data-stage="bladder"] .point-bladder { opacity: 1; }
@@ -1460,18 +1463,20 @@ html { scroll-padding-top: 5rem; }
 .holep-anatomy[data-stage="before"] .holep-narrow,
 .holep-anatomy[data-stage="treatment"] .holep-tissue,
 .holep-anatomy[data-stage="after"] .holep-open-channel { opacity: 1; }
-.holep-stage-controls:not([hidden]) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; }
-.holep-stage-controls #holep-stage-help { grid-column: 1/-1; margin: 0 0 .18rem; color: #d4e3ee; font-size: .95rem; }
-.holep-stage-controls button { padding: .45rem .25rem; min-height: 2.9rem; border: 1px solid #93aec2; border-radius: 100px; color: var(--light); background: #ffffff0d; cursor: pointer; }
-.holep-stage-controls button:hover { background: #ffffff24; border-color: var(--lime); }
-.holep-stage-controls button[aria-pressed="true"] {
-  border-color: #32c9e7;
-  background: linear-gradient(115deg, #0875a3, #07527e 52%, #10375b);
-  color: #fff;
+.holep-stage-controls #holep-stage-help { margin: 0 0 .7rem; color: #d4e3ee; font-size: .95rem; }
+.holep-stage-controls .renal-stage-options {
+  display: grid;
+  width: 100%;
+  margin: 0;
 }
+.holep-stage-controls .renal-stage-options button { min-width: 0; }
 .holep-stage-copy { min-height: 3.2em; margin-top: .9rem; }
 .holep-stage-copy p { margin: 0; }
 .holep-stage-copy strong { color: var(--lime); }
+:is(.atlas-readout, .holep-stage-copy) { display: grid; }
+:is(.atlas-readout, .holep-stage-copy) > p { grid-area: 1 / 1; }
+/* Reserve the longest caption's space while exposing only the selected one. */
+:is(.atlas-readout, .holep-stage-copy) > p[hidden] { display: block; visibility: hidden; }
 @media (max-width: 48rem) {
   .holep-explanation, .holep-anatomy, .renal-viewer { grid-template-columns: minmax(0,1fr); }
   .holep-explanation > div { padding-inline: 0; }
@@ -1566,6 +1571,10 @@ html { scroll-padding-top: 5rem; }
 .holep-faq summary .disclosure-icon { width: 1.8rem; height: 1.8rem; border: 1px solid #96aebf75; border-radius: 50%; color: var(--lime); }
 .holep-faq details[open] .disclosure-icon { background: #404f5a; color: var(--light); }
 .holep-faq details p { max-width: 66ch; padding: 0 clamp(.8rem,2vw,1.45rem) 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .holep-faq details[open] p { animation: faq-answer-in .18s ease-out; }
+  @keyframes faq-answer-in { from { opacity: .6; } }
+}
 @media (max-width: 48rem) {
   .holep-faq { grid-template-columns: minmax(0,1fr); }
 }
@@ -1841,16 +1850,23 @@ html { scroll-padding-top: 5rem; }
 }
 @media (max-width: 48rem) { .guide-stage::after { display: none; } }
 .catalog-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.85rem,1.8vw,1.45rem); padding-block: clamp(1.2rem,2.5vw,2rem); }
-.catalog-card { display: grid; grid-template-columns: minmax(7.4rem,.65fr) minmax(0,1.35fr); min-width: 0; min-height: 12rem; text-decoration: none; background: #f1f7fb; border: 1px solid var(--line); transition: border-color .25s, box-shadow .25s; }
+.catalog-card { display: grid; grid-template-columns: minmax(7.4rem,.65fr) minmax(0,1.35fr); min-width: 0; min-height: 12rem; text-decoration: none; background: #f1f7fb; border: 1px solid var(--line); }
 .catalog-photo { position: relative; overflow: hidden; }
-.catalog-photo img { position: absolute; inset: 0; width: 100%; height: 100%; transition: scale .55s cubic-bezier(.22,.75,.22,1); }
+.catalog-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .catalog-copy { display: grid; grid-template-rows: auto 1fr auto; gap: .35rem; padding: clamp(.85rem,1.5vw,1.25rem); }
 #tratamientos .catalog-copy h2 { font-size: clamp(1.75rem,2.55vw,2.5rem); }
 .catalog-link { display: flex; align-items: center; justify-content: space-between; gap: .5rem; border-top: 1px solid var(--line); margin-top: .35rem; padding-top: .55rem; color: #34434d; }
-.catalog-card:is(:hover,:focus-visible) { border-color: #798d9c; box-shadow: 0 .75rem 1.5rem #19212d1a; }
-.catalog-card:is(:hover,:focus-visible) img { scale: 1.04; }
-@media (prefers-reduced-motion: reduce) {
-  .catalog-card:is(:hover,:focus-visible) img { scale: none; }
+.catalog-card:is(:hover,:focus-visible) { border-color: #4d84bb; box-shadow: 0 .75rem 1.5rem #13385b26; }
+.catalog-card:focus-visible { outline: 2px solid #2b65ab; outline-offset: 3px; }
+.catalog-card:is(:hover,:focus-visible) .catalog-link {
+  color: #214f8c;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-card { transition: border-color .22s, box-shadow .22s; }
+  .catalog-photo img { transition: scale .32s cubic-bezier(.22,.75,.22,1); }
+  .catalog-card:is(:hover,:focus-visible) .catalog-photo img { scale: 1.045; }
 }
 @media (max-width: 48rem) {
   .inner-cover, .catalog-grid { grid-template-columns: minmax(0,1fr); }
@@ -1883,8 +1899,17 @@ html { scroll-padding-top: 5rem; }
 }
 .motion-spotlight.has-spotlight::after { opacity: 1; }
 .button, .nav-appointment { background-clip: padding-box; }
-.inquiry-form .form-field { transition: color .2s ease; }
-.home-contact .form-field:focus-within label { color: #00647b; }
+.home-contact .form-field:focus-within label { color: #215799; }
+.home-contact .form-field :is(input, textarea):focus-visible {
+  border-color: #3676bd;
+  outline: 2px solid #3676bd;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #9cd9ff40;
+}
+.home-contact .form-field :is(input, textarea)[aria-invalid="true"] {
+  border-color: #ac3a49;
+}
+.home-contact .form-field .form-error { color: #9a293d; }
 .floating-whatsapp { transition: translate .2s ease, box-shadow .2s ease, background-color .2s ease; }
 .floating-whatsapp:is(:hover,:focus-visible) { translate: 0 -3px; }
 @media (hover: hover) and (pointer: fine) {
@@ -2045,7 +2070,6 @@ html { scroll-padding-top: 5rem; }
   .treatment-cover-photo { aspect-ratio: 16/9; }
   .treatment-cover-link, .holep-faq-intro .text-link { min-height: 2.75rem; align-content: center; }
   .holep-faq summary { min-height: 3.2rem; }
-  .holep-stage-controls:not([hidden]) { gap: .35rem; }
   .holep-stage-controls button { min-height: 3rem; overflow-wrap: anywhere; }
   .form-field :is(input,select,textarea) { font-size: max(16px,1rem); }
   .site-footer::before {
@@ -2550,6 +2574,26 @@ main h2:is(#atlas-title, #patient-media-title),
 .inner-page .treatment-closing .button.light:is(:hover, :focus-visible) {
   background: #fff;
   color: #112b4b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .treatment-closing-actions .button { position: relative; }
+  .treatment-closing-actions .button::after {
+    content: "";
+    position: absolute;
+    inset: 0 9% auto;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fff, transparent) 0 0 / 35% 100% no-repeat;
+    opacity: 0;
+  }
+  .treatment-closing-actions .button:is(:hover, :focus-visible)::after {
+    animation: closing-button-glint .55s ease-out;
+  }
+  @keyframes closing-button-glint {
+    0% { background-position-x: -60%; opacity: 0; }
+    25% { opacity: .95; }
+    100% { background-position-x: 160%; opacity: 0; }
+  }
 }
 .treatment-closing-actions .text-link {
   display: grid;

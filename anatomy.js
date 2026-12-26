@@ -42,6 +42,7 @@ if (atlas) {
   }
 
   function selectZone(activePanel) {
+    const changed = atlas.dataset.active !== activePanel;
     atlas.dataset.active = activePanel;
     for (const button of controls) {
       const id = button.getAttribute("aria-controls");
@@ -56,6 +57,12 @@ if (atlas) {
 
     stopAnimations();
     if (reducedMotion.matches) return;
+
+    if (changed) {
+      animations.push(document.getElementById(activePanel).animate(
+        [{ opacity: .55 }, { opacity: 1 }], { duration: 180, easing: "ease-out" }
+      ));
+    }
 
     const filling = activePanel === "vejiga";
     animations.push(highlight.animate([
