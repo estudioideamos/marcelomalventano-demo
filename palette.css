@@ -116,7 +116,7 @@
 [data-palette="azul"] :is(.hero .intro .lead, .inner-head .lead, .home-contact .home-office-list p, .access small, .review-date, .review-score p:last-child) {
   color: #f1fbff;
 }
-[data-palette="azul"] :is(.treatment-highlights, .catalog-copy, .profile-intro, #tratamientos > .wrap, .remote-guide) h2 em {
+[data-palette="azul"] :is(.treatment-highlights, .catalog-copy, .profile-intro, #tratamientos > .wrap, .remote-guide, .career-consult) h2 em {
   color: #275898;
 }
 [data-palette="azul"] :is(.treatment-highlight-icon, .contact-channel-icon, .access-icon) {
