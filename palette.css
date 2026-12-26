@@ -95,9 +95,10 @@
 [data-palette="azul"] :is(.treatment-links, .treatment-links a) { background: #234d88; }
 [data-palette="azul"] .treatment-links a:is(:hover, :focus-visible) { background: #2c619f; }
 [data-palette="azul"] :is(.hero, .inner-page .inner-head, .home-contact-section) { background: var(--palette-sky); }
-[data-palette="azul"] :is(.review-strip, .site-footer, .access, .atlas, .holep-faq, .career-feature, .treatment-closing, .patient-media-layout, .appointment-dialog, .renal-highlights-lead, .remote-guide .remote-steps li:first-child) {
+[data-palette="azul"] :is(.review-strip, .site-footer, .access, .atlas, .holep-faq, .career-feature, .patient-media-layout, .appointment-dialog, .renal-highlights-lead, .remote-guide .remote-steps li:first-child) {
   background: var(--palette-surface);
 }
+[data-palette="azul"] .treatment-closing { --closing-surface: var(--palette-surface); }
 [data-palette="azul"] :is(#tratamientos.section, .guide-stage, .catalog-stage, .patient-media, .profile-editorial) {
   background: var(--palette-paper);
 }

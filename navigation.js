@@ -74,7 +74,7 @@ function setupMobileAppointment() {
   const trigger = document.createElement("button");
   trigger.type = "button";
   trigger.className = "button mobile-appointment";
-  trigger.textContent = "Pedí un turno";
+  trigger.textContent = "Agendá tu primer consulta";
   trigger.setAttribute("aria-haspopup", "dialog");
   trigger.setAttribute("aria-controls", "mobile-appointment-dialog");
   trigger.hidden = true;
@@ -87,7 +87,7 @@ function setupMobileAppointment() {
   panel.innerHTML = `
     <div class="appointment-dialog-content">
       <header class="appointment-dialog-heading">
-        <h2 id="mobile-appointment-title">Pedí un turno</h2>
+        <h2 id="mobile-appointment-title">Agendá tu primer consulta</h2>
         <form method="dialog">
           <button type="submit" aria-label="Cerrar" autofocus>×</button>
         </form>

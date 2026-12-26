@@ -1539,19 +1539,17 @@ html { scroll-padding-top: 5rem; }
   .guide-stage .renal-highlights ul { grid-template-columns: minmax(0, 1fr); }
 }
 .treatment-closing {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem 2rem;
   padding-block: clamp(1.1rem,3vw,2.5rem);
-  padding-inline: max(calc((100% - 82rem)/2),3.5rem);
+  padding-inline: max(calc((100% - 82rem)/2),clamp(1rem,4.1vw,3.5rem));
   color: var(--light);
   border-bottom: 1px solid #00d2e938;
   background: linear-gradient(115deg,#2b394e,var(--dark));
 }
 .treatment-closing h2 { font-size: clamp(1.65rem,3.3vw,3rem); }
-.treatment-closing .actions { flex-wrap: wrap; gap: .85rem 1.3rem; }
 .holep-faq {
   display: grid;
   grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr);
@@ -2027,14 +2025,12 @@ html { scroll-padding-top: 5rem; }
   }
   .holep-faq-intro { text-align: center; }
   .treatment-closing {
-    display: grid;
     grid-template-columns: minmax(0,1fr);
     justify-content: stretch;
     justify-items: center;
     gap: 1.2rem;
     padding: clamp(1.6rem,7vw,2.75rem) clamp(1rem,6vw,2rem);
     text-align: center;
-    background: radial-gradient(ellipse at 50% 0,#34434e,#1a222f 75%);
   }
   .treatment-closing h2 { max-width: 24ch; font-size: clamp(1.8rem,6.5vw,2.65rem); }
   :is(.hero .actions,.treatment-closing .actions,.form-submit,.online-copy,.inner-online .inner-heading) .button {
@@ -2352,6 +2348,11 @@ html { scroll-padding-top: 5rem; }
   .hero .intro { width: min(100%, 36rem); }
 }
 .top .nav-appointment-desktop { min-inline-size: clamp(12rem, 18vw, 16rem); }
+@media (min-width: 58.01rem) and (max-width: 74rem) {
+  .header .top { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .top .main-navigation { justify-self: center; }
+  .top .nav-appointment-desktop { padding-inline: 1rem; }
+}
 .button.mobile-appointment { display: none; }
 @media (max-width: 58rem) {
   html[data-appointment-ready] .floating-whatsapp { display: none; }
@@ -2558,16 +2559,35 @@ main h2:is(#atlas-title, #patient-media-title),
 .holep-faq details p { line-height: 1.6; }
 
 .treatment-closing {
-  padding-block: clamp(1.8rem, 3.6vw, 3.5rem);
-  border-top: 1px solid #4b6a852e;
-  background: radial-gradient(ellipse at 10% 0%, var(--navy-raised) 0%, var(--navy-surface) 55%, var(--dark) 100%);
+  --closing-surface: linear-gradient(115deg, var(--navy-surface), var(--dark) 85%);
+  padding-block: clamp(2.1rem, 4.6vw, 4.4rem);
+  border-block-color: var(--blue-rule);
+  background: radial-gradient(ellipse at 85% 0%, #7ed4ff24, transparent 66%), var(--closing-surface);
 }
 .treatment-closing h2 {
   max-width: 33ch;
   font-size: clamp(1.55rem, 1.25rem + 1.55vw, 2.75rem);
   line-height: 1.12;
 }
-.treatment-closing .actions { gap: .75rem 1.4rem; }
+.treatment-closing .actions { gap: .55rem clamp(1rem, 2vw, 1.75rem); }
+.treatment-closing .actions .button { min-block-size: 3.5rem; }
+.treatment-closing .actions .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  text-underline-offset: .3em;
+  text-align: center;
+}
+@media (min-width: 48.01rem) and (max-width: 65rem) {
+  .treatment-closing .actions { display: grid; }
+}
+@media (min-width: 65.01rem) {
+  .treatment-closing .actions {
+    display: grid;
+    grid-template-columns: clamp(15rem, 22vw, 20rem) max-content;
+  }
+}
 .site-footer .footer-name { font-size: clamp(2.05rem, 1.5rem + 2.45vw, 4.15rem); line-height: 1.01; }
 
 @media (max-width: 48rem) {
@@ -2578,6 +2598,7 @@ main h2:is(#atlas-title, #patient-media-title),
   .catalog-card { grid-template-columns: minmax(0, 1fr); }
   .catalog-photo, .treatments .card .card-media { aspect-ratio: 1.5; }
   .treatment-closing { gap: 1.2rem; }
+  .treatment-closing .actions { justify-content: stretch; }
   .treatment-closing h2 { max-width: 24ch; }
   .site-footer .footer-navigation, .site-footer .footer-links:has(a[href^="tel:"]) { border-radius: .65rem; }
 }
