@@ -2555,7 +2555,7 @@ main h2:is(#atlas-title, #patient-media-title),
   text-wrap: balance;
 }
 .catalog-appointment p {
-  max-width: 46ch;
+  max-width: 55ch;
   margin-top: .9rem;
   color: #e0f1fd;
   line-height: 1.55;
@@ -2563,7 +2563,7 @@ main h2:is(#atlas-title, #patient-media-title),
 }
 .catalog-appointment-actions {
   display: grid;
-  gap: .45rem;
+  gap: .15rem;
 }
 .inner-catalog .catalog-appointment .button.light {
   min-block-size: 3.5rem;
@@ -2586,6 +2586,11 @@ main h2:is(#atlas-title, #patient-media-title),
 }
 @media (max-width: 48rem) {
   .catalog-appointment { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 48.01rem) {
+  .catalog-appointment {
+    padding-inline-end: calc(clamp(1.35rem, 4vw, 3.5rem) + clamp(0rem, 8vw - 3.5rem, 4.5rem));
+  }
 }
 
 #tratamientos .treatments .card, .catalog-card {
