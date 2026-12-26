@@ -1685,11 +1685,10 @@ html { scroll-padding-top: 5rem; }
 .career-editorial {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding-block: clamp(2.5rem,5.5vw,5.5rem);
+  gap: clamp(.85rem, 2vw, 1.65rem);
   scroll-margin-top: 6rem;
 }
-.career-heading { grid-column: 1/-1; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
-.career-heading h2 { font-size: clamp(2.7rem,5.5vw,5.9rem); }
+.career-heading { grid-column: 1/-1; margin-bottom: clamp(.2rem, .8vw, .7rem); }
 .career-consult em { color: #00647b; }
 .career-feature {
   grid-column: 1 / -1;
@@ -1698,18 +1697,26 @@ html { scroll-padding-top: 5rem; }
   align-items: start;
   gap: clamp(1.75rem, 5vw, 5rem);
   padding: clamp(1.5rem, 4vw, 3.75rem);
-  border: 1px solid #00647b;
+  border: 1px solid var(--blue-rule);
   background: radial-gradient(ellipse at top left, var(--navy-raised), transparent 75%), var(--dark);
   color: #e8f1f8;
 }
-.career-specialty { padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1rem, 4vw, 3.75rem) clamp(1.5rem, 3vw, 2.75rem) 0; }
-.career-specialty + .career-specialty {
-  border-inline-start: 1px solid var(--line);
-  padding-inline: clamp(1rem, 4vw, 3.75rem) 0;
+.career-specialty {
+  padding: clamp(1.25rem, 3.2vw, 2.8rem);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  background: radial-gradient(ellipse at 100% 0%, var(--blue-wash), transparent 75%), var(--paper);
+  box-shadow: 0 .4rem 1.35rem #123a6810;
 }
 .career-editorial h3 { margin-bottom: .75rem; font-size: clamp(1.65rem,2.55vw,2.45rem); }
+.career-editorial .career-specialty h3 {
+  font-size: clamp(1.4rem, 1.14rem + 1vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
 .career-editorial .treatment-highlight-icon { width: 3.35rem; height: 3.35rem; }
 .career-editorial p { max-width: 62ch; margin-bottom: 0; }
+.career-specialty p { color: var(--muted); }
 .career-feature h3 {
   margin-bottom: 0;
   font-size: clamp(1.8rem, 3.35vw, 3.25rem);
@@ -1718,7 +1725,7 @@ html { scroll-padding-top: 5rem; }
 .career-feature em { color: var(--blue-soft); }
 .career-feature-copy { color: #d9e2e9; }
 .career-feature-copy p + p {
-  border-top: 1px solid #00647b;
+  border-top: 1px solid var(--blue-rule);
   margin-top: 1rem;
   padding-top: 1rem;
 }
@@ -1800,17 +1807,7 @@ html { scroll-padding-top: 5rem; }
 .career-consult-steps p { margin: 0; color: var(--muted); }
 @media (max-width: 48rem) {
   .career-editorial { grid-template-columns: minmax(0,1fr); }
-  .career-specialty,
-  .career-specialty + .career-specialty {
-    padding: 1.5rem 0;
-    border-inline-start: 0;
-    text-align: center;
-  }
-  .career-specialty + .career-specialty { border-top: 1px solid var(--line); }
-  .career-specialty p { margin-inline: auto; }
   .career-feature { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .career-heading, .career-feature header { text-align: center; }
-  .career-editorial .treatment-highlight-icon { margin-inline: auto; }
   .career-award { align-items: start; margin-bottom: .75rem; }
   .career-award-watermark { opacity: .05; }
   .career-consult-steps { grid-template-columns: minmax(0, 1fr); }
@@ -2559,7 +2556,7 @@ main h2:is(#atlas-title, #patient-media-title),
   text-wrap: balance;
 }
 .treatments h3, #tratamientos .catalog-copy h2,
-.career-editorial .career-specialty h3, .remote-guide .remote-steps h3,
+.remote-guide .remote-steps h3,
 .guide-stage .treatment-highlights li h3, .career-consult-steps h3 {
   font-size: var(--card-title);
   font-weight: 600;

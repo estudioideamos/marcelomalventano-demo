@@ -1,69 +1,67 @@
-.brand-palette {
-  display: flex;
-  align-items: center;
-  gap: clamp(.35rem, 1vw, .85rem);
-  min-width: 0;
+.palette-switcher {
+  --palette-dot-fill: linear-gradient(135deg, #00d2e9, #071c30);
+  position: fixed;
+  z-index: 8;
+  inset-inline-end: env(safe-area-inset-right, 0px);
+  inset-block-end: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+  color: var(--ink);
 }
-.palette-switch {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: .45rem;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: .35rem .25rem;
-  border: 0;
-  border-radius: .4rem;
-  background: transparent;
-  color: #eff8ff;
-  font: 600 .76rem var(--sans);
+.palette-switcher summary {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--blue-highlight);
+  border-radius: .7rem 0 0 .7rem;
+  background: var(--paper);
+  list-style: none;
   cursor: pointer;
 }
-.palette-track {
-  display: block;
-  width: 2.3rem;
-  height: 1.25rem;
-  padding: .15rem;
-  border: 1px solid #bddcff9c;
-  border-radius: 2rem;
-  background: linear-gradient(110deg, #19354f, #286c96);
+.palette-switcher summary::-webkit-details-marker { display: none; }
+.palette-switcher summary:focus-visible { outline-offset: -4px; }
+.palette-dot, .palette-swatch { flex: none; width: 1rem; aspect-ratio: 1; border-radius: 50%; background: var(--palette-dot-fill); }
+.palette-options {
+  position: absolute;
+  inset: auto calc(100% + .35rem) 0 auto;
+  min-width: 0;
+  width: min(13.75rem, calc(100vw - 4.25rem - env(safe-area-inset-right, 0px)));
+  margin: 0;
+  padding: 1.8rem .35rem .35rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--paper);
+  box-shadow: 0 .55rem 1.4rem #071c302d;
 }
-.palette-track::before {
-  content: "";
-  display: block;
-  width: .82rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f1fbff;
-  box-shadow: 0 0 .25rem #091d36aa;
+.palette-options legend {
+  position: absolute;
+  inset: .45rem auto auto .9rem;
+  padding: 0;
+  font-size: .875rem;
+  font-weight: 700;
 }
-.palette-switch[aria-checked="true"] .palette-track {
-  background: linear-gradient(110deg, #2453bb, #2596be);
+.palette-options label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  padding-inline: .55rem;
+  border-radius: .5rem;
+  font-size: .875rem;
+  cursor: pointer;
 }
-.palette-switch[aria-checked="true"] .palette-track::before { translate: .96rem 0; }
-.palette-switch:focus-visible { outline-offset: 1px; }
-.palette-switch:hover .palette-track { border-color: #fff; }
-.palette-caption { white-space: nowrap; }
+.palette-options label:is(:hover, :has(input:checked)) { background: var(--blue-wash); }
+.palette-options input { margin: 0; accent-color: var(--blue-highlight); }
+.palette-options input:focus-visible { outline-offset: 2px; }
+[value="azul"] + .palette-swatch, [data-palette="azul"] .palette-switcher { --palette-dot-fill: linear-gradient(135deg, #2453bb, #2596be); }
+[value="indigo"] + .palette-swatch, [data-palette="indigo"] .palette-switcher { --palette-dot-fill: linear-gradient(135deg, #0a10b0, #0a0035); }
+[value="actual"] + .palette-swatch { --palette-dot-fill: linear-gradient(135deg, #00d2e9, #071c30); }
 @media (prefers-reduced-motion: no-preference) {
-  .palette-track::before { transition: translate .2s ease; }
+  .palette-switcher[open] .palette-options { animation: palette-enter .2s ease-out; }
+  @keyframes palette-enter { from { translate: .65rem 0; opacity: 0; } }
 }
-@media (max-width: 74rem) {
-  .palette-caption { display: none; }
+@media (max-width: 58rem) {
+  body:has(.menu-toggle[aria-expanded="true"]) .palette-switcher { visibility: hidden; }
 }
-@media (min-width: 24.375rem) and (max-width: 58rem) {
-  .palette-caption { display: inline; font-size: .69rem; }
-  .header .top:has(.brand-palette) { column-gap: .7rem; }
-}
-@media (min-width: 58.01rem) and (max-width: 74rem) {
-  .header .top:has(.brand-palette) { gap: .85rem; }
-  .top:has(.brand-palette) .main-navigation { gap: clamp(.8rem, 1.45vw, 1.2rem); }
-}
-@media (max-width: 28rem) {
-  .header .top:has(.brand-palette) { column-gap: .55rem; }
-  .brand-palette .brand img { width: clamp(6.8rem, 38vw, 9.6rem); }
-}
-
 :root[data-palette="azul"] {
   --paper: #fbfdff;
   --ink: #162d4e;
@@ -199,4 +197,72 @@
 }
 @media (max-width: 48rem) {
   [data-palette="azul"] .online::after { background: linear-gradient(0deg,#1b3888,#1b3888d9 46%,transparent 100%); }
+}
+
+:root[data-palette="indigo"] {
+  --paper: #f6f9fa;
+  --ink: #151d43;
+  --muted: #444e70;
+  --dark: #0a0734;
+  --navy-surface: #100b4b;
+  --navy-raised: #19176b;
+  --blue-highlight: #293b89;
+  --blue-soft: #b5ceff;
+  --blue-wash: #e8edfc;
+  --blue-rule: #7e90bf80;
+  --lime: #b5ceff;
+  --line: #cfd8eb;
+  --indigo-surface: linear-gradient(112deg, #19176b, #0a0877 55%, #0a0035);
+  --indigo-action: linear-gradient(105deg, #0a10b0, #0a0877 65%, #0a0734);
+  --indigo-paper: linear-gradient(115deg, #f6f9fa, #dce5fb);
+  --indigo-hero: radial-gradient(ellipse at 20% 110%, #161c92, transparent 69%), linear-gradient(110deg, #10104d, #0a0734 76%);
+}
+[data-palette="indigo"] .header { background: var(--dark); }
+[data-palette="indigo"] :is(.treatment-links, .treatment-links a) { background: var(--navy-surface); }
+[data-palette="indigo"] .treatment-links a:is(:hover, :focus-visible) { background: var(--navy-raised); }
+[data-palette="indigo"] :is(.hero, .inner-page .inner-head) { background: var(--indigo-hero); }
+[data-palette="indigo"] :is(.review-strip, .site-footer, .access, .atlas, .holep-faq, .career-feature, .patient-media-layout, .appointment-dialog, .renal-highlights-lead, .remote-guide .remote-steps li:first-child, .renal-viewer) {
+  background: var(--indigo-surface);
+}
+[data-palette="indigo"] .home-contact-section { background: var(--indigo-surface); }
+[data-palette="indigo"] .treatment-closing { --closing-surface: var(--indigo-surface); }
+[data-palette="indigo"] :is(#tratamientos.section, .guide-stage, .catalog-stage, .patient-media, .profile-editorial) { background: var(--indigo-paper); }
+[data-palette="indigo"] :is(.catalog-card, #tratamientos .treatments .card, .home-contact .inquiry-form, .holep-faq details[open]) { background: #f8fbfc; }
+[data-palette="indigo"] :is(.treatment-highlights, .career-consult, .remote-guide, .profile-intro, .home-form-heading, .catalog-copy, #tratamientos > .wrap, .holep-explanation) :is(h1,h2) em { color: var(--blue-highlight); }
+[data-palette="indigo"] .home-contact-intro :is(h1,h2) em { color: var(--blue-soft); }
+[data-palette="indigo"] :is(.treatment-highlight-icon, .contact-channel-icon, .access-icon) {
+  background: var(--indigo-paper);
+  border-color: var(--line);
+  color: var(--blue-highlight);
+}
+[data-palette="indigo"] :is(.home-office-list, .renal-highlights-lead, .career-feature, .remote-steps li:first-child) .treatment-highlight-icon,
+[data-palette="indigo"] :is(.contact-channel-icon, .access-icon, .review-controls button, .site-footer .social a) {
+  background: #b5ceff14;
+  border-color: var(--blue-rule);
+  color: var(--blue-soft);
+}
+[data-palette="indigo"] :is(.top .nav-appointment, .hero .actions .button.outline) {
+  border-color: var(--blue-soft);
+  background: #0a07346e;
+}
+[data-palette="indigo"] :is(.hero .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button:not(.outline),
+[data-palette="indigo"] .button.mobile-appointment:not([hidden]) {
+  border-color: var(--blue-soft);
+  background: var(--indigo-action);
+  color: #fff;
+}
+[data-palette="indigo"] :is(.hero .actions .button, .form-submit .button, .online-copy .button, .inner-online .inner-heading .button, .button.mobile-appointment, .top .nav-appointment):is(:hover, :focus-visible) { background: var(--blue-highlight); }
+[data-palette="indigo"] .online::after {
+  background: linear-gradient(90deg, #0a0734fa, #0a0877bc 40%, #0a073430 72%, transparent);
+}
+[data-palette="indigo"] .atlas-highlight { background-image: url("assets/vias-urinarias-atlas-luminoso.webp"); }
+[data-palette="indigo"] :is(.atlas-figure img, .atlas-highlight) { mix-blend-mode: normal; }
+[data-palette="indigo"] .atlas-figure img { filter: brightness(.94); mask-image: none; }
+[data-palette="indigo"] .atlas-highlight,
+[data-palette="indigo"] .atlas[data-active="ureteres"] .atlas-highlight { filter: brightness(1.09); }
+@media (max-width: 58rem) {
+  [data-palette="indigo"] [data-nav-ready] .main-navigation { background: var(--indigo-surface); }
+}
+@media (max-width: 48rem) {
+  [data-palette="indigo"] .online::after { background: linear-gradient(0deg, #0a0734, #0a0877d9 46%, transparent); }
 }

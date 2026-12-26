@@ -1,83 +1,105 @@
 (() => {
   const root = document.documentElement;
   const preferenceKey = "malventano-palette";
-  const url = new URL(location.href);
-  const preview = url.searchParams.get("paleta");
-  let saved;
-  try {
-    saved = localStorage.getItem(preferenceKey);
-  } catch {
-    // The switch also works for this page when storage is blocked.
-  }
-
-  let luminous = preview === "azul" || (preview !== "actual" && saved === "azul");
-  let toggle;
+  const palettes = [
+    { value: "actual", label: "Azul actual" },
+    { value: "azul", label: "Azul claro" },
+    { value: "indigo", label: "Índigo original" },
+  ];
+  const isPalette = value => palettes.some(palette => palette.value === value);
+  const preview = new URL(location.href).searchParams.get("paleta");
+  let current = "actual";
+  let picker;
   let media = [];
 
-  function applyPalette() {
-    if (luminous) root.dataset.palette = "azul";
-    else delete root.dataset.palette;
-    if (toggle) {
-      toggle.setAttribute("aria-checked", String(luminous));
-      toggle.title = luminous ? "Volver a la paleta actual" : "Probar la paleta azul luminosa";
-    }
-    for (const { element, attribute, original } of media) {
-      const next = luminous ? element.dataset.paletteSrc : original;
-      if (element.getAttribute(attribute) !== next) element.setAttribute(attribute, next);
+  function readPalette() {
+    try {
+      return localStorage.getItem(preferenceKey);
+    } catch {
+      return null;
     }
   }
 
   function storePalette() {
     try {
-      localStorage.setItem(preferenceKey, luminous ? "azul" : "actual");
+      localStorage.setItem(preferenceKey, current);
     } catch {
-      // Keep the current page usable without storage.
+      // The selected palette is also available in the URL.
     }
   }
 
+  function applyPalette() {
+    if (current === "actual") delete root.dataset.palette;
+    else root.dataset.palette = current;
+
+    if (picker) {
+      for (const input of picker.querySelectorAll("input")) {
+        input.checked = input.value === current;
+      }
+    }
+    for (const { element, attribute, original } of media) {
+      const next = current === "azul" ? element.dataset.paletteSrc
+        : current === "indigo" ? element.dataset.indigoSrc
+        : original;
+      const source = next || original;
+      if (element.getAttribute(attribute) !== source) element.setAttribute(attribute, source);
+    }
+  }
+
+  const saved = readPalette();
+  if (isPalette(preview)) {
+    current = preview;
+    storePalette();
+  } else if (isPalette(saved)) {
+    current = saved;
+  }
   applyPalette();
-  if (preview === "azul" || preview === "actual") storePalette();
 
   document.addEventListener("DOMContentLoaded", () => {
-    media = Array.from(document.querySelectorAll("[data-palette-src]"), (element) => {
+    media = [...document.querySelectorAll("[data-palette-src], [data-indigo-src]")].map(element => {
       const attribute = element.matches("video") ? "poster" : "src";
       return { element, attribute, original: element.getAttribute(attribute) };
     });
-    const brand = document.querySelector(".top .brand");
-    if (!brand) return;
 
-    const group = document.createElement("div");
-    group.className = "brand-palette";
-    toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "palette-switch";
-    toggle.setAttribute("role", "switch");
-    toggle.setAttribute("aria-label", "Paleta azul luminosa");
-    toggle.innerHTML = '<span class="palette-track" aria-hidden="true"></span><span class="palette-caption" aria-hidden="true">Azul claro</span>';
-    brand.before(group);
-    group.append(brand, toggle);
+    picker = document.createElement("details");
+    picker.className = "palette-switcher";
+    picker.innerHTML = `
+      <summary aria-label="Paletas de color" title="Paletas de color"><span class="palette-dot" aria-hidden="true"></span></summary>
+      <fieldset class="palette-options">
+        <legend>Paletas de color</legend>
+        ${palettes.map(({ value, label }) => `
+          <label><input type="radio" name="paleta" value="${value}"><span class="palette-swatch" aria-hidden="true"></span>${label}</label>
+        `).join("")}
+      </fieldset>`;
+    document.body.append(picker);
+    const trigger = picker.querySelector("summary");
     applyPalette();
 
-    toggle.addEventListener("click", () => {
-      luminous = !luminous;
+    picker.addEventListener("change", (event) => {
+      if (!isPalette(event.target.value)) return;
+      current = event.target.value;
       applyPalette();
       storePalette();
-      const current = new URL(location.href);
-      if (current.searchParams.has("paleta")) {
-        current.searchParams.set("paleta", luminous ? "azul" : "actual");
-        history.replaceState(history.state, "", current);
-      }
+      const url = new URL(location.href);
+      url.searchParams.set("paleta", current);
+      history.replaceState(history.state, "", url);
+    });
+    picker.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !picker.open) return;
+      event.preventDefault();
+      event.stopPropagation();
+      picker.open = false;
+      trigger.focus();
+    });
+    document.addEventListener("click", (event) => {
+      if (picker.open && !picker.contains(event.target)) picker.open = false;
     });
   }, { once: true });
 
   addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
-    try {
-      const savedPalette = localStorage.getItem(preferenceKey);
-      if (savedPalette) luminous = savedPalette === "azul";
-    } catch {
-      // Keep the palette already displayed in this tab.
-    }
+    const restored = readPalette();
+    if (isPalette(restored)) current = restored;
     applyPalette();
   });
 })();
