@@ -387,7 +387,7 @@ footer { background: #dbe4eb; }
 }
 .form-field :is(input, select, textarea):focus-visible { outline-color: #405c71; outline-offset: 2px; }
 .form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
-.form-submit .button { cursor: pointer; font-family: var(--sans); }
+.form-submit .button { width: 100%; justify-content: center; cursor: pointer; font-family: var(--sans); }
 .home-contact-section {
   position: relative;
   isolation: isolate;
@@ -2064,7 +2064,6 @@ html { scroll-padding-top: 5rem; }
   .holep-stage-controls:not([hidden]) { gap: .35rem; }
   .holep-stage-controls button { min-height: 3rem; overflow-wrap: anywhere; }
   .form-field :is(input,select,textarea) { font-size: max(16px,1rem); }
-  .form-submit .button { width: 100%; justify-content: center; }
   .treatment-closing .actions .text-link {
     display: inline-flex;
     align-items: center;
