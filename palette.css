@@ -175,8 +175,7 @@
 }
 [data-palette="azul"] .button:not(.outline),
 [data-palette="azul"] :is(.hero .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button:not(.outline),
-[data-palette="azul"] .button.mobile-appointment:not([hidden]),
-[data-palette="azul"] .atlas-controls::before {
+[data-palette="azul"] .button.mobile-appointment:not([hidden]) {
   border-color: #9de4f7;
   background: var(--palette-action);
   color: #fff;
