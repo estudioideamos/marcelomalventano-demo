@@ -99,6 +99,7 @@
   background: var(--palette-surface);
 }
 [data-palette="azul"] .treatment-closing { --closing-surface: var(--palette-surface); }
+[data-palette="azul"] .catalog-appointment { --catalog-appointment-surface: var(--palette-surface); }
 [data-palette="azul"] :is(#tratamientos.section, .guide-stage, .catalog-stage, .patient-media, .profile-editorial) {
   background: var(--palette-paper);
 }

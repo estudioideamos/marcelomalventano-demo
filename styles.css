@@ -2528,7 +2528,65 @@ main h2:is(#atlas-title, #patient-media-title),
 :is(.career-editorial, .career-consult, .remote-guide, .profile-editorial, .catalog-grid, .patient-media),
 #tratamientos.section { padding-block: var(--section-space); }
 .reviews-section, .reviews-section + #online { padding-top: calc(var(--section-space) * .7); }
-.inner-catalog .catalog-grid { gap: clamp(1rem, 2.5vw, 2rem); }
+.inner-catalog .catalog-grid {
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding-bottom: clamp(1.5rem, 3.5vw, 3.25rem);
+}
+.catalog-appointment {
+  --catalog-appointment-surface: linear-gradient(115deg, var(--dark), var(--navy-surface));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(16rem, 26vw, 21rem);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  margin-bottom: clamp(1.75rem, 4vw, 3.5rem);
+  padding: clamp(1.35rem, 4vw, 3.5rem);
+  border: 1px solid var(--blue-rule);
+  border-radius: var(--panel-radius);
+  color: var(--light);
+  background: radial-gradient(ellipse at 95% 0%, #78d5ff26, transparent 65%), var(--catalog-appointment-surface);
+  box-shadow: 0 .8rem 1.8rem #0e3b651c;
+}
+.catalog-stage#tratamientos .catalog-appointment h2 {
+  max-width: 23ch;
+  font-size: clamp(1.85rem, 1.25rem + 2.05vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-align: start;
+  text-wrap: balance;
+}
+.catalog-appointment p {
+  max-width: 46ch;
+  margin-top: .9rem;
+  color: #e0f1fd;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.catalog-appointment-actions {
+  display: grid;
+  gap: .45rem;
+}
+.inner-catalog .catalog-appointment .button.light {
+  min-block-size: 3.5rem;
+  padding-inline: 1rem;
+  border-color: var(--blue-soft);
+  background: var(--blue-soft);
+  color: #112b4b;
+  box-shadow: 0 .35rem 1rem #071d4440;
+}
+.inner-catalog .catalog-appointment .button.light:is(:hover, :focus-visible) {
+  background: #fff;
+  color: #112b4b;
+}
+.catalog-appointment-actions .text-link {
+  display: grid;
+  place-items: center;
+  min-block-size: 2.75rem;
+  color: inherit;
+  text-underline-offset: .3em;
+}
+@media (max-width: 48rem) {
+  .catalog-appointment { grid-template-columns: minmax(0, 1fr); }
+}
 
 #tratamientos .treatments .card, .catalog-card {
   overflow: clip;
