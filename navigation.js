@@ -80,6 +80,7 @@ function setupMobileAppointment() {
   trigger.hidden = true;
 
   const panel = document.createElement("dialog");
+  const icons = new URL("assets/treatment-icons.svg?v=iconos-planos", document.currentScript.src);
   panel.id = "mobile-appointment-dialog";
   panel.className = "appointment-dialog";
   panel.setAttribute("aria-labelledby", "mobile-appointment-title");
@@ -93,9 +94,9 @@ function setupMobileAppointment() {
         </form>
       </header>
       <ul class="appointment-methods">
-        <li><a class="appointment-direct" data-appointment="whatsapp">Escribir por WhatsApp</a></li>
-        <li><a data-appointment="phone">Llamar al consultorio</a></li>
-        <li><a data-appointment="form">Ir al formulario</a></li>
+        <li><a class="appointment-direct" data-appointment="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${icons}#contact-chat"></use></svg>Escribir por WhatsApp</a></li>
+        <li><a data-appointment="phone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${icons}#contact-phone"></use></svg>Llamar al consultorio</a></li>
+        <li><a data-appointment="form"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="${icons}#options"></use></svg>Ir al formulario</a></li>
       </ul>
     </div>`;
   panel.querySelector('[data-appointment="whatsapp"]').href = whatsapp.href;

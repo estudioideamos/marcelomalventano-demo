@@ -59,21 +59,20 @@ if (anatomy) {
   });
   motionPreference.addEventListener("change", () => captionAnimation?.cancel());
 }
-const holepNavigation = document.querySelector(".holep-marquee");
-const treatmentLinks = holepNavigation?.querySelector(".marquee-group").querySelectorAll("a");
-const treatmentFaqLink = treatmentLinks?.[2];
-const treatmentFaq = treatmentFaqLink ? document.querySelector(treatmentFaqLink.hash) : null;
-const holepRecovery = document.getElementById("alta-y-recuperacion");
+const treatmentNavigation = document.querySelector(".treatment-index");
+const treatmentLinks = treatmentNavigation?.querySelectorAll("a");
+const treatmentFaq = treatmentNavigation && document.querySelector(".holep-faq");
+const treatmentRecovery = document.getElementById("alta-y-recuperacion");
 
 function openLinkedRecovery() {
-  if (location.hash === "#alta-y-recuperacion" && holepRecovery) holepRecovery.open = true;
+  if (location.hash === "#alta-y-recuperacion" && treatmentRecovery) treatmentRecovery.open = true;
 }
 
-if (holepNavigation) {
+if (treatmentNavigation && treatmentRecovery) {
   openLinkedRecovery();
   addEventListener("hashchange", openLinkedRecovery);
-  holepNavigation.addEventListener("click", (event) => {
-    if (event.target.closest('a[href="#alta-y-recuperacion"]')) holepRecovery.open = true;
+  treatmentNavigation.addEventListener("click", (event) => {
+    if (event.target.closest('a[href="#alta-y-recuperacion"]')) treatmentRecovery.open = true;
   });
 }
 
@@ -118,11 +117,15 @@ function updateProgress() {
   progressFrame = requestAnimationFrame(() => {
     const distance = document.documentElement.scrollHeight - innerHeight;
     progress.style.setProperty("--progress", distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0);
-    if (treatmentFaq) {
-      const section = treatmentFaq.getBoundingClientRect().top > innerHeight * .35
-        ? treatmentLinks[0].hash
-        : holepRecovery.open ? "#alta-y-recuperacion" : treatmentFaqLink.hash;
-      for (const link of holepNavigation.querySelectorAll(".marquee-group:not(.marquee-copy) a")) {
+    if (treatmentFaq && treatmentRecovery) {
+      const readingLine = Math.max(innerHeight * .34, treatmentNavigation.getBoundingClientRect().bottom + 24);
+      const recovery = treatmentRecovery.getBoundingClientRect();
+      let section = treatmentLinks[0].hash;
+      if (treatmentFaq.getBoundingClientRect().top <= readingLine) section = `#${treatmentFaq.id}`;
+      if (treatmentRecovery.open && recovery.top <= readingLine && recovery.bottom > readingLine) {
+        section = `#${treatmentRecovery.id}`;
+      }
+      for (const link of treatmentLinks) {
         if (link.hash === section) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       }

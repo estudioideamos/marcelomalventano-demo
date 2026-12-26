@@ -71,3 +71,24 @@ if (form) {
 
   form.hidden = false;
 }
+
+if (navigator.clipboard?.writeText) {
+  for (const button of document.querySelectorAll("[data-copy-address]")) {
+    const address = document.getElementById(button.dataset.copyAddress);
+    const status = button.parentElement.querySelector(".office-copy-status");
+    let clearStatus;
+
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      clearTimeout(clearStatus);
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        status.textContent = "Dirección copiada.";
+        clearStatus = setTimeout(() => { status.textContent = ""; }, 2800);
+      } catch {
+        status.textContent = "Podés seleccionar y copiar la dirección.";
+      }
+    });
+  }
+}

@@ -182,7 +182,6 @@
   color: #fff;
 }
 [data-palette="azul"] :is(.button, .top .nav-appointment):is(:hover,:focus-visible) { background: #233b86; }
-[data-palette="azul"] .appointment-methods .appointment-direct { background: #1c5586; }
 [data-palette="azul"] .online::after {
   background: linear-gradient(90deg, #1b3888fa, #2453bbdb 30%, #237ab977 57%, transparent 91%),
     linear-gradient(0deg,#152e87a6,transparent 58%);
