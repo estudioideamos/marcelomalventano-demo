@@ -84,7 +84,6 @@ function setupMobileAppointment() {
   panel.id = "mobile-appointment-dialog";
   panel.className = "appointment-dialog";
   panel.setAttribute("aria-labelledby", "mobile-appointment-title");
-  panel.setAttribute("data-lenis-prevent", "");
   panel.innerHTML = `
     <div class="appointment-dialog-content">
       <header class="appointment-dialog-heading">

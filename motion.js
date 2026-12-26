@@ -1,24 +1,54 @@
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 const precisePointer = matchMedia("(hover: hover) and (pointer: fine)");
-let smoothScroll;
+const smoothWheel = matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+let lenisModule;
+let lenis;
+let wheelFrame = 0;
 
-function configureScroll() {
-  smoothScroll?.destroy();
-  smoothScroll = undefined;
+async function enableSmoothWheel() {
+  if (!smoothWheel.matches || lenis) return;
+  lenisModule ??= import("./assets/lenis-1.3.32.min.js").catch(() => null);
+  const module = await lenisModule;
+  if (!module || !smoothWheel.matches || lenis) return;
 
-  if (!motionPreference.matches && typeof window.Lenis === "function") {
-    smoothScroll = new window.Lenis({
-      autoRaf: true,
-      lerp: .075,
-      wheelMultiplier: .8,
-      syncTouch: false,
-      prevent: (element) => element.matches(".review-track, .main-navigation"),
-    });
-  }
+  lenis = new module.default({
+    autoRaf: false,
+    smoothWheel: true,
+    syncTouch: false,
+    wheelMultiplier: .53,
+    lerp: .062,
+    prevent: element => element.matches(".review-track, .main-navigation, .palette-options, dialog, textarea, video"),
+  });
 }
 
-configureScroll();
-motionPreference.addEventListener("change", configureScroll);
+function runWheelFrame(time) {
+  wheelFrame = 0;
+  lenis?.raf(time);
+  if (lenis?.isScrolling === "smooth") wheelFrame = requestAnimationFrame(runWheelFrame);
+}
+
+addEventListener("wheel", () => {
+  if (!lenis) {
+    void enableSmoothWheel();
+  } else if (!wheelFrame) {
+    wheelFrame = requestAnimationFrame(runWheelFrame);
+  }
+}, { passive: true });
+addEventListener("load", () => {
+  if ("requestIdleCallback" in window) requestIdleCallback(enableSmoothWheel, { timeout: 1200 });
+  else setTimeout(enableSmoothWheel, 150);
+}, { once: true });
+smoothWheel.addEventListener("change", () => {
+  if (smoothWheel.matches) {
+    void enableSmoothWheel();
+    return;
+  }
+  cancelAnimationFrame(wheelFrame);
+  wheelFrame = 0;
+  lenis?.destroy();
+  lenis = undefined;
+});
+
 const holepGuide = document.querySelector(".holep-guide");
 const anatomy = holepGuide?.querySelector(".holep-anatomy[data-stage]");
 if (anatomy) {

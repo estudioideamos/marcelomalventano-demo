@@ -37,9 +37,9 @@
         input.checked = input.value === current;
       }
     }
-    for (const { element, attribute, original } of media) {
-      const next = current === "azul" ? element.dataset.paletteSrc
-        : current === "indigo" ? element.dataset.indigoSrc
+    for (const { element, attribute, original, light, indigo } of media) {
+      const next = current === "azul" ? light
+        : current === "indigo" ? indigo
         : original;
       const source = next || original;
       if (element.getAttribute(attribute) !== source) element.setAttribute(attribute, source);
@@ -56,9 +56,20 @@
   applyPalette();
 
   document.addEventListener("DOMContentLoaded", () => {
-    media = [...document.querySelectorAll("[data-palette-src], [data-indigo-src]")].map(element => {
+    media = [...document.querySelectorAll("[data-palette-src], [data-indigo-src]")].flatMap(element => {
       const attribute = element.matches("video") ? "poster" : "src";
-      return { element, attribute, original: element.getAttribute(attribute) };
+      const entries = [];
+      if (element.hasAttribute("srcset")) {
+        entries.push({
+          element, attribute: "srcset", original: element.getAttribute("srcset"),
+          light: element.dataset.paletteSrcset,
+        });
+      }
+      entries.push({
+        element, attribute, original: element.getAttribute(attribute),
+        light: element.dataset.paletteSrc, indigo: element.dataset.indigoSrc,
+      });
+      return entries;
     });
 
     picker = document.createElement("details");

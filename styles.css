@@ -1,3 +1,28 @@
+@font-face {
+  font-family: Roboto;
+  src: url("assets/roboto-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Roboto;
+  src: url("assets/roboto-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Poppins;
+  src: url("assets/poppins-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Oswald;
+  src: url("assets/oswald-latin.woff2") format("woff2");
+  font-weight: 300 500;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --paper: #ffffff;
@@ -942,7 +967,7 @@ html { scroll-padding-top: 5rem; }
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: url("assets/vias-urinarias-azul.jpg") center / 100% 100% no-repeat;
+  background: url("assets/vias-urinarias-azul.webp") center / 100% 100% no-repeat;
   filter: brightness(1.09) saturate(1.03);
   mask-image: radial-gradient(ellipse 18% 24% at 29% 18%, black 46%, transparent 100%),
               radial-gradient(ellipse 18% 24% at 70% 18%, black 46%, transparent 100%);
@@ -1634,54 +1659,6 @@ html { scroll-padding-top: 5rem; }
 }
 .inner-reading .reading > a:not(.button) { display: block; width: fit-content; text-underline-offset: .23em; }
 .inner-reading .button { margin-block: 1rem .5rem; }
-.editorial-intro { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .editorial-intro:not([hidden]) {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    padding: 1.5rem;
-    pointer-events: none;
-    color: var(--light);
-    background: radial-gradient(ellipse at 70% 15%,#31404b,#171f2b 68%);
-    animation: editorial-intro-reveal 1.35s cubic-bezier(.76,0,.24,1) both;
-  }
-  body:focus-within .editorial-intro { display: none; }
-  .editorial-intro-mark {
-    display: grid;
-    justify-items: center;
-    gap: 1rem;
-    width: clamp(4.75rem,11vw,8rem);
-  }
-  .editorial-intro-mark::before {
-    content: "";
-    width: 100%;
-    aspect-ratio: 144 / 164;
-    background: var(--lime);
-    mask: url("assets/monograma-malventano.svg") center / contain no-repeat;
-    animation: editorial-intro-mark .55s cubic-bezier(.2,.75,.25,1) both;
-  }
-  .editorial-intro-mark::after {
-    content: "";
-    display: block;
-    height: 1px;
-    width: 75%;
-    background: var(--lime);
-    animation: editorial-intro-line .6s .12s ease both;
-  }
-  @keyframes editorial-intro-reveal {
-    0%, 55% { clip-path: polygon(0 0,100% 0,100% 100%,0 100%); }
-    80% { clip-path: polygon(0 0,100% 0,100% 38%,0 68%); }
-    100% { clip-path: polygon(0 0,100% 0,100% 0,0 0); visibility: hidden; }
-  }
-  @keyframes editorial-intro-mark {
-    from { opacity: 0; transform: translateY(.65rem) scale(.84); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes editorial-intro-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-}
 .career-editorial {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
