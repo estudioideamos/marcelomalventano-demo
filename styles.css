@@ -866,8 +866,7 @@ html { scroll-padding-top: 5rem; }
   height: 2.45rem;
 }
 .access-grid a:hover .access-icon, .access-grid a:focus-visible .access-icon {
-  border-color: #63daf6;
-  box-shadow: inset 0 1px #e6f8ff52, 0 0 .8rem #00c9ee33;
+  border-color: #a6daff;
 }
 .access-grid .access-review strong { color: var(--lime); }
 @media (max-width: 44rem) {
@@ -1221,7 +1220,7 @@ html { scroll-padding-top: 5rem; }
   letter-spacing: -.075em;
   font-variant-numeric: lining-nums tabular-nums;
 }
-.review-number span, .review-score p:last-child { color: #c5d2db; }
+.review-score p:last-child { color: #c5d2db; }
 .review-stars { margin: .65rem 0 .24rem; color: var(--lime); font-size: 1.04rem; letter-spacing: .16em; }
 .review-context { min-width: 0; padding: clamp(1.4rem,3.7vw,3.2rem); }
 .review-context h2 {
@@ -1746,12 +1745,16 @@ html { scroll-padding-top: 5rem; }
   margin-bottom: .85rem;
 }
 :is(.treatment-highlight-icon, .contact-channel-icon, .access-icon) {
-  border: 1px solid #91bddb80;
-  border-radius: .8rem;
-  background:
-    radial-gradient(ellipse at 22% 8%, #4c81a1a1, transparent 70%),
-    linear-gradient(145deg, #234d6c, #0b2037 78%);
-  box-shadow: inset 0 1px #d9f4ff42, inset 0 0 0 2px #a3d9ff0e, 0 .18rem .45rem #071c3030;
+  border: 1px solid #759eb44d;
+  border-radius: .65rem;
+  background: #e3edf4;
+  color: #164667;
+}
+:is(.home-office-list, .renal-highlights-lead, .career-feature, .remote-steps li:first-child) .treatment-highlight-icon,
+:is(.contact-channel-icon, .access-icon) {
+  border-color: var(--blue-rule);
+  background: #c6e7ff14;
+  color: #bfdef2;
 }
 .treatment-highlights h3 { font-size: clamp(1.2rem,2.1vw,1.8rem); }
 .treatment-highlights p { margin-top: .35rem; line-height: 1.45; }
@@ -2292,10 +2295,13 @@ html { scroll-padding-top: 5rem; }
 .button, .nav-appointment,
 :is(.hero .actions, .treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button {
   min-height: 3.25rem;
-  padding-inline: clamp(1.25rem, 2.35vw, 2rem);
+  min-inline-size: min(100%, 13rem);
+  padding-inline: clamp(1.5rem, 2.7vw, 2.35rem);
   border-radius: 100px;
   text-align: center;
 }
+.hero .actions { flex-wrap: wrap; }
+.top .nav-appointment-desktop { min-inline-size: clamp(10.5rem, 15vw, 14rem); }
 .button, .nav-appointment,
 .text-link, .treatment-cover-link, .review-action, .catalog-link,
 .treatment-closing .actions :is(.button, .text-link),

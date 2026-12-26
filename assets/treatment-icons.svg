@@ -1,294 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="porcelain" x2=".75" y2="1">
-      <stop stop-color="#f2fbff"/>
-      <stop offset=".44" stop-color="#b8e3f9"/>
-      <stop offset="1" stop-color="#558bad"/>
-    </linearGradient>
-    <linearGradient id="steel" x2=".85" y2="1">
-      <stop stop-color="#95cbeb"/>
-      <stop offset=".46" stop-color="#3d7aa5"/>
-      <stop offset="1" stop-color="#163a5e"/>
-    </linearGradient>
-    <linearGradient id="glass" x2=".8" y2="1">
-      <stop stop-color="#275d82"/>
-      <stop offset="1" stop-color="#0a2039"/>
-    </linearGradient>
-    <linearGradient id="cyan" x2=".8" y2="1">
-      <stop stop-color="#e4fcff"/>
-      <stop offset=".42" stop-color="#69e7ff"/>
-      <stop offset="1" stop-color="#00a3cb"/>
-    </linearGradient>
-    <radialGradient id="lens" cx=".36" cy=".32" r=".7">
-      <stop stop-color="#c3f7ff"/>
-      <stop offset=".45" stop-color="#258ab3"/>
-      <stop offset="1" stop-color="#0c3056"/>
-    </radialGradient>
     <path fill-rule="evenodd" clip-rule="evenodd" d="M307.546 52.5655C273.709 18.685 228.706 0.0171895 180.756 0C81.951 0 1.53846 80.404 1.50408 179.235C1.48689 210.829 9.74646 241.667 25.4319 268.844L0 361.736L95.0236 336.811C121.203 351.096 150.683 358.616 180.679 358.625H180.756C279.544 358.625 359.966 278.212 360 179.381C360.017 131.483 341.392 86.4547 307.546 52.5741V52.5655ZM180.756 328.354H180.696C153.966 328.346 127.744 321.16 104.865 307.589L99.4242 304.358L43.034 319.149L58.0834 264.168L54.5423 258.53C39.6304 234.809 31.749 207.391 31.7662 179.244C31.8006 97.1036 98.6334 30.2707 180.817 30.2707C220.61 30.2879 258.015 45.8015 286.145 73.9665C314.276 102.123 329.755 139.562 329.738 179.364C329.703 261.513 262.871 328.346 180.756 328.346V328.354ZM262.475 216.777C257.997 214.534 235.978 203.704 231.869 202.209C227.761 200.713 224.779 199.966 221.796 204.452C218.814 208.939 210.228 219.029 207.615 222.011C205.002 225.002 202.389 225.372 197.911 223.128C193.434 220.885 179.003 216.158 161.891 200.902C148.578 189.024 139.587 174.362 136.975 169.875C134.362 165.389 136.7 162.965 138.934 160.739C140.945 158.728 143.412 155.505 145.655 152.892C147.899 150.279 148.638 148.406 150.133 145.423C151.629 142.432 150.881 139.82 149.764 137.576C148.646 135.333 139.691 113.287 135.952 104.323C132.316 95.5909 128.621 96.777 125.879 96.6309C123.266 96.5019 120.284 96.4762 117.293 96.4762C114.302 96.4762 109.454 97.5935 105.346 102.08C101.238 106.566 89.6691 117.404 89.6691 139.441C89.6691 161.478 105.716 182.785 107.959 185.776C110.202 188.767 139.544 234.001 184.469 253.408C195.153 258.023 203.498 260.782 210.004 262.845C220.731 266.257 230.494 265.776 238.212 264.624C246.816 263.335 264.71 253.786 268.44 243.326C272.17 232.866 272.17 223.893 271.053 222.028C269.936 220.163 266.945 219.037 262.467 216.794L262.475 216.777Z" id="whatsapp-mark"/>
   </defs>
-
-  <symbol id="city" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M6 48V31l10-6 9 6v21H9ZM40 49V25l8-8 10 7v24l-6 5H40Z" fill="url(#glass)" stroke="#81b9dd" stroke-width="1.5"/>
-      <path d="M16 26v26m32-34v33M10 34l3-1m-3 6 3-1m-3 6 3-1m6-10 2 1m-2 4 2 1m31-11 2 1m-2 5 2 1m-2 5 2 1" fill="none" stroke="#a8dcf8" stroke-width="1.35"/>
-      <path d="M25 53l2-37 5-8 5 8 2 37Z" fill="url(#porcelain)" stroke="#d8f1ff" stroke-width="1.3"/>
-      <path d="M32 9v44h7l-2-37Z" fill="url(#steel)"/>
-      <path d="M29 19h5m9 12 2-2m-2 8 2-2m-2 8 2-2M9 53h45m-38 5h32" stroke="#7ae6fa" stroke-width="1.5" fill="none"/>
-      <path d="M9 18h11m33-7h6" stroke="#76aed1" stroke-linecap="round" opacity=".65"/>
-    </g>
+  <symbol id="city" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M3 20v-8h4v8H3Zm6 0V8l3-5 3 5v12H9Zm8 0v-8l4-2v10h-4Z"/>
+    <path d="M2 21h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
   </symbol>
-
-  <symbol id="house" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M8 33 28 14l21 19v18l-9 5H12V33Z" fill="url(#steel)" stroke="#a5d6f1" stroke-width="1.5"/>
-      <path d="M29 16 41 32v23l8-4V33l-8-10Z" fill="url(#glass)"/>
-      <path d="M6 34 28 11l22 22-4 4-18-18L10 37Z" fill="url(#porcelain)" stroke="#d1f0ff" stroke-width="1.2"/>
-      <path d="M25 37h9v18h-9zM15 37h7v9h-7z" fill="url(#glass)" stroke="#aae6ff" stroke-width="1.3"/>
-      <path d="M18.5 37v9m-3-4.5h6m9 6h.5m-24 9h49" fill="none" stroke="#a8deff" stroke-width="1.4"/>
-      <path d="M49 44c0-3 2.5-7 6-11 3.5 4 5 8 5 11a5.5 5.5 0 0 1-11 0Z" fill="url(#cyan)" stroke="#a8eeff" stroke-width="1.2"/>
-      <path d="M55 43v13" stroke="#92c6e1" stroke-width="1.5"/>
-      <path d="M34 23v6m-3-3h6" stroke="#55e1ff" stroke-width="1.35"/>
-    </g>
+  <symbol id="house" viewBox="0 0 24 24">
+    <path fill="currentColor" d="m2 11 10-8 10 8-2 2-2-1.6V21h-5v-6h-3v6H6v-9.6L4 13l-2-2Z"/>
   </symbol>
-
-  <symbol id="video-call" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M28 46h8l3 8H25Z" fill="url(#steel)" stroke="#8ac5e7" stroke-width="1.5"/>
-      <rect x="7" y="10" width="50" height="37" rx="6" fill="url(#porcelain)" stroke="#cdefff" stroke-width="1.3"/>
-      <rect x="10" y="13" width="44" height="28" rx="3" fill="url(#glass)" stroke="#325f82"/>
-      <rect x="14" y="17" width="24" height="20" rx="3" fill="#1a4269" stroke="#5894bd"/>
-      <circle cx="26" cy="24" r="3.6" fill="url(#cyan)"/>
-      <path d="M18 34a8 8 0 0 1 16 0Z" fill="url(#steel)" stroke="#87dfff" stroke-width="1.3"/>
-      <rect x="41" y="17" width="9" height="8" rx="2" fill="#67e1fa"/>
-      <path d="M44 19.5h3v3h-3zm-3 10h8m-8 4h6" stroke="#2d617f" fill="none" stroke-width="1.15"/>
-      <path d="M41 29h8m-8 5h5M22 55h20" stroke="#9adbfa" stroke-width="1.4"/>
-      <circle cx="32" cy="44" r="1" fill="#0d4e70"/>
-    </g>
+  <symbol id="video-call" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4Zm6.5 4L16 11l-5.5 3V8Z"/>
+    <path d="M12 18v3m-5 0h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
   </symbol>
-
-  <symbol id="reviews" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M21 43l-5 13 9-2 5 5 3-13m9-3 5 13-9-2-5 5-3-13" fill="url(#steel)" stroke="#8ac7ee" stroke-width="1.4"/>
-      <circle cx="32" cy="27" r="21" fill="url(#porcelain)" stroke="#ceefff" stroke-width="1.4"/>
-      <circle cx="32" cy="27" r="17.4" fill="url(#glass)" stroke="#1c4d71" stroke-width="1.2"/>
-      <circle cx="32" cy="27" r="14.4" fill="none" stroke="#80c3e7" stroke-opacity=".7" stroke-dasharray="1 3"/>
-      <path d="m32 15 3.8 7.7 8.5 1.2-6.2 6 1.5 8.5-7.6-4-7.6 4 1.5-8.5-6.2-6 8.5-1.2Z" fill="url(#cyan)" stroke="#d9f8ff" stroke-width="1.1"/>
-      <path d="m32 15 .2 12 12.1-3.1-6.2 6 1.5 8.5-7.4-11.4L24.4 38.4l1.5-8.5-6.2-6 12.5 3.1Z" fill="#0096bc" fill-opacity=".48"/>
-    </g>
+  <symbol id="reviews" viewBox="0 0 24 24">
+    <path fill="currentColor" d="m12 2 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2L5.9 21l1.2-6.8-4.9-4.9 6.8-1L12 2Z"/>
   </symbol>
-
-  <symbol id="contact-pin" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="m5 47 16-6 22 3 16 6-15 8-24-3Z" fill="url(#glass)" stroke="#86c4e7" stroke-width="1.45"/>
-      <path d="m21 41-1 14m23-11 1 14M9 48l12 2 12-4m-13 4 23 3 10-4" fill="none" stroke="#73accb" stroke-width="1.35"/>
-      <path d="M32 51C23 41 16 32 16 23a16 16 0 0 1 32 0c0 9-7 18-16 28Z" fill="url(#cyan)" stroke="#d9f7ff" stroke-width="1.45"/>
-      <path d="M31 49c6-10 14-18 14-26 0-7-5-13-11-15 9 1 14 7 14 15 0 9-7 18-16 28Z" fill="#0086b9" opacity=".58"/>
-      <circle cx="32" cy="23" r="8" fill="url(#glass)" stroke="#e0f9ff" stroke-width="1.5"/>
-      <path d="M21 20a12 12 0 0 1 6-8m1 11a4 4 0 0 1 4-4" fill="none" stroke="#e1f9ff" stroke-width="1.35"/>
-    </g>
+  <symbol id="contact-pin" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 4.5 7 12 7 12s7-7.5 7-12a7 7 0 0 0-7-7Zm0 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
   </symbol>
-
-  <symbol id="contact-phone" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 13c-7 6-5 18 8 32 13 13 25 16 32 8l5-6a3 3 0 0 0-1-4l-9-7a3 3 0 0 0-4 0l-6 5c-5-2-12-9-14-14l5-6a3 3 0 0 0 0-4l-7-9a3 3 0 0 0-4-1Z" fill="url(#porcelain)" stroke="#dcf5ff" stroke-width="1.4"/>
-      <path d="M9 20c0 10 5 19 14 27 11 10 21 12 27 7l-3-6c-6 3-14 1-25-9-6-6-10-12-13-19Z" fill="url(#steel)"/>
-      <path d="m14 13 9 9m19 19 11 8m-33-6c4 4 9 7 13 8" fill="none" stroke="#21537b" stroke-width="1.6"/>
-      <path d="M37 7a21 21 0 0 1 20 20M37 14a14 14 0 0 1 13 13m-13-6a7 7 0 0 1 6 6" fill="none" stroke="#6de8ff" stroke-width="1.75"/>
-    </g>
+  <symbol id="contact-phone" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 3a2 2 0 0 1 2.8.2l3.3 4a1.6 1.6 0 0 1-.1 2.1l-1.6 1.6a14 14 0 0 0 4.7 4.7l1.6-1.6a1.6 1.6 0 0 1 2.1-.1l4 3.3a2 2 0 0 1 .2 2.8l-1.5 1.5c-2.5 2.5-8.1.3-13-4.6S-.6 6.4 2.1 3.9L4 3Z"/>
   </symbol>
-
-  <symbol id="contact-envelope" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="M10 23 28 9a6 6 0 0 1 8 0l18 14v25H10Z" fill="url(#steel)" stroke="#94c6e5" stroke-width="1.5"/>
-      <rect x="17" y="12" width="30" height="29" rx="3" fill="url(#porcelain)" stroke="#d9f5ff" stroke-width="1.3"/>
-      <path d="M22 18h12m-12 5h19m-19 5h14m-8 5h9" stroke="#3e769e" stroke-width="1.35"/>
-      <path d="m8 23 24 13 24-13v25a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6Z" fill="url(#steel)" stroke="#c3e8fa" stroke-width="1.5"/>
-      <path d="m10 49 16-16m28 16L38 33" fill="none" stroke="#a8ddf5" stroke-width="1.5"/>
-      <path d="m8 24 20 14a7 7 0 0 0 8 0l20-14" fill="none" stroke="#b0f5ff" stroke-width="1.55"/>
-      <path d="M14 50h12" stroke="#79dff8" stroke-width="1.4"/>
-      <circle cx="44" cy="16" r="3.5" fill="url(#cyan)" stroke="#d5fbff"/>
-    </g>
+  <symbol id="contact-envelope" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4.5 4.5h15c1 0 1.8.5 2.2 1.3l-9.1 6.6a1 1 0 0 1-1.2 0L2.3 5.8a2.5 2.5 0 0 1 2.2-1.3ZM2 8l8.2 6a3 3 0 0 0 3.6 0L22 8v9A2.5 2.5 0 0 1 19.5 19.5h-15A2.5 2.5 0 0 1 2 17V8Z"/>
   </symbol>
-
-  <symbol id="contact-chat" viewBox="0 0 64 64">
-    <svg x="8" y="8" width="48" height="48" viewBox="0 0 360 362">
-      <use href="#whatsapp-mark" fill="#c5edff"/>
-    </svg>
+  <symbol id="contact-chat" viewBox="0 0 24 24">
+    <svg x="2" y="2" width="20" height="20" viewBox="0 0 360 362"><use href="#whatsapp-mark" fill="currentColor"/></svg>
   </symbol>
-
-  <symbol id="conversation" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="M27 28h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-4v7l-9-7H27a6 6 0 0 1-6-6V34a6 6 0 0 1 6-6Z" fill="url(#steel)" stroke="#8fc7e9" stroke-width="1.4"/>
-      <path d="M40 44h11m-15 4h9" stroke="#a0dbf8" stroke-width="1.4"/>
-      <path d="M13 9h31a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H26l-12 8v-8h-1a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6Z" fill="url(#porcelain)" stroke="#d7f3ff" stroke-width="1.4"/>
-      <rect x="11" y="13" width="35" height="19" rx="3" fill="url(#glass)" stroke="#679cbf"/>
-      <path d="M14 23h7l4-6 5 11 4-5h9" fill="none" stroke="#80ecff" stroke-width="2"/>
-      <path d="M15 17h4m18 11h5" stroke="#84aac5" stroke-width="1.2"/>
-    </g>
+  <symbol id="conversation" viewBox="0 0 24 24">
+    <path d="M14 10h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-4a2 2 0 0 1-2-2v-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    <path fill="currentColor" d="M5 3h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3v-3a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2Z"/>
   </symbol>
-
-  <symbol id="options" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <rect x="13" y="11" width="39" height="46" rx="6" fill="url(#steel)" stroke="#b4ddf5" stroke-width="1.5"/>
-      <rect x="17" y="15" width="31" height="37" rx="3" fill="url(#porcelain)" stroke="#d3f3ff"/>
-      <path d="M25 11V8h15v3l-1 8H26Z" fill="url(#cyan)" stroke="#d4fbff" stroke-width="1.4"/>
-      <path d="M29 12h7m-5 13h12m-12 9h12m-12 9h9" stroke="#376b8b" stroke-width="1.5"/>
-      <path d="m21 25 2 2 4-4m-6 11 2 2 4-4m-6 11 2 2 4-4" fill="none" stroke="#0079a1" stroke-width="2"/>
-      <path d="M17 54h25m14-33h3m-3 7h3m-3 7h3" stroke="#74dff9" stroke-width="1.3"/>
-    </g>
+  <symbol id="options" viewBox="0 0 24 24">
+    <path d="M8 5H5v16h14V5h-3m-8 0V3h8v4H8V5Zm0 7 1 1 2-2m-3 6 1 1 2-2m3-4h2m-2 5h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
-
-  <symbol id="research" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="M7 20q13-4 25 4 12-8 25-4v30q-14-2-25 6-11-8-25-6Z" fill="url(#steel)" stroke="#91c8e8" stroke-width="1.5"/>
-      <path d="M11 17q11-3 21 5 10-8 21-5v28q-11-3-21 5-10-8-21-5Z" fill="url(#porcelain)" stroke="#d6f0ff" stroke-width="1.4"/>
-      <path d="M32 23v27m-17-2q9 0 17 5 8-5 17-5m-33-24q6 .3 11 4m-11 2q6 .3 11 4m-11 2q6 .3 11 4m10-12q5-4 11-4m-11 10q5-4 11-4m-11 10q5-4 11-4" fill="none" stroke="#42799e" stroke-width="1.4"/>
-      <path d="m39 21 6-3v13l-3-2-3 4Z" fill="url(#cyan)" stroke="#009cc3" stroke-width="1.2"/>
-      <path d="M32 6v8m-4-4h8m7 1 4-4m-26 0 3 4" fill="none" stroke="#83eaff" stroke-width="1.5"/>
-    </g>
+  <symbol id="research" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M2 4c4-1 7 0 9 2v14c-2-2-5-3-9-2V4Zm20 0c-4-1-7 0-9 2v14c2-2 5-3 9-2V4Z"/>
   </symbol>
-
-  <symbol id="scope" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path d="M11 53h24c9 0 15-6 15-15V23" fill="none" stroke="#152e49" stroke-width="7"/>
-      <path d="M11 51h24c8 0 13-5 13-13V23" fill="none" stroke="#93cff3" stroke-width="2"/>
-      <path d="M34 16h10v15H34zm-9 3h9v9h-9z" fill="url(#steel)" stroke="#afddf8" stroke-width="1.4"/>
-      <path d="M10 16h18v15H10a5 5 0 0 1-5-5v-5a5 5 0 0 1 5-5Z" fill="url(#porcelain)" stroke="#d8f2ff" stroke-width="1.3"/>
-      <path d="M11 19v9m4-10v11m4-11v11m4-11v11" stroke="#3c759b" stroke-width="1.4"/>
-      <rect x="7" y="47" width="10" height="8" rx="3" fill="url(#steel)" stroke="#a8d8f1" stroke-width="1.4"/>
-      <circle cx="48" cy="16" r="11" fill="url(#steel)" stroke="#bfe9ff" stroke-width="1.4"/>
-      <circle cx="48" cy="16" r="7" fill="url(#lens)" stroke="#95e9fc" stroke-width="1.4"/>
-      <path d="M46 13a3 3 0 0 1 3-1m-1 11v4" fill="none" stroke="#dbf8ff" stroke-width="1.5"/>
-      <path d="M53 34h5m-5 5h3" stroke="#6bebff" stroke-width="1.4"/>
-    </g>
+  <symbol id="scope" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 3h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+    <path d="M14 8h4v7a5 5 0 0 1-5 5H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="4" cy="20" r="2" fill="currentColor"/>
   </symbol>
-
-  <symbol id="laser" viewBox="0 0 64 64">
-    <g transform="rotate(43 31 36)" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="27" y="18" width="8" height="13" rx="2" fill="url(#porcelain)" stroke="#bfdff5" stroke-width="1.3"/>
-      <rect x="23" y="27" width="16" height="28" rx="4" fill="url(#steel)" stroke="#c6eaff" stroke-width="1.5"/>
-      <path d="M27 31h7m-7 4h7m-7 4h7m-7 4h7m-7 4h7" stroke="#d0f3ff" stroke-width="1.3"/>
-      <rect x="26" y="50" width="10" height="7" rx="2" fill="url(#porcelain)" stroke="#aee0f6"/>
-      <path d="M31 18v-9" stroke="#a8f4ff" stroke-width="2.2"/>
-    </g>
-    <circle cx="49" cy="15" r="10" fill="none" stroke="#7eb3d3" stroke-dasharray="1 3"/>
-    <path d="M49 4v6m0 10v6M38 15h6m10 0h6m-17-6 3 3m6 6 3 3m0-12-3 3" fill="none" stroke="#77ebff" stroke-linecap="round" stroke-width="1.5"/>
-    <circle cx="49" cy="15" r="2.5" fill="#ddfaff"/>
+  <symbol id="laser" viewBox="0 0 24 24">
+    <path fill="currentColor" d="m3 16 8-8 5 5-8 8a2 2 0 0 1-2.8 0L3 18.8A2 2 0 0 1 3 16Z"/>
+    <path d="m14 9 3-3m1-4v2m4 2h-2m0 4 1 1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
   </symbol>
-
-  <symbol id="recovery-calendar" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <rect x="8" y="13" width="48" height="43" rx="7" fill="url(#glass)" stroke="#aadcfa" stroke-width="1.5"/>
-      <path d="M9 21a7 7 0 0 1 7-7h32a7 7 0 0 1 7 7v6H9Z" fill="url(#porcelain)"/>
-      <path d="M19 9v12m26-12v12" stroke="#214868" stroke-width="4"/>
-      <path d="M19 9v10m26-10v10" stroke="#8ee9ff" stroke-width="2"/>
-      <path d="M14 35h36m-36 8h36m-36 8h36m-24-20v20m12-20v20" stroke="#71a2c3" stroke-width="1" opacity=".6"/>
-      <path d="M13 41h10l5-8 7 15 4-8h12" fill="none" stroke="#83efff" stroke-width="2.1"/>
-      <circle cx="51" cy="40" r="2" fill="#dafaff"/>
-    </g>
+  <symbol id="recovery-calendar" viewBox="0 0 24 24">
+    <path d="M6 3v4m12-4v4M3 9h18M3 5h18v16H3V5Zm5 10 3 3 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </symbol>
-
-  <symbol id="recovery-clock" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <circle cx="28" cy="29" r="22" fill="url(#porcelain)" stroke="#d9f4ff" stroke-width="1.5"/>
-      <circle cx="28" cy="29" r="18" fill="url(#glass)" stroke="#497e9f" stroke-width="1.2"/>
-      <path d="M28 14v3m0 24v3M13 29h3m24 0h3M17 18l2 2m18 18 2 2m0-22-2 2M19 38l-2 2m11-18v8l6 3" fill="none" stroke="#b7e6fd" stroke-width="1.5"/>
-      <circle cx="28" cy="29" r="2" fill="#67e5ff"/>
-      <circle cx="47" cy="46" r="12" fill="url(#cyan)" stroke="#d6f8ff" stroke-width="1.4"/>
-      <circle cx="47" cy="46" r="9.3" fill="none" stroke="#1487ac"/>
-      <path d="m42 46 3.4 3.4L52 43" fill="none" stroke="#083657" stroke-width="2.2"/>
-    </g>
+  <symbol id="recovery-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 7v5l4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
   </symbol>
-
-  <symbol id="assessment" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M23 23v-6a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v6h-4v-5a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v5Z" fill="url(#porcelain)" stroke="#c0e7fc" stroke-width="1.3"/>
-      <rect x="7" y="21" width="50" height="33" rx="6" fill="url(#steel)" stroke="#b4e0f7" stroke-width="1.5"/>
-      <path d="M8 32v-5a5 5 0 0 1 5-5h38a5 5 0 0 1 5 5v5l-15 6H23Z" fill="url(#porcelain)"/>
-      <path d="M8 34l15 5h18l15-5m-44 9v5h7m33-5v5h-7" fill="none" stroke="#98d1f0" stroke-width="1.5"/>
-      <rect x="27" y="33" width="10" height="10" rx="2" fill="url(#cyan)" stroke="#c4f7ff" stroke-width="1.4"/>
-      <path d="M30 38h4M13 25h10m18 0h10" stroke="#265677" stroke-width="1.4"/>
-    </g>
+  <symbol id="assessment" viewBox="0 0 24 24">
+    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path fill="currentColor" fill-rule="evenodd" d="M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm7 4v3H8v2h3v3h2v-3h3v-2h-3v-3h-2Z"/>
   </symbol>
-
-  <symbol id="reference" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M14 12a25 25 0 1 0 38 31M30 51v7m-11 0h24" fill="none" stroke="#9ed9fa" stroke-width="1.8"/>
-      <circle cx="31" cy="29" r="20" fill="url(#glass)" stroke="#c4e8fc" stroke-width="1.5"/>
-      <ellipse cx="31" cy="29" rx="10.5" ry="20" fill="none" stroke="#7eb7d9" stroke-width="1.25"/>
-      <path d="M11 29h40M15 19h32M15 39h32" fill="none" stroke="#8ec6e6" stroke-width="1.25"/>
-      <path d="M19 38q10-13 24-20m-17 25q3-13 13-18" fill="none" stroke="#55e8ff" stroke-width="1.35" stroke-dasharray="2 2"/>
-      <circle cx="19" cy="38" r="2.3" fill="#c4f9ff"/>
-      <circle cx="42" cy="19" r="2.3" fill="#c4f9ff"/>
-      <path d="M53 7v9m-4.5-4.5h9" stroke="#81eaff" stroke-width="1.7"/>
-    </g>
+  <symbol id="reference" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M3 12h18" stroke="currentColor" stroke-width="1.5"/>
   </symbol>
-
-  <symbol id="prostate-size" viewBox="0 0 64 64">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <rect x="8" y="8" width="48" height="11" rx="3" fill="url(#glass)" stroke="#9cd4f3" stroke-width="1.4"/>
-      <path d="M13 9v6m6-6v4m6-4v6m7-6v4m7-4v6m6-6v4m6-4v6" stroke="#8de9ff" stroke-width="1.4"/>
-      <path d="M30 27c-8-7-20-1-20 9 0 10 10 16 20 18l2 4 2-4c10-2 20-8 20-18 0-10-12-16-20-9Z" fill="url(#steel)" stroke="#ceeaff" stroke-width="1.5"/>
-      <path d="M30 30c-6-6-16-2-16 6 0 7 6 12 15 15m5-21c6-6 16-2 16 6 0 7-6 12-15 15m-3-24v27" fill="none" stroke="#b0e3ff" stroke-width="1.4"/>
-      <path d="M17 36c4-3 8-3 11 0m-8 6c3-2 5-2 8 0m8-6c3-3 7-3 11 0m-11 6c3-2 5-2 8 0" fill="none" stroke="#7be7fb" stroke-width="1.2"/>
-    </g>
+  <symbol id="prostate-size" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 11c-3-3-8-2-8 2 0 4 4 6 8 8 4-2 8-4 8-8 0-4-5-5-8-2Z"/>
+    <path d="M4 4h16M4 3v3m16-3v3m-12-2v2m4-2v2m4-2v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
   </symbol>
-
-  <symbol id="medication" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <rect x="8" y="11" width="31" height="43" rx="6" fill="url(#steel)" stroke="#b0ddf9" stroke-width="1.5"/>
-      <rect x="12" y="15" width="23" height="35" rx="4" fill="url(#glass)" stroke="#86bddc" stroke-dasharray="1.3 2"/>
-      <circle cx="19" cy="23" r="4.6" fill="url(#porcelain)"/>
-      <circle cx="28" cy="23" r="4.6" fill="url(#porcelain)"/>
-      <circle cx="19" cy="34" r="4.6" fill="url(#porcelain)"/>
-      <circle cx="19" cy="44" r="3.2" fill="none" stroke="#77a8cb"/>
-      <path d="m27 42 13-16a9 9 0 1 1 14 11L41 53a9 9 0 1 1-14-11Z" fill="url(#porcelain)" stroke="#d5f5ff" stroke-width="1.3"/>
-      <path d="m34 34 14 11-7 8a9 9 0 1 1-14-11Z" fill="url(#cyan)" stroke="#7cd7ee" stroke-width="1.1"/>
-      <path d="m30 43 5-6m10-9a5 5 0 0 1 6 1" fill="none" stroke="#e1faff" stroke-width="1.4"/>
-    </g>
+  <symbol id="medication" viewBox="0 0 24 24">
+    <path d="M4.5 12.5 12.5 4.5a5 5 0 0 1 7 7l-8 8a5 5 0 0 1-7-7Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="m8.5 8.5 7 7-4 4a5 5 0 0 1-7-7l4-4Z" fill="currentColor"/>
   </symbol>
-
-  <symbol id="bladder" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="m15 7 6 13m28-13-6 13" fill="none" stroke="#b7e4ff" stroke-width="3.2"/>
-      <path d="M10 25c0-9 11-13 22-13s22 4 22 13c0 13-7 22-18 26v7h-8v-7c-11-4-18-13-18-26Z" fill="url(#steel)" stroke="#c2eaff" stroke-width="1.5"/>
-      <path d="M14 27c0-7 7-11 18-11s18 4 18 11c0 11-7 18-18 23-11-5-18-12-18-23Z" fill="url(#glass)" stroke="#9ecee9" stroke-width="1.4"/>
-      <path d="M15 31q9-4 17 0t17 0c-2 9-8 15-17 19-9-4-15-10-17-19Z" fill="url(#cyan)" fill-opacity=".67" stroke="#87e8fd" stroke-width="1.4"/>
-      <path d="M21 22q3-3 8-3m11 4 4 2m-24 11q5-2 10-1m2 15v6" fill="none" stroke="#c4efff" stroke-width="1.4"/>
-    </g>
+  <symbol id="bladder" viewBox="0 0 24 24">
+    <path d="M6 3l2 4m10-4-2 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <path fill="currentColor" d="M4 10c0-3 4-4 8-4s8 1 8 4c0 5-3 8-7 9v3h-2v-3c-4-1-7-4-7-9Z"/>
   </symbol>
-
-  <symbol id="stone-and-drop" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M22 7C18 16 8 27 8 36a14 14 0 0 0 28 0c0-9-10-20-14-29Z" fill="url(#cyan)" stroke="#cdf7ff" stroke-width="1.5"/>
-      <path d="M13 35c0 6 3 9 8 10m1-30-6 10" fill="none" stroke="#e0faff" stroke-width="1.6"/>
-      <path d="m34 30 12-5 10 6 3 12-9 11-13 2-9-10Z" fill="url(#porcelain)" stroke="#c8ebfa" stroke-width="1.5"/>
-      <path d="m34 30 8 8 14-7m-14 7 8 16m-8-16-14 8m14-8 17 5" fill="none" stroke="#42769e" stroke-width="1.5"/>
-      <path d="m42 38 17 5-9 11Z" fill="#2f638e" fill-opacity=".65"/>
-      <path d="m31 50 6 6 5-18Z" fill="#1d5377" fill-opacity=".55"/>
-    </g>
+  <symbol id="stone-and-drop" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M8 3c-2 4-5 6.8-5 10a5 5 0 0 0 10 0c0-3.2-3-6-5-10Zm8 9 4 1 2 4-3 4-5-1-1-5 3-3Z"/>
   </symbol>
-
-  <symbol id="shield-drop" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <path d="M32 6c8 6 16 9 23 10v13c0 14-10 24-23 30C19 53 9 43 9 29V16c7-1 15-4 23-10Z" fill="url(#porcelain)" stroke="#d9f4ff" stroke-width="1.5"/>
-      <path d="M32 12c7 5 12 7 18 8v9c0 12-7 20-18 25-11-5-18-13-18-25v-9c6-1 11-3 18-8Z" fill="url(#glass)" stroke="#619abb" stroke-width="1.4"/>
-      <path d="M32 18c-4 7-10 13-10 19a10 10 0 0 0 20 0c0-6-6-12-10-19Z" fill="url(#cyan)" stroke="#bcf2ff" stroke-width="1.35"/>
-      <path d="M26 36a6 6 0 0 0 5 6m-12-9c1 6 4 10 9 14m16-21v4" fill="none" stroke="#a1d9f5" stroke-width="1.5"/>
-    </g>
+  <symbol id="shield-drop" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M12 2c3 2 6 3 9 4v5c0 5-4 9-9 11-5-2-9-6-9-11V6c3-1 6-2 9-4Zm0 5c-1 2-4 5-4 7a4 4 0 1 0 8 0c0-2-3-5-4-7Z"/>
   </symbol>
-
-  <symbol id="combined" viewBox="0 0 64 64">
-    <g stroke-linejoin="round" stroke-linecap="round">
-      <rect x="6" y="11" width="52" height="43" rx="7" fill="url(#steel)" stroke="#b1def5" stroke-width="1.5"/>
-      <path d="M7 18a6 6 0 0 1 6-6h38a6 6 0 0 1 6 6v6H7Z" fill="url(#porcelain)"/>
-      <path d="M13 18h3m3 0h3m3 0h3m13 0h10" stroke="#376a90" stroke-width="1.5"/>
-      <rect x="10" y="26" width="21" height="23" rx="3" fill="url(#glass)" stroke="#75add4"/>
-      <rect x="33" y="26" width="21" height="23" rx="3" fill="url(#glass)" stroke="#75add4"/>
-      <path d="m14 37 5-7 8 4 1 7-7 5-6-4Z" fill="url(#porcelain)" stroke="#afddf4" stroke-width="1.2"/>
-      <path d="m19 30 2 8 6-4m-6 4v8m-7-9 7 1" fill="none" stroke="#396d96" stroke-width="1.2"/>
-      <path d="m40 38 4 4 6-8m-15-3h6" fill="none" stroke="#7cf0ff" stroke-width="1.75"/>
-      <circle cx="44" cy="38" r="8" fill="none" stroke="#7ce4f7" stroke-opacity=".6"/>
-    </g>
+  <symbol id="combined" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Z"/>
+    <path d="M14 17h6m-3-3v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
   </symbol>
 </svg>
