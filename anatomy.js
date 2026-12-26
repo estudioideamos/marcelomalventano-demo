@@ -1,7 +1,8 @@
 const atlas = document.querySelector("[data-atlas]");
 
 if (atlas) {
-  const controls = [...atlas.querySelectorAll("[aria-controls]")];
+  const selector = atlas.querySelector(".atlas-controls");
+  const controls = [...selector.querySelectorAll("button[aria-controls]")];
   const points = atlas.querySelectorAll(".atlas-point");
   const highlight = atlas.querySelector(".atlas-highlight");
   const flow = [...atlas.querySelectorAll(".atlas-flow path")];
@@ -40,7 +41,7 @@ if (atlas) {
     animations = [];
   }
 
-  function selectZone(activePanel, passes = 1) {
+  function selectZone(activePanel) {
     atlas.dataset.active = activePanel;
     for (const button of controls) {
       const id = button.getAttribute("aria-controls");
@@ -69,16 +70,10 @@ if (atlas) {
         { strokeDashoffset: 4, opacity: 1, offset: .16 },
         { strokeDashoffset: -77, opacity: 1, offset: .82 },
         { strokeDashoffset: -100, opacity: 0 },
-      ], { duration: 1850, delay: 180 + index * 230, iterations: passes, easing: "linear" })));
+      ], { duration: 1850, delay: 180 + index * 230, easing: "linear" })));
     }
   }
 
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < .55) return;
-    observer.disconnect();
-    if (!reducedMotion.matches) selectZone("ureteres", 2);
-  }, { threshold: .55 });
-  observer.observe(atlas.querySelector("figure"));
   const layoutObserver = new ResizeObserver(connectSelection);
   layoutObserver.observe(grid);
   layoutObserver.observe(readout);
@@ -87,8 +82,23 @@ if (atlas) {
   atlas.addEventListener("click", (event) => {
     const trigger = event.target.closest("[aria-controls], [data-choose]");
     if (!trigger) return;
-    observer.disconnect();
     selectZone(trigger.dataset.choose ?? trigger.getAttribute("aria-controls"));
+  });
+  selector.addEventListener("keydown", (event) => {
+    const current = controls.indexOf(event.target);
+    if (current === -1) return;
+
+    let next;
+    switch (event.key) {
+      case "ArrowRight": next = (current + 1) % controls.length; break;
+      case "ArrowLeft": next = (current + controls.length - 1) % controls.length; break;
+      case "Home": next = 0; break;
+      case "End": next = controls.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    controls[next].focus();
+    selectZone(controls[next].getAttribute("aria-controls"));
   });
   reducedMotion.addEventListener("change", stopAnimations);
 }

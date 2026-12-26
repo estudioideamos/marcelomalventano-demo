@@ -63,3 +63,82 @@ document.addEventListener("keydown", (event) => {
 
 compact.addEventListener("change", closeMenus);
 header.dataset.navReady = "";
+
+function setupMobileAppointment() {
+  const whatsapp = document.querySelector(".floating-whatsapp");
+  const phone = document.querySelector('.site-footer a[href^="tel:"]');
+  const formLink = header.querySelector(".nav-appointment-mobile");
+  if (!whatsapp || !phone || !formLink || !window.HTMLDialogElement ||
+      !HTMLDialogElement.prototype.showModal || !window.IntersectionObserver) return;
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "button mobile-appointment";
+  trigger.textContent = "Pedí un turno";
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.setAttribute("aria-controls", "mobile-appointment-dialog");
+  trigger.hidden = true;
+
+  const panel = document.createElement("dialog");
+  panel.id = "mobile-appointment-dialog";
+  panel.className = "appointment-dialog";
+  panel.setAttribute("aria-labelledby", "mobile-appointment-title");
+  panel.setAttribute("data-lenis-prevent", "");
+  panel.innerHTML = `
+    <div class="appointment-dialog-content">
+      <header class="appointment-dialog-heading">
+        <h2 id="mobile-appointment-title">Pedí un turno</h2>
+        <form method="dialog">
+          <button type="submit" aria-label="Cerrar" autofocus>×</button>
+        </form>
+      </header>
+      <ul class="appointment-methods">
+        <li><a class="appointment-direct" data-appointment="whatsapp">Escribir por WhatsApp</a></li>
+        <li><a data-appointment="phone">Llamar al consultorio</a></li>
+        <li><a data-appointment="form">Ir al formulario</a></li>
+      </ul>
+    </div>`;
+  panel.querySelector('[data-appointment="whatsapp"]').href = whatsapp.href;
+  panel.querySelector('[data-appointment="phone"]').href = phone.href;
+  panel.querySelector('[data-appointment="form"]').href = formLink.href;
+  document.body.append(trigger, panel);
+  pageContent.push(trigger);
+  document.documentElement.dataset.appointmentReady = "";
+
+  const heroAction = document.querySelector(".hero .actions .button");
+  const formArea = document.querySelector(".home-contact-panel");
+  let passedHeroAction = !heroAction;
+  let formInView = false;
+
+  function updateTrigger() {
+    if (!panel.open) trigger.hidden = !compact.matches || !passedHeroAction || formInView;
+  }
+
+  if (heroAction) {
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      passedHeroAction = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0);
+      updateTrigger();
+    }, { rootMargin: `-${header.offsetHeight}px 0px 0px` });
+    heroObserver.observe(heroAction);
+  }
+  if (formArea) {
+    const formObserver = new IntersectionObserver(([entry]) => {
+      formInView = entry.isIntersecting;
+      updateTrigger();
+    }, { threshold: .05 });
+    formObserver.observe(formArea);
+  }
+
+  trigger.addEventListener("click", () => panel.showModal());
+  panel.addEventListener("click", (event) => {
+    if (event.target === panel || event.target.closest("a")) panel.close();
+  });
+  panel.addEventListener("close", updateTrigger);
+  compact.addEventListener("change", () => {
+    if (!compact.matches && panel.open) panel.close();
+    updateTrigger();
+  });
+  updateTrigger();
+}
+
+setupMobileAppointment();
