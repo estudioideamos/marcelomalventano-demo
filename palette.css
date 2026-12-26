@@ -99,7 +99,6 @@
   background: var(--palette-surface);
 }
 [data-palette="azul"] .treatment-closing { --closing-surface: var(--palette-surface); }
-[data-palette="azul"] .catalog-appointment { --catalog-appointment-surface: var(--palette-surface); }
 [data-palette="azul"] :is(#tratamientos.section, .guide-stage, .catalog-stage, .patient-media, .profile-editorial) {
   background: var(--palette-paper);
 }
@@ -175,7 +174,7 @@
   color: #fff;
 }
 [data-palette="azul"] .button:not(.outline),
-[data-palette="azul"] :is(.hero .actions, .treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button:not(.outline),
+[data-palette="azul"] :is(.hero .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button:not(.outline),
 [data-palette="azul"] .button.mobile-appointment:not([hidden]),
 [data-palette="azul"] .atlas-controls::before {
   border-color: #9de4f7;
