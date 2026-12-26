@@ -2341,6 +2341,9 @@ html { scroll-padding-top: 5rem; }
 }
 .hero .actions { flex-wrap: wrap; }
 .hero .actions .button { min-inline-size: min(100%, clamp(12rem, 19vw, 17rem)); }
+@media (min-width: 64rem) {
+  .hero .intro { width: min(100%, 36rem); }
+}
 .top .nav-appointment-desktop { min-inline-size: clamp(12rem, 18vw, 16rem); }
 .button.mobile-appointment { display: none; }
 @media (max-width: 58rem) {

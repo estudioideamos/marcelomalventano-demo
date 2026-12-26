@@ -1,0 +1,159 @@
+.brand-palette {
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, 1vw, .85rem);
+  min-width: 0;
+}
+.palette-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: .35rem .25rem;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: #eff8ff;
+  font: 600 .76rem var(--sans);
+  cursor: pointer;
+}
+.palette-track {
+  display: block;
+  width: 2.3rem;
+  height: 1.25rem;
+  padding: .15rem;
+  border: 1px solid #bddcff9c;
+  border-radius: 2rem;
+  background: linear-gradient(110deg, #19354f, #286c96);
+}
+.palette-track::before {
+  content: "";
+  display: block;
+  width: .82rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f1fbff;
+  box-shadow: 0 0 .25rem #091d36aa;
+}
+.palette-switch[aria-checked="true"] .palette-track {
+  background: linear-gradient(110deg, #2453bb, #2596be);
+}
+.palette-switch[aria-checked="true"] .palette-track::before { translate: .96rem 0; }
+.palette-switch:focus-visible { outline-offset: 1px; }
+.palette-switch:hover .palette-track { border-color: #fff; }
+.palette-caption { white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .palette-track::before { transition: translate .2s ease; }
+}
+@media (max-width: 74rem) {
+  .palette-caption { display: none; }
+}
+@media (min-width: 24.375rem) and (max-width: 58rem) {
+  .palette-caption { display: inline; font-size: .69rem; }
+  .header .top:has(.brand-palette) { column-gap: .7rem; }
+}
+@media (min-width: 58.01rem) and (max-width: 74rem) {
+  .header .top:has(.brand-palette) { gap: .85rem; }
+  .top:has(.brand-palette) .main-navigation { gap: clamp(.8rem, 1.45vw, 1.2rem); }
+}
+@media (max-width: 28rem) {
+  .header .top:has(.brand-palette) { column-gap: .55rem; }
+  .brand-palette .brand img { width: clamp(6.8rem, 38vw, 9.6rem); }
+}
+
+:root[data-palette="azul"] {
+  --paper: #fbfdff;
+  --ink: #162d4e;
+  --muted: #355576;
+  --dark: #192d70;
+  --navy-surface: #234a8c;
+  --navy-raised: #2666a4;
+  --blue-highlight: #2880b3;
+  --blue-soft: #d0f4ff;
+  --blue-wash: #eaf5ff;
+  --blue-rule: #83bde480;
+  --lime: #c5f8ff;
+  --line: #bfd9ed;
+  --palette-sky: linear-gradient(112deg, #110d6c, #2453bb 34%, #2682c4 69%, #2596be);
+  --palette-surface: linear-gradient(112deg, #233982, #255a9b 52%, #197490);
+  --palette-paper: linear-gradient(115deg, #f5f8ff, #e2f6fc);
+  --palette-action: linear-gradient(115deg, #2745ae, #17668d);
+  --palette-photo-veil: linear-gradient(90deg, #1c2f97 0%, #2458b9ec 28%, #2682c47a 51%, transparent 71%);
+}
+
+[data-palette="azul"] .header {
+  background: linear-gradient(105deg, #183477f7, #1d6587f7);
+}
+[data-palette="azul"] :is(.treatment-links, .treatment-links a) { background: #234d88; }
+[data-palette="azul"] .treatment-links a:is(:hover, :focus-visible) { background: #2c619f; }
+[data-palette="azul"] :is(.hero, .inner-page .inner-head, .home-contact-section) { background: var(--palette-sky); }
+[data-palette="azul"] :is(.review-strip, .site-footer, .access, .atlas, .holep-faq, .career-feature, .treatment-closing, .patient-media-layout, .appointment-dialog, .renal-highlights-lead, .remote-guide .remote-steps li:first-child) {
+  background: var(--palette-surface);
+}
+[data-palette="azul"] :is(#tratamientos.section, .guide-stage, .catalog-stage, .patient-media, .profile-editorial) {
+  background: var(--palette-paper);
+}
+[data-palette="azul"] :is(.catalog-card, #tratamientos .treatments .card, .home-contact .inquiry-form) {
+  background: #f6fbff;
+  border-color: var(--line);
+}
+[data-palette="azul"] :is(.home-office-list article, .home-contact .home-contact-links a) {
+  background: #132b7440;
+  border-color: #cef5ff60;
+}
+[data-palette="azul"] :is(.home-office-list article, .home-contact .home-contact-links a):is(:hover, :focus-within) {
+  background: #10286966;
+}
+[data-palette="azul"] :is(.hero .intro .lead, .inner-head .lead, .home-contact .home-office-list p, .access small, .review-date, .review-score p:last-child) {
+  color: #f1fbff;
+}
+[data-palette="azul"] :is(.treatment-highlights, .catalog-copy, .profile-intro, #tratamientos > .wrap, .remote-guide) h2 em {
+  color: #275898;
+}
+[data-palette="azul"] :is(.treatment-highlight-icon, .contact-channel-icon, .access-icon) { border-color: #83b8db9c; }
+[data-palette="azul"] .top .nav-appointment,
+[data-palette="azul"] .hero .actions .button.outline {
+  border-color: #b2ecff;
+  background: #193c8385;
+  color: #fff;
+}
+[data-palette="azul"] .button:not(.outline),
+[data-palette="azul"] :is(.hero .actions, .treatment-closing .actions, .form-submit, .online-copy, .inner-online .inner-heading) .button:not(.outline),
+[data-palette="azul"] .button.mobile-appointment:not([hidden]),
+[data-palette="azul"] .atlas-controls::before {
+  border-color: #9de4f7;
+  background: var(--palette-action);
+  color: #fff;
+}
+[data-palette="azul"] :is(.button, .top .nav-appointment):is(:hover,:focus-visible) { background: #233b86; }
+[data-palette="azul"] .appointment-methods .appointment-direct { background: #1c5586; }
+[data-palette="azul"] .online::after {
+  background: linear-gradient(90deg, #1b3888fa, #2453bbdb 30%, #237ab977 57%, transparent 91%),
+    linear-gradient(0deg,#152e87a6,transparent 58%);
+}
+[data-palette="azul"] .atlas-highlight { background-image: url("assets/vias-urinarias-azul-luminoso.jpg"); }
+[data-palette="azul"] :is(.atlas-figure img, .atlas-highlight) { mix-blend-mode: normal; }
+[data-palette="azul"] .atlas-figure img { filter: saturate(.94) brightness(.94); }
+[data-palette="azul"] .atlas-highlight,
+[data-palette="azul"] .atlas[data-active="ureteres"] .atlas-highlight { filter: brightness(1.09); }
+[data-palette="azul"] :is(.renal-viewer .holep-anatomy-viewport, .holep-anatomy figcaption, .holep-faq-list) { background-color: #214481; }
+[data-palette="azul"] .holep-faq details[open] { background: #e8f6ff; }
+
+@media (min-width: 48.01rem) {
+  [data-palette="azul"] :is(.hero .portrait, .inner-profile .treatment-cover-photo)::after {
+    background: linear-gradient(0deg, #213e86, transparent 17%), var(--palette-photo-veil);
+  }
+  [data-palette="azul"] .inner-online .treatment-cover-photo {
+    mask-image: linear-gradient(90deg, transparent, #000 43%);
+  }
+}
+@media (max-width: 58rem) {
+  [data-palette="azul"] [data-nav-ready] .main-navigation { background: var(--palette-surface); }
+}
+@media (max-width: 48rem) {
+  [data-palette="azul"] .hero .portrait::after { background: linear-gradient(0deg, #213e86, transparent 23%); }
+  [data-palette="azul"] .online::after { background: linear-gradient(0deg,#1b3888,#1b3888d9 46%,transparent 100%); }
+}
