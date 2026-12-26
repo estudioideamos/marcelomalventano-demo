@@ -2579,6 +2579,8 @@ main h2:is(#atlas-title, #patient-media-title),
 }
 .treatment-closing {
   --closing-surface: linear-gradient(115deg, var(--dark), var(--navy-surface));
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(16rem, 26vw, 21rem);
   align-items: center;
@@ -2590,6 +2592,17 @@ main h2:is(#atlas-title, #patient-media-title),
   color: var(--light);
   background: radial-gradient(ellipse at 95% 0%, #78d5ff26, transparent 65%), var(--closing-surface);
   box-shadow: 0 .8rem 1.8rem #0e3b651c;
+}
+.treatment-closing::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: url("assets/papel-mate.png") repeat;
+  opacity: .14;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 .inner-page > .treatment-closing { margin-top: clamp(1.5rem, 3.5vw, 3.25rem); }
 .treatment-closing h2 {
@@ -2660,10 +2673,20 @@ main h2:is(#atlas-title, #patient-media-title),
 }
 
 #tratamientos .treatments .card, .catalog-card {
+  position: relative;
   overflow: clip;
   border: 1px solid var(--line);
   border-radius: var(--panel-radius);
   background: #f7fbff;
+  box-shadow: 0 2px 3px #112b4b0c, 0 .6rem 1.35rem #112b4b14;
+}
+#tratamientos .treatments .card::after, .catalog-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px #ffffffb3, inset 0 -1px #41658c24;
+  pointer-events: none;
 }
 .treatments .card .card-media, .catalog-photo {
   background: var(--dark);
