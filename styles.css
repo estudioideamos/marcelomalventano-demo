@@ -2275,29 +2275,18 @@ html { scroll-padding-top: 5rem; }
   .hero-grid { min-height: clamp(30rem, 40vw, 47rem); }
   .inner-profile .treatment-cover .wrap { min-height: clamp(30rem, 40vw, 47rem); }
   .hero .portrait { inset: 0; }
-  .inner-profile .treatment-cover-photo { inset: 0; mask-image: none; }
+  .inner-profile .treatment-cover-photo { inset: 0; }
   .hero .portrait img, .inner-profile .treatment-cover-photo img {
     width: 100%;
     object-position: 42% 48%;
-  }
-  .hero .portrait::after, .inner-profile .treatment-cover-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      linear-gradient(0deg, var(--dark), transparent 16%),
-      linear-gradient(90deg, var(--dark) 4%, #071c30ed 27%, #071c3070 48%, transparent 66%);
   }
 }
 @media (max-width: 48rem) {
   .hero .portrait {
     margin: 0 calc(-1 * clamp(1rem,4.5vw,2rem));
-    mask-image: linear-gradient(transparent, #000 14%);
   }
   .inner-profile .treatment-cover-photo {
     aspect-ratio: 4/3;
-    mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent);
   }
   .hero .portrait img, .inner-profile .treatment-cover-photo img { width: 100%; object-position: 83% center; }
 }
@@ -2457,7 +2446,6 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
 }
 :is(.inner-laser, .inner-renal) .treatment-cover-photo {
   inset-inline-start: 0;
-  mask-image: linear-gradient(90deg, transparent 34%, #000 67%);
 }
 :is(.inner-laser, .inner-renal) .treatment-cover-photo img {
   width: auto;
@@ -2469,7 +2457,6 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
   :is(.inner-laser, .inner-renal) .treatment-cover-photo {
     inset: auto;
     aspect-ratio: 4 / 3;
-    mask-image: linear-gradient(180deg, transparent, #000 19%);
   }
   :is(.inner-laser, .inner-renal) .treatment-cover-photo img {
     width: 100%;
@@ -2591,7 +2578,6 @@ main h2:is(#atlas-title, #patient-media-title),
   height: 100%;
   object-fit: cover;
   object-position: right center;
-  mask-image: linear-gradient(90deg, transparent, #000 48%);
 }
 .inner-catalog .catalog-cover .wrap {
   display: grid;
@@ -2609,6 +2595,29 @@ main h2:is(#atlas-title, #patient-media-title),
     height: auto;
     aspect-ratio: 2 / 1;
     margin-top: .75rem;
-    mask-image: linear-gradient(180deg, transparent, #000 25%);
+  }
+}
+
+/* Let the section gradient show through the edges of the artwork. */
+.hero .portrait { background: transparent; }
+.hero .portrait::after { content: none; }
+.treatment-cover .treatment-cover-photo { mask-image: none; }
+:is(.hero, .inner-page .treatment-cover, .inner-catalog .catalog-cover) {
+  --hero-gradient: radial-gradient(ellipse at 78% 40%, var(--navy-raised), var(--dark) 78%);
+  background: var(--hero-gradient);
+}
+:is(.hero .portrait img, .treatment-cover-photo img, .catalog-cover-art) {
+  mask-image: var(--hero-side-fade), linear-gradient(#000 72%, #000b 90%, transparent);
+  mask-composite: intersect;
+}
+.hero .portrait, .inner-profile .treatment-cover-photo {
+  --hero-side-fade: linear-gradient(90deg, transparent 25%, #0003 39%, #000a 53%, #000 71%);
+}
+:is(.inner-laser, .inner-renal, .inner-online) .treatment-cover-photo, .catalog-cover-art {
+  --hero-side-fade: linear-gradient(90deg, transparent, #0002 17%, #000a 39%, #000 66%);
+}
+@media (max-width: 48rem) {
+  :is(.hero .portrait img, .treatment-cover-photo img, .catalog-cover-art) {
+    mask-image: linear-gradient(180deg, transparent, #0009 12%, #000 28% 75%, #000b 90%, transparent);
   }
 }

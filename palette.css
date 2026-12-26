@@ -81,7 +81,6 @@
   --palette-surface: linear-gradient(112deg, #233982, #255a9b 52%, #197490);
   --palette-paper: linear-gradient(115deg, #f5f8ff, #e2f6fc);
   --palette-action: linear-gradient(115deg, #2745ae, #17668d);
-  --palette-photo-veil: linear-gradient(90deg, #1c2f97 0%, #2458b9ec 28%, #2682c47a 51%, transparent 71%);
 }
 
 [data-palette="azul"] .header {
@@ -142,18 +141,9 @@
 [data-palette="azul"] :is(.renal-viewer .holep-anatomy-viewport, .holep-anatomy figcaption, .holep-faq-list) { background-color: #214481; }
 [data-palette="azul"] .holep-faq details[open] { background: #e8f6ff; }
 
-@media (min-width: 48.01rem) {
-  [data-palette="azul"] :is(.hero .portrait, .inner-profile .treatment-cover-photo)::after {
-    background: linear-gradient(0deg, #213e86, transparent 17%), var(--palette-photo-veil);
-  }
-  [data-palette="azul"] .inner-online .treatment-cover-photo {
-    mask-image: linear-gradient(90deg, transparent, #000 43%);
-  }
-}
 @media (max-width: 58rem) {
   [data-palette="azul"] [data-nav-ready] .main-navigation { background: var(--palette-surface); }
 }
 @media (max-width: 48rem) {
-  [data-palette="azul"] .hero .portrait::after { background: linear-gradient(0deg, #213e86, transparent 23%); }
   [data-palette="azul"] .online::after { background: linear-gradient(0deg,#1b3888,#1b3888d9 46%,transparent 100%); }
 }
