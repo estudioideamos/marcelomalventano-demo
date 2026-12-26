@@ -134,9 +134,9 @@
   background: linear-gradient(90deg, #1b3888fa, #2453bbdb 30%, #237ab977 57%, transparent 91%),
     linear-gradient(0deg,#152e87a6,transparent 58%);
 }
-[data-palette="azul"] .atlas-highlight { background-image: url("assets/vias-urinarias-azul-luminoso.jpg"); }
+[data-palette="azul"] .atlas-highlight { background-image: url("assets/vias-urinarias-atlas-luminoso.webp"); }
 [data-palette="azul"] :is(.atlas-figure img, .atlas-highlight) { mix-blend-mode: normal; }
-[data-palette="azul"] .atlas-figure img { filter: saturate(.94) brightness(.94); }
+[data-palette="azul"] .atlas-figure img { filter: saturate(.94) brightness(.94); mask-image: none; }
 [data-palette="azul"] .atlas-highlight,
 [data-palette="azul"] .atlas[data-active="ureteres"] .atlas-highlight { filter: brightness(1.09); }
 [data-palette="azul"] :is(.renal-viewer .holep-anatomy-viewport, .holep-anatomy figcaption, .holep-faq-list) { background-color: #214481; }
