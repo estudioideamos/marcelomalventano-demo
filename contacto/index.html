@@ -18,10 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/monograma-malventano.svg">
   <link rel="preload" href="../assets/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="../palette.js?v=optimizacion-tecnica"></script>
-  <link rel="stylesheet" href="../styles.css?v=optimizacion-tecnica">
-  <link rel="stylesheet" href="../palette.css?v=optimizacion-tecnica">
-  <script src="../contact.js?v=guias-y-contacto" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=correcciones-marcelo">
+  <script src="../contact.js?v=correcciones-marcelo" defer></script>
   <script src="../navigation.js?v=optimizacion-tecnica" defer></script>
   <script src="../motion.js?v=optimizacion-tecnica" defer></script>
 </head>
@@ -37,8 +35,8 @@
           <a href="../tratamientos/index.html">Tratamientos</a>
           <button class="treatment-toggle" type="button" aria-expanded="false" aria-controls="treatment-links" aria-label="Opciones de tratamientos"><svg class="nav-chevron" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></button>
           <div class="treatment-links" id="treatment-links">
-            <a href="../litiasis-renal/index.html"><img src="../assets/litiasis-ficha-editorial.webp" data-palette-src="../assets/litiasis-ficha-editorial-luminoso.webp" width="920" height="690" alt="" loading="lazy" decoding="async"><span>Litiasis renal<small>Cálculos urinarios</small></span></a>
-            <a href="../prostata/index.html"><img src="../assets/holep-ficha-editorial.webp" data-palette-src="../assets/holep-ficha-editorial-luminoso.webp" width="920" height="690" alt="" loading="lazy" decoding="async"><span>Cirugía láser de próstata<small>HoLEP</small></span></a>
+            <a href="../litiasis-renal/index.html"><img src="../assets/litiasis-ficha-editorial.webp" width="920" height="690" alt="" loading="lazy" decoding="async"><span>Litiasis renal<small>Cálculos urinarios</small></span></a>
+            <a href="../prostata/index.html"><img src="../assets/holep-ficha-editorial.webp" width="920" height="690" alt="" loading="lazy" decoding="async"><span>Cirugía láser de próstata<small>HoLEP</small></span></a>
           </div>
         </div>
         <a href="../consulta-online/index.html">Consulta online</a>
@@ -61,7 +59,7 @@
             <input type="hidden" id="request-type" value="Pedir un turno">
             <div class="home-form-heading wide">
               <h2 id="inquiry-title">Coordiná tu consulta</h2>
-              <p id="inquiry-help">Completá tus datos y revisá tu solicitud en WhatsApp antes de enviarla.</p>
+              <p id="inquiry-help">Completá tus datos y elegí cómo enviar tu consulta. Podés revisar el mensaje antes de enviarlo.</p>
             </div>
             <div class="form-field wide">
               <label for="patient-name">Nombre y apellido</label>
@@ -82,6 +80,7 @@
             </div>
             <div class="form-submit wide">
               <button class="button light" type="submit">Continuar por WhatsApp</button>
+              <button class="button outline" type="submit" data-email-destination="mailto:info@marcelomalventano.com.ar">Continuar por correo electrónico</button>
             </div>
           </form>
           <noscript><a class="button" href="https://wa.me/5491161992477">Escribir por WhatsApp</a></noscript>

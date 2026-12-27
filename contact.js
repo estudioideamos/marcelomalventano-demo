@@ -53,20 +53,28 @@ if (form) {
     });
   }
 
-  form.addEventListener("submit", () => {
+  form.addEventListener("submit", (event) => {
     const name = field("patient-name");
     const email = field("patient-email");
     const phone = form.querySelector("#patient-phone")?.value.trim();
     const request = field("request-type");
     const note = field("patient-message");
 
-    form.elements.namedItem("text").value = [
+    const message = [
       `Hola, soy ${name}.`,
       `Motivo: ${request}`,
       email && `Correo electrónico: ${email}`,
       phone && `Teléfono: ${phone}`,
       note,
     ].filter(Boolean).join("\n");
+    const emailDestination = event.submitter?.dataset.emailDestination;
+    if (emailDestination) {
+      event.preventDefault();
+      window.location.href = emailDestination + "?subject=" + encodeURIComponent("Solicitud de consulta") +
+        "&body=" + encodeURIComponent(message.replace(/\n/g, "\r\n"));
+      return;
+    }
+    form.elements.namedItem("text").value = message;
   });
 
   form.hidden = false;

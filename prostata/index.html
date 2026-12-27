@@ -18,9 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/monograma-malventano.svg">
   <link rel="preload" href="../assets/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="../palette.js?v=optimizacion-tecnica"></script>
-  <link rel="stylesheet" href="../styles.css?v=optimizacion-tecnica">
-  <link rel="stylesheet" href="../palette.css?v=optimizacion-tecnica">
+  <link rel="stylesheet" href="../styles.css?v=correcciones-marcelo">
   <script src="../patient-video.js" defer></script>
   <script src="../navigation.js?v=optimizacion-tecnica" defer></script>
   <script src="../motion.js?v=optimizacion-tecnica" defer></script>
@@ -37,8 +35,8 @@
           <a href="../tratamientos/index.html" class="nav-section-current">Tratamientos</a>
           <button class="treatment-toggle" type="button" aria-expanded="false" aria-controls="treatment-links" aria-label="Opciones de tratamientos"><svg class="nav-chevron" aria-hidden="true" focusable="false"><use href="../assets/arrows.svg#chevron"></use></svg></button>
           <div class="treatment-links" id="treatment-links">
-            <a href="../litiasis-renal/index.html"><img src="../assets/litiasis-ficha-editorial.webp" data-palette-src="../assets/litiasis-ficha-editorial-luminoso.webp" width="920" height="690" alt="" loading="lazy" decoding="async"><span>Litiasis renal<small>Cálculos urinarios</small></span></a>
-            <a href="../prostata/index.html" aria-current="page"><img src="../assets/holep-ficha-editorial.webp" data-palette-src="../assets/holep-ficha-editorial-luminoso.webp" width="920" height="690" alt="" loading="lazy" decoding="async"><span>Cirugía láser de próstata<small>HoLEP</small></span></a>
+            <a href="../litiasis-renal/index.html"><img src="../assets/litiasis-ficha-editorial.webp" width="920" height="690" alt="" loading="lazy" decoding="async"><span>Litiasis renal<small>Cálculos urinarios</small></span></a>
+            <a href="../prostata/index.html" aria-current="page"><img src="../assets/holep-ficha-editorial.webp" width="920" height="690" alt="" loading="lazy" decoding="async"><span>Cirugía láser de próstata<small>HoLEP</small></span></a>
           </div>
         </div>
         <a href="../consulta-online/index.html">Consulta online</a>
@@ -58,7 +56,7 @@
           <a class="treatment-cover-link" href="#guia-holep">Cómo funciona HoLEP</a>
         </div>
       </div>
-      <figure class="treatment-cover-photo"><img src="../assets/holep-portada-editorial-azul.webp" data-palette-src="../assets/holep-portada-editorial-azul-luminoso.webp" width="1672" height="941" alt="Modelo didáctico en corte de la vejiga y la próstata sobre un fondo azul" fetchpriority="high" srcset="../assets/holep-portada-editorial-azul-800.webp 800w, ../assets/holep-portada-editorial-azul.webp 1672w" data-palette-srcset="../assets/holep-portada-editorial-azul-luminoso-800.webp 800w, ../assets/holep-portada-editorial-azul-luminoso.webp 1672w" sizes="100vw"></figure>
+      <figure class="treatment-cover-photo"><img src="../assets/holep-portada-editorial-azul.webp" width="1672" height="941" alt="Modelo didáctico en corte de la vejiga y la próstata sobre un fondo azul" fetchpriority="high" srcset="../assets/holep-portada-editorial-azul-800.webp 800w, ../assets/holep-portada-editorial-azul.webp 1672w" sizes="100vw"></figure>
     </header>
     <nav class="treatment-index" aria-label="En esta página">
       <div class="wrap treatment-index-links">
@@ -72,7 +70,10 @@
         <div class="holep-explanation">
           <h2 id="holep-guide-title">¿Por qué elegir la cirugía láser de próstata <em>HoLEP?</em></h2>
           <div>
-          <p>La enucleación prostática con láser de holmio (HoLEP) es una opción quirúrgica para la hiperplasia prostática benigna (HPB). Las guías europeas y estadounidenses la incluyen entre las alternativas recomendadas. Su indicación depende de los síntomas, los estudios y las características de cada paciente.</p>
+          <h3 class="holep-intro-title">HoLEP: el estándar de referencia en el tratamiento de la hiperplasia prostática benigna</h3>
+          <p>La enucleación prostática con láser de holmio (HoLEP) representa uno de los mayores avances en el tratamiento quirúrgico de la hiperplasia prostática benigna (HPB).</p>
+          <p>Respaldada por las principales guías internacionales de urología, tanto europeas (EAU) como estadounidenses (AUA), se posiciona como una de las técnicas de primera elección, independientemente del tamaño de la próstata.</p>
+          <p>Su elevada eficacia, seguridad, menor riesgo de sangrado, rápida recuperación y excelentes resultados a largo plazo la convierten en una de las mejores alternativas quirúrgicas disponibles en la actualidad, con el objetivo de recuperar la calidad de vida de nuestros pacientes de manera duradera.</p>
           <p><a class="text-link" href="https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts/chapter/disease-management">Consultar la guía europea de urología</a></p>
           </div>
         </div>
@@ -107,7 +108,7 @@
             Reproducir video
           </button>
         </div>
-        <video id="patient-video" controls playsinline preload="none" poster="../assets/portada-video-prostata-azul.webp" data-palette-src="../assets/portada-video-prostata-azul-luminoso.webp" aria-labelledby="patient-media-title" src="../assets/como-funciona-la-prostata-web.mp4"></video>
+        <video id="patient-video" controls playsinline preload="none" poster="../assets/portada-video-prostata-azul.webp" aria-labelledby="patient-media-title" src="../assets/como-funciona-la-prostata-web.mp4"></video>
       </div>
     </section>
     <section id="preguntas-holep" class="wrap holep-faq" aria-labelledby="holep-faq-title">
@@ -143,7 +144,7 @@
       </div>
     </section>
     <aside class="wrap treatment-closing" aria-labelledby="treatment-closing-title">
-      <h2 id="treatment-closing-title">¿HoLEP es una opción para vos?</h2>
+      <h2 id="treatment-closing-title">HoLEP: tecnología de avanzada para recuperar tu calidad de vida.</h2>
       <div class="treatment-closing-actions">
         <a class="button light" href="../contacto/index.html#formulario">Agendá tu primer consulta</a>
         <a class="text-link" href="../tratamientos/index.html">Ver otros tratamientos</a>
