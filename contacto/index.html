@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/monograma-malventano.svg">
   <link rel="preload" href="../assets/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=correcciones-marcelo">
-  <script src="../contact.js?v=correcciones-marcelo" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=enviar-mensaje">
+  <script src="../contact.js?v=enviar-mensaje" defer></script>
   <script src="../navigation.js?v=optimizacion-tecnica" defer></script>
   <script src="../motion.js?v=optimizacion-tecnica" defer></script>
 </head>
@@ -55,7 +55,6 @@
         </header>
         <div class="home-contact-panel" id="formulario">
           <form class="inquiry-form" action="https://wa.me/5491161992477" method="get" aria-labelledby="inquiry-title" aria-describedby="inquiry-help" hidden>
-            <input type="hidden" name="text">
             <input type="hidden" id="request-type" value="Pedir un turno">
             <div class="home-form-heading wide">
               <h2 id="inquiry-title">Coordiná tu consulta</h2>
@@ -79,8 +78,11 @@
               <small id="message-help">Reservá los detalles médicos para la consulta.</small>
             </div>
             <div class="form-submit wide">
-              <button class="button light" type="submit">Continuar por WhatsApp</button>
-              <button class="button outline" type="submit" data-email-destination="mailto:info@marcelomalventano.com.ar">Continuar por correo electrónico</button>
+              <button class="button light" type="submit" aria-controls="contact-channels">Enviar mensaje</button>
+              <div class="form-channels" id="contact-channels" role="group" aria-label="Elegí cómo enviar el mensaje" hidden>
+                <a class="button light" data-send-whatsapp>Enviar por WhatsApp</a>
+                <a class="button outline" data-send-email href="mailto:info@marcelomalventano.com.ar">Enviar por correo electrónico</a>
+              </div>
             </div>
           </form>
           <noscript><a class="button" href="https://wa.me/5491161992477">Escribir por WhatsApp</a></noscript>

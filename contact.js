@@ -2,6 +2,11 @@ const form = document.querySelector(".inquiry-form");
 
 if (form) {
   const field = (id) => document.getElementById(id).value.trim();
+  const submitButton = form.querySelector('button[type="submit"]');
+  const channels = form.querySelector(".form-channels");
+  const whatsapp = channels.querySelector("[data-send-whatsapp]");
+  const emailLink = channels.querySelector("[data-send-email]");
+  const emailDestination = emailLink.getAttribute("href");
   const messageField = form.querySelector("#patient-message");
   const requiredFields = [...form.querySelectorAll("[required]")];
   const errors = {
@@ -53,7 +58,13 @@ if (form) {
     });
   }
 
+  form.addEventListener("input", () => {
+    channels.hidden = true;
+    submitButton.hidden = false;
+  });
+
   form.addEventListener("submit", (event) => {
+    event.preventDefault();
     const name = field("patient-name");
     const email = field("patient-email");
     const phone = form.querySelector("#patient-phone")?.value.trim();
@@ -67,14 +78,14 @@ if (form) {
       phone && `Teléfono: ${phone}`,
       note,
     ].filter(Boolean).join("\n");
-    const emailDestination = event.submitter?.dataset.emailDestination;
-    if (emailDestination) {
-      event.preventDefault();
-      window.location.href = emailDestination + "?subject=" + encodeURIComponent("Solicitud de consulta") +
-        "&body=" + encodeURIComponent(message.replace(/\n/g, "\r\n"));
-      return;
-    }
-    form.elements.namedItem("text").value = message;
+    const whatsappUrl = new URL(form.action);
+    whatsappUrl.searchParams.set("text", message);
+    whatsapp.href = whatsappUrl.href;
+    emailLink.href = emailDestination + "?subject=" + encodeURIComponent("Solicitud de consulta") +
+      "&body=" + encodeURIComponent(message.replace(/\n/g, "\r\n"));
+    channels.hidden = false;
+    submitButton.hidden = true;
+    whatsapp.focus();
   });
 
   form.hidden = false;

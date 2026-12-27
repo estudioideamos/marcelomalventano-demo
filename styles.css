@@ -413,6 +413,8 @@ footer { background: #dbe4eb; }
 .form-field :is(input, select, textarea):focus-visible { outline-color: #405c71; outline-offset: 2px; }
 .form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
 .form-submit .button { width: 100%; justify-content: center; cursor: pointer; font-family: var(--sans); }
+.form-channels { display: grid; gap: .6rem; width: 100%; }
+.form-submit .button[hidden], .form-channels[hidden] { display: none; }
 .home-contact .form-submit .button.outline {
   border-color: var(--blue-highlight);
   background: transparent;
